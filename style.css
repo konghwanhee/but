@@ -778,3 +778,16 @@ body.chatOpen{overflow:hidden}
 .gRules .gSub li::before{content:none;display:none;counter-increment:none}
 .gRules .gSub li em{flex:0 0 74px;white-space:nowrap}
 .gRules .gSub li span{flex:1;min-width:0;font-size:13px;line-height:1.5;color:#333;word-break:keep-all}
+
+/* 검색창 (쁘이) */
+.searchBar{position:relative;margin:0 0 12px}
+.searchBar input{width:100%;box-sizing:border-box;padding:11px 38px 11px 14px;border:1px solid var(--line,#ddd);border-radius:12px;background:#fff;font:inherit;font-size:14px}
+.searchBar input:focus{outline:2px solid #111;outline-offset:1px}
+.searchClear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:#eee;color:#555;font-size:12px;cursor:pointer}
+/* 공유 링크: 이미지만 보는 페이지 (쁘이) */
+.shareMode .view,.shareMode .modal,.shareMode .menuLayer,.shareMode .chatModal,.shareMode .toast{display:none!important}
+.shareMode body{background:#111}
+.shareView{box-sizing:border-box;max-width:560px;margin:0 auto;padding:10px 0 24px}
+.shareView[hidden]{display:none}
+.shareImg{display:block;width:100%;height:auto;margin:0 0 8px}
+.shareMsg{margin:60px 16px;text-align:center;color:#aaa;font-size:14px}
