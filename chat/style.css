@@ -168,7 +168,7 @@ button[disabled]{opacity:.45;cursor:default}
 .msg.me .who{justify-content:flex-end;color:var(--accent)}
 .badge{font-size:9.5px;font-weight:800;letter-spacing:.08em;padding:2px 6px;border-radius:999px;line-height:1.4}
 .badge.keyring{background:var(--keyring-bg);color:var(--keyring-ink);border:1px solid var(--accent-line)}
-.badge.pickle{background:var(--pickle-bg);color:#fff}
+.badge.pickle{background:#2563EB;color:#fff}
 .badge.vve{background:#10B981;color:#fff}
 .bubble{
   max-width:86%;padding:10px 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);
