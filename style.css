@@ -742,3 +742,11 @@ body.chatOpen{overflow:hidden}
 .whoRow .faces{display:inline-flex;align-items:center}
 .whoRow .faces .wp+.wp{margin-left:-6px}
 .whoRow .faces .wp{box-shadow:0 0 0 1.5px #fff}
+
+/* 운영 규칙 세부 잠금 (쁘이) */
+.ruleLockForm{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px dashed #d4d4d4;border-radius:12px;background:#fafafa}
+.ruleLockNote{margin:0;font-size:13px;color:#525252}
+.ruleLockRow{display:flex;gap:8px}
+.ruleLockRow input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d4d4d4;border-radius:10px;font:inherit;font-size:14px;background:#fff}
+.ruleLockRow button{padding:10px 16px;border:0;border-radius:10px;background:#111;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ruleLockMsg{margin:0;min-height:1em;font-size:12px;color:#b91c1c}
