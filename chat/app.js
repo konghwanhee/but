@@ -23,7 +23,7 @@ var READ_ORDER = ['keyring', 'pickle', 'vve', 'hwanhee'];
 
 /* 챕터·호수 선택 — deck_id 는 지금처럼 문자열 그대로 저장하고, 화면에는 사람이 읽는 라벨로 보여준다. */
 var CHAPTERS = [
-  { series: 'briefing', label: '뷰티 브리프', prefix: 'beauty-brief-' },
+  { series: 'briefing', label: '뷰티 브리핑', prefix: 'beauty-brief-' },
   { series: 'point', label: '뷰티 포인트', prefix: 'beauty-point-' },
   { series: 'tech', label: '뷰티 테크', prefix: 'beauty-tech-' },
   { series: 'pick', label: '뷰티 픽', prefix: 'beauty-pick-' }
@@ -166,7 +166,7 @@ function shortTitle(t) {
   }
   return cut.length < s.length ? cut + '…' : cut;
 }
-/* 덱 메타(manifest) 기준 라벨 — '뷰티 포인트 10호', 브리핑은 '뷰티 브리프 2026.11.30' */
+/* 덱 메타(manifest) 기준 라벨 — '뷰티 포인트 10호', 브리핑은 '뷰티 브리핑 2026.11.30' */
 function deckMetaLabel(d) {
   var ch = chapterLabel(d && d.series);
   if (d && d.series === 'briefing') return ch + ' ' + fmtFullDate(d.date);
