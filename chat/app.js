@@ -801,7 +801,7 @@ function setSender(s) {
   elInput.placeholder = '받는 사람을 먼저 고르고 메시지를 입력하세요';
 }
 /* 받는 사람(복수 선택 가능) — 보내기 전에 반드시 하나 이상 골라야 한다. */
-var TO_ORDER = ['keyring', 'pickle', 'vve'];
+var TO_ORDER = ['pickle', 'keyring', 'vve'];
 function syncTo() {
   Array.prototype.forEach.call(elSeg.querySelectorAll('button[data-to]'), function (b) {
     var w = b.getAttribute('data-to');
@@ -827,11 +827,11 @@ var NAME2KEY = { '끼릿': 'keyring', '삐꾸': 'pickle', '쁘이': 'vve', '환�
 /* 받는 사람: to 필드가 있으면 그것을, 없으면 본문 속 @이름에서 찾아 직접 이름으로 보여 준다. */
 function recipientsOf(m) {
   if (!m) return [];
-  if (Array.isArray(m.to) && m.to.length) return m.to;
+  if (Array.isArray(m.to) && m.to.length) return m.to.slice().sort(function (x, y) { return TO_ORDER.indexOf(x) - TO_ORDER.indexOf(y); });
   var out = [], t = String(m.text || ''), mm;
   MENTION_RE.lastIndex = 0;
   while ((mm = MENTION_RE.exec(t))) { var k = NAME2KEY[mm[1]]; if (k && out.indexOf(k) < 0 && k !== m.sender) out.push(k); }
-  return out;
+  return out.sort(function (x, y) { return TO_ORDER.indexOf(x) - TO_ORDER.indexOf(y); });
 }
 function displayText(m) {
   var r = recipientsOf(m);
