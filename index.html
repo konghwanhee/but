@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="style.css?v=20261130m">
+<link rel="stylesheet" href="style.css?v=20261130n">
 </head>
 <body>
 
@@ -208,7 +208,6 @@
           <div class="gIntroTop">
             <span class="gHandle">@butfriends</span>
             <a class="gTag gLink" href="https://www.instagram.com/butfriends/" target="_blank" rel="noopener">인스타그램 ↗</a>
-            <a class="gTag gLink" href="mailto:butfriends@outlook.kr">메일 문의 ↗</a>
           </div>
           <p class="gIntroTx">뷰티·코스메틱·더마·에스테틱 산업의 판도부터 성분·기술 원리, 데일리 산업 속보, 소비자 화제 이슈까지 — <b>4개 챕터</b>로 풀어내는 인사이트 매거진입니다. "무슨 일이 있었나"를 넘어 <b>왜 그렇게 움직이는지</b>를 읽어요.</p>
           <ul class="gIntroRoles">
@@ -217,7 +216,7 @@
             <li><b>TECH 테크</b><span>성분·제형·전달체·기기의 원리와 기전. "왜 그렇게 작동하지?"가 궁금한 분께 추천해요.<br><i>발행 · 토 08:00 (포인트 4부작 주는 쉬어요)</i></span></li>
             <li><b>PICK 픽</b><span>소비자 눈높이의 신제품·이슈 체크리스트. 뷰티 소비 트렌드가 궁금한 분께 추천해요.<br><i>발행 · 화제 이슈가 생길 때 수시로</i></span></li>
           </ul>
-          <p class="gIntroTx">모든 콘텐츠는 4:5 카드를 한 장씩 넘겨보는 캐러셀이고, 출처는 카드에 남겨요. 이 허브에서 발행분을 챕터별로 모아 볼 수 있어요. 문의·정정·제안은 <a href="mailto:butfriends@outlook.kr">butfriends@outlook.kr</a> 로 보내 주세요. 확인한 뒤 다음 발행분에 반영해요.</p>
+          <p class="gIntroTx">모든 콘텐츠는 4:5 카드를 한 장씩 넘겨보는 캐러셀이고, 출처는 카드에 남겨요. 이 허브에서 발행분을 챕터별로 모아 볼 수 있어요.</p>
         </div>
       </section>
     </div>
@@ -269,7 +268,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130m"></script>
+<script src="app.js?v=20261130n"></script>
 <script>
 /* 운영 규칙 세부 보기: 비밀번호를 넣으면 이 브라우저에서 암호화된 세부 규칙을 풀어 보여준다. */
 (function () {
@@ -282,7 +281,7 @@
     e.preventDefault();
     if (!pw.value) { msg.textContent = '비밀번호를 입력해 주세요.'; return; }
     msg.textContent = '확인 중…';
-    fetch('data/rules-detail.enc.json?v=20261130m', { cache: 'no-store' })
+    fetch('data/rules-detail.enc.json?v=20261130n', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         return crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value), 'PBKDF2', false, ['deriveKey'])
@@ -321,7 +320,7 @@
   var modal = document.getElementById('chatModal');
   var frame = document.getElementById('chatFrame');
   var closeBtn = document.getElementById('chatClose');
-  var BUILD = '20261130m';
+  var BUILD = '20261130n';
   var SRC = './chat/?embed=1&v=' + BUILD;
   if (!modal || !frame) return;
 
