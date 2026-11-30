@@ -305,3 +305,7 @@ body.embed .loginLogo{margin-top:4px}
 .chatTabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .chatTabs .cnt{margin-left:3px;font-size:10.5px;opacity:.8}
 body.tabNotice .toBox{display:none}
+
+/* 공지 탭: 호수·일자 선택 숨김 (쁘이) */
+body.tabNotice #deckSel,body.tabNotice #directWrap{display:none!important}
+body.tabNotice .composerMid select{flex:1 1 100%;width:auto}
