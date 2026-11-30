@@ -293,3 +293,8 @@ body.embed .loginLogo{margin-top:4px}
 .toChips i{font-style:normal;font-size:11px;color:var(--muted)}
 .toChip{display:inline-flex;align-items:center;gap:3px;padding:1px 7px 1px 3px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font-size:11px;font-weight:700;color:var(--ink,#222)}
 .toChip img{width:15px;height:15px;object-fit:contain}
+
+/* 받는 사람 아이콘만, 주제 표기 (쁘이) */
+.toChip.icon{padding:0;border:0;background:none;border-radius:0}
+.toChip.icon img{width:20px;height:20px}
+.deckChip{margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--ink,#222)}
