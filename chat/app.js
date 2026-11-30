@@ -230,12 +230,12 @@ function briefDates() {
 }
 function buildChapterOptions() {
   var cur = elChapter.value;
-  var html = '';
+  var html = state.tab === 'notice' ? '' : '<option value="">선택 안 함</option>';
   var EN = { briefing: 'Brief', point: 'Point', tech: 'Tech', pick: 'Pick' };
   CHAPTERS.forEach(function (c) {
     html += '<option value="' + esc(c.series) + '">' + esc(EN[c.series] || c.label) + '</option>';
   });
-  html += '<option value="">기타</option>';
+  if (state.tab === 'notice') html += '<option value="">기타</option>';
   elChapter.innerHTML = html;
   elChapter.value = (cur && chapterOf(cur)) ? cur : '';
 }
@@ -252,7 +252,7 @@ function buildDeckOptions() {
   var series = elChapter.value;
   var prev = elDeckSel.value;
   if (!series) {
-    elDeckSel.innerHTML = '<option value="">기타</option>';
+    elDeckSel.innerHTML = '<option value="">선택 안 함</option>';
     elDeckSel.value = '';
     elDeckSel.disabled = true;
     syncDirect(false);
@@ -637,6 +637,12 @@ function syncTabs() {
     b.setAttribute('aria-selected', on ? 'true' : 'false');
     b.querySelector('.cnt').textContent = t === 'notice' ? nn : t === 'reply' ? nr : nc;
   });
+  if (state._optTab !== state.tab) {
+    state._optTab = state.tab;
+    buildChapterOptions();
+    elChapter.value = '';
+    buildDeckOptions();
+  }
   document.body.classList.toggle('tabNotice', state.tab === 'notice');
   document.body.classList.toggle('asOwner', state.sender === 'hwanhee');
   elInput.placeholder = (state.tab === 'reply' && !state.replyTo) ? '글의 답장 버튼을 먼저 누르세요' : state.tab === 'notice' ? '허브 공지·운영 안내 입력' : (state.replyTo ? '답장 내용 입력' : '받는 사람 선택 후 입력');
