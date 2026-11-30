@@ -166,7 +166,7 @@ function shortTitle(t) {
   }
   return cut.length < s.length ? cut + '…' : cut;
 }
-/* 덱 메타(manifest) 기준 라벨 — '뷰티 포인트 10호', 브리핑은 '뷰티 브리핑 2026.11.30' */
+/* 덱 메타(manifest) 기준 라벨 — '뷰티 포인트 10호', 브리핑은 '뷰티 브리프 2026.11.30' */
 function deckMetaLabel(d) {
   var ch = chapterLabel(d && d.series);
   if (d && d.series === 'briefing') return ch + ' ' + fmtFullDate(d.date);
