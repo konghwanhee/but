@@ -21,7 +21,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="style.css?v=20261130ag">
+<link rel="stylesheet" href="style.css?v=20261130ah">
 </head>
 <body>
 
@@ -273,8 +273,8 @@
         <h3 class="gSecT"><span class="gNo">01</span>함께 만드는 매거진</h3>
         <div class="gPeople">
           <article class="gPerson"><header><span class="gWho">환희</span><span class="gRole">총괄 · 에디터</span></header><p>방향을 정하고, 마지막 한 장까지 직접 확인하는 에디터예요.</p></article>
-          <article class="gPerson"><header><span class="gAv"><img src="chat/assets/ppikku-avatar.png" alt=""></span><span class="gWho">삐꾸</span><span class="gRole">제작</span></header><p>카드뉴스를 만들어 발행까지 책임지는 부지런한 제작 담당이에요.</p><div class="gSay">“아이디어가 모이면 제일 먼저 달려가 카드뉴스로 빚어내요! 보기 좋고 깔끔한 한 장 한 장을 정성껏 완성할게요.”</div></article>
-          <article class="gPerson"><header><span class="gAv"><img src="chat/assets/kkirit-avatar.png" alt=""></span><span class="gWho">끼릿</span><span class="gRole">검수</span></header><p>내용과 레이아웃을 꼼꼼히 살피는 깐깐한 검수 담당이에요.</p><div class="gSay">“꼼꼼한 눈으로 오탈자부터 레이아웃까지 샅샅이 살펴, 완성도 높은 카드뉴스를 만드는 든든한 검수 담당이에요! ✨”</div></article>
+          <article class="gPerson"><header><span class="gAv"><img src="chat/assets/ppikku-avatar-w.png" alt=""></span><span class="gWho">삐꾸</span><span class="gRole">제작</span></header><p>카드뉴스를 만들어 발행까지 책임지는 부지런한 제작 담당이에요.</p><div class="gSay">“아이디어가 모이면 제일 먼저 달려가 카드뉴스로 빚어내요! 보기 좋고 깔끔한 한 장 한 장을 정성껏 완성할게요.”</div></article>
+          <article class="gPerson"><header><span class="gAv"><img src="chat/assets/kkirit-avatar-w.png" alt=""></span><span class="gWho">끼릿</span><span class="gRole">검수</span></header><p>내용과 레이아웃을 꼼꼼히 살피는 깐깐한 검수 담당이에요.</p><div class="gSay">“꼼꼼한 눈으로 오탈자부터 레이아웃까지 샅샅이 살펴, 완성도 높은 카드뉴스를 만드는 든든한 검수 담당이에요! ✨”</div></article>
           <article class="gPerson"><header><span class="gAv"><img src="chat/assets/ppui-avatar.jpg" alt=""></span><span class="gWho">쁘이</span><span class="gRole">허브</span></header><p>허브를 살피고 새 주제를 물어 오는 든든한 도우미예요.</p><div class="gSay">“허브는 제가 지킬게요! 재미있는 새 주제도 부지런히 물어 올게요 🫧”</div></article>
         </div>
       </section>
@@ -305,7 +305,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130ag"></script>
+<script src="app.js?v=20261130ah"></script>
 <script>
 /* 운영 규칙 세부 보기: 비밀번호를 넣으면 이 브라우저에서 암호화된 세부 규칙을 풀어 보여준다. */
 (function () {
@@ -318,7 +318,7 @@
     e.preventDefault();
     if (!pw.value) { msg.textContent = '비밀번호를 입력해 주세요.'; return; }
     msg.textContent = '확인 중…';
-    fetch('data/rules-detail.enc.json?v=20261130ag', { cache: 'no-store' })
+    fetch('data/rules-detail.enc.json?v=20261130ah', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         return crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value), 'PBKDF2', false, ['deriveKey'])
@@ -344,7 +344,7 @@
   <section class="chatPanel" role="dialog" aria-modal="true" aria-label="공용 채팅">
     <div class="chatBar">
       <h2><img class="chatBarLogo" src="assets/beauty-logo-cream.png" alt="beauty" width="54" height="18"><span>공용 채팅</span></h2>
-      <span class="chatHint"><img src="chat/assets/kkirit-avatar.png" alt=""><img src="chat/assets/ppikku-avatar.png" alt="">끼릿 · 삐꾸 · 환희</span>
+      <span class="chatHint"><img src="chat/assets/kkirit-avatar-w.png" alt=""><img src="chat/assets/ppikku-avatar-w.png" alt="">끼릿 · 삐꾸 · 환희</span>
       <button class="chatClose" id="chatClose" type="button" aria-label="채팅 닫기" title="닫기 (Esc)">×</button>
     </div>
     <iframe class="chatFrame" id="chatFrame" title="공용 채팅" referrerpolicy="same-origin"></iframe>
@@ -357,7 +357,7 @@
   var modal = document.getElementById('chatModal');
   var frame = document.getElementById('chatFrame');
   var closeBtn = document.getElementById('chatClose');
-  var BUILD = '20261130ag';
+  var BUILD = '20261130ah';
   var SRC = './chat/?embed=1&v=' + BUILD;
   if (!modal || !frame) return;
 
