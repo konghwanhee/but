@@ -816,3 +816,8 @@ body.chatOpen{overflow:hidden}
 .pwBtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .pwCard button.ghost{background:#fff;border-color:#ddd;color:#111}
 .pwCard button.solid{background:#111;border-color:#111;color:#fff}
+
+/* 친구 아이콘: 흰 배경 통일 (쁘이) — 쁘이 아이콘(jpg)은 밝기로 흰색에 맞춤 */
+.wp,.gAv,.avatar,.pres,.chipAv{background:#fff}
+.wp,.gAv{box-shadow:0 0 0 1px #ebe8e2 inset}
+img[src$="ppui-avatar.jpg"]{filter:brightness(1.06)}
