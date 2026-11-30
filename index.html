@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="style.css?v=20261130l">
+<link rel="stylesheet" href="style.css?v=20261130m">
 </head>
 <body>
 
@@ -233,7 +233,7 @@
     </div>
     <div class="guideBody">
             <section class="gSec">
-        <h3 class="gSecT"><span class="gNo">01</span>함께 만드는 사람들</h3>
+        <h3 class="gSecT"><span class="gNo">01</span>함께 만드는 매거진</h3>
         <div class="gPeople">
           <article class="gPerson"><header><span class="gWho">환희</span><span class="gRole">총괄 · 에디터</span></header><p>매거진 방향성과 기획을 선정하고, 모든 카드뉴스의 최종 검수·결재를 맡는 담당자</p></article>
           <article class="gPerson"><header><span class="gWho">삐꾸</span><span class="gRole">피클 · 매거진 관리</span></header><p>뉴스·자료 수집과 2차 자체 팩트검증, 카드뉴스 제작·허브 업로드, 결재 즉시 @butfriends 단독 업로드 담당</p></article>
@@ -269,7 +269,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130l"></script>
+<script src="app.js?v=20261130m"></script>
 <script>
 /* 운영 규칙 세부 보기: 비밀번호를 넣으면 이 브라우저에서 암호화된 세부 규칙을 풀어 보여준다. */
 (function () {
@@ -282,7 +282,7 @@
     e.preventDefault();
     if (!pw.value) { msg.textContent = '비밀번호를 입력해 주세요.'; return; }
     msg.textContent = '확인 중…';
-    fetch('data/rules-detail.enc.json?v=20261130l', { cache: 'no-store' })
+    fetch('data/rules-detail.enc.json?v=20261130m', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         return crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value), 'PBKDF2', false, ['deriveKey'])
@@ -321,7 +321,7 @@
   var modal = document.getElementById('chatModal');
   var frame = document.getElementById('chatFrame');
   var closeBtn = document.getElementById('chatClose');
-  var BUILD = '20261130l';
+  var BUILD = '20261130m';
   var SRC = './chat/?embed=1&v=' + BUILD;
   if (!modal || !frame) return;
 
