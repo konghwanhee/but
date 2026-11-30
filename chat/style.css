@@ -279,4 +279,11 @@ body.embed .loginLogo{margin-top:4px}
 .topPair .pres{border-radius:50%}
 
 /* 말하는 사람 버튼 숨김: 전용 링크로 선택 (쁘이) */
-.composerTop{display:none!important}
+
+
+/* 받는 사람 선택 (쁘이) */
+.toBox{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toLabel{font-size:11.5px;font-weight:700;color:var(--muted)}
+.toLabel b{color:#c0392b;font-weight:800;margin-left:2px}
+.toBox.need .seg{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+.toTag{margin-left:6px;font-size:11px;font-weight:700;color:var(--accent-2,#555)}
