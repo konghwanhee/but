@@ -309,3 +309,37 @@ body.tabNotice .toBox{display:none}
 /* 공지 탭: 호수·일자 선택 숨김 (쁘이) */
 body.tabNotice #deckSel,body.tabNotice #directWrap{display:none!important}
 body.tabNotice .composerMid select{flex:1 1 100%;width:auto}
+
+/* 모바일: 글꼴·여백을 줄여 대화를 더 많이 보이게 (쁘이) */
+@media (max-width:760px){
+  .top{padding:5px 8px;padding-top:calc(5px + env(safe-area-inset-top));gap:6px}
+  .topPair img{width:22px!important;height:22px!important}
+  .topPair .pres+.pres{margin-left:4px}
+  .pres .pdot{width:8px;height:8px;right:-2px;bottom:-2px}
+  .topSub{font-size:10px}
+  .iconBtn{width:30px;height:26px;font-size:12px}
+  .iconBtn.wide{padding:0 6px;font-size:10.5px}
+  .chatTabs{padding:4px 8px 0;gap:4px}
+  .chatTabs button{padding:5px 4px;font-size:11.5px;border-radius:8px 8px 0 0}
+  .filterbar{min-height:0;padding:4px 8px}
+  .chipBtn{padding:3px 8px;font-size:10.5px}
+  .list{padding:8px 10px;gap:8px}
+  .dayDivider{font-size:10px;margin:2px}
+  .msg{gap:6px}
+  .avatar{width:24px!important;height:24px!important}
+  .msg .who{font-size:10.5px;margin:0 2px 3px;gap:4px}
+  .badge{font-size:8.5px;padding:1px 5px}
+  .toChip.icon img{width:16px;height:16px}
+  .deckChip{font-size:10px;padding:0 6px;margin-left:4px}
+  .bubble{padding:6px 10px;font-size:12.5px;line-height:1.5;border-radius:13px}
+  .msg .tags{margin:3px 2px 0;gap:4px}
+  .tag{font-size:9.5px;padding:1px 5px}
+  .delBtn{font-size:9.5px}
+  .composer{padding:5px 8px calc(5px + env(safe-area-inset-bottom));gap:4px}
+  .toLabel{font-size:10.5px}
+  .seg button{padding:3px 7px;font-size:10.5px}
+  .seg button .chipAv{width:13px;height:13px}
+  .composer select{padding:4px 6px;font-size:11px}
+  #msgInput{padding:7px 10px;font-size:13.5px;border-radius:12px}
+  .send{padding:0 12px;font-size:12.5px}
+}
