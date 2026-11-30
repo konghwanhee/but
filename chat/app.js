@@ -137,7 +137,7 @@ function parseISO(s) {
 /* 2026-11-30 → 2026.11.30 */
 function fmtFullDate(s) {
   var m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-  return m ? m[1] + '.' + m[2] + '.' + m[3] : String(s || '');
+  return m ? m[2] + '/' + m[3] : String(s || '');
 }
 function chapterOf(series) {
   for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].series === series) return CHAPTERS[i];
@@ -166,7 +166,7 @@ function shortTitle(t) {
   }
   return cut.length < s.length ? cut + '…' : cut;
 }
-/* 덱 메타(manifest) 기준 라벨 — '포인트 10호', 브리핑은 '브리핑 2026.11.30' */
+/* 덱 메타(manifest) 기준 라벨 — '포인트 10호', 브리핑은 '브리핑 11/30' */
 function deckMetaLabel(d) {
   var ch = chapterLabel(d && d.series);
   if (d && d.series === 'briefing') return ch + ' ' + fmtFullDate(d.date);
