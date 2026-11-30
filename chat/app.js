@@ -562,12 +562,12 @@ function msgHtml(m, foldBtn) {
     (m.reply_to && !parentOf(m) ? quoteMarkup(m) : '') +
     '<div class="bubble">' + linkify(displayText(m)) + '</div>' +
     '<div class="tags">' + tags + '</div>' +
-    '</div>' + (me ? '<span class="avatar owner"><img src="assets/hwanhee-avatar.svg" alt="환희" loading="lazy" decoding="async"></span>' : '') + '</div>';
+    '</div>' + (me ? '<span class="meTxt">나</span>' : '') + '</div>';
 }
 
 function replyIcon(c) {
   if (AVATARS[c.sender] && c.sender !== 'hwanhee') return '<span class="avatar rIcon"><img src="' + AVATARS[c.sender] + '" alt="' + esc(senderLabel(c)) + '"></span>';
-  return '<span class="avatar rIcon"><img src="assets/hwanhee-avatar.svg" alt="' + esc(senderLabel(c)) + '"></span>';
+  return '<span class="meTxt rT">나</span>';
 }
 
 function renderList() {
@@ -1016,7 +1016,7 @@ function toMarkup(m) {
   var r = recipientsOf(m);
   if (!r.length) return '';
   return '<span class="toChips" title="받는 사람"><i>→</i>' + r.map(function (w) {
-    return w === 'hwanhee' ? '<span class="toChip icon crown" title="환희"><img src="assets/hwanhee-avatar.svg" alt="환희"></span>' : TO_IMG[w]
+    return w === 'hwanhee' ? '<span class="toChip" title="환희">나</span>' : TO_IMG[w]
       ? '<span class="toChip icon" title="' + esc(SENDERS[w] || w) + '"><img src="' + TO_IMG[w] + '" alt="' + esc(SENDERS[w] || w) + '"></span>'
       : '<span class="toChip" title="' + esc(SENDERS[w] || w) + '">' + esc(SENDERS[w] || w) + '</span>';
   }).join('') + '</span>';
