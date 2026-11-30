@@ -4829,11 +4829,11 @@ function loadReview() {
 function revStamp(m) { return m ? (m.rev + '|' + (m.revAt || '')) : ''; }
 function revIsNew(d) {
   var m = REVIEW[d.id];
-  return !!(m && m.rev > 1 && m.stage !== 'published' && !d.publishedAt && lsGet('but:revseen:' + d.id) !== revStamp(m));
+  return false; /* 보완본 스티커 끔(2026-11-30 환희 님 요청) */
 }
 function pageChanged(p) {
   var m = REVIEW[state.presetId];
-  var ch = m && m.rev > 1 && m.stage !== 'published' && m.changed;
+  var ch = false; /* 보완본 표시 끔 */
   if (!ch || !p) return false;
   if (p.type === 'cover') return !!ch.cover;
   if (p.type === 'index') return !!ch.index;
@@ -4854,7 +4854,7 @@ function revBanner() {
     sh.parentNode.insertBefore(el, sh);
   }
   var m = REVIEW[state.presetId];
-  var ch = m && m.rev > 1 && m.stage !== 'published' && m.changed;
+  var ch = false; /* 보완본 표시 끔 */
   var names = [];
   if (ch) {
     if (ch.cover) names.push('표지');
@@ -4901,7 +4901,7 @@ function deckStatus(d) {
   var rm = REVIEW[d.id];
   if (rm && rm.stage === 'review_wait') return { kind: 'wait', text: '검수 대기' };
   if (rm && rm.stage === 'fixing') return { kind: 'fix', text: '보완 중' };
-  return { kind: 'pending', text: (rm && rm.rev > 1) ? '결재 대기 · 보완본' : '결재 대기' };
+  return { kind: 'pending', text: '결재 대기' };
 }
 function statusTip(d) {
   if (!d) return '';
