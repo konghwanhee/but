@@ -12,7 +12,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="style.css?v=20261130ar">
+<link rel="stylesheet" href="style.css?v=20261130as">
 <script>
 /* 라이브 점검용: 페이지에서 난 스크립트 오류를 모아 둔다(사용자에게는 보이지 않음). */
 window.__chatErrors = [];
@@ -97,14 +97,14 @@ window.addEventListener('unhandledrejection', function (e) { window.__chatErrors
     </div>
     <div class="composerMid">
       <select id="chapterSel" aria-label="챕터 선택">
-        <option value="">선택 안 함 (일반)</option>
-        <option value="briefing">뷰티 브리핑</option>
-        <option value="point">뷰티 포인트</option>
-        <option value="tech">뷰티 테크</option>
-        <option value="pick">뷰티 픽</option>
+        <option value="briefing">Briefing</option>
+        <option value="point">Point</option>
+        <option value="tech">Tech</option>
+        <option value="pick">Pick</option>
+        <option value="">기타</option>
       </select>
       <select id="deckSel" aria-label="호수 또는 일자 선택" disabled>
-        <option value="">일반 대화</option>
+        <option value="">기타</option>
       </select>
     </div>
     <div class="composerDirect" id="directWrap" hidden>
@@ -119,6 +119,6 @@ window.addEventListener('unhandledrejection', function (e) { window.__chatErrors
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=20261130ar"></script>
+<script src="app.js?v=20261130as"></script>
 </body>
 </html>
