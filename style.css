@@ -791,3 +791,8 @@ body.chatOpen{overflow:hidden}
 .shareView[hidden]{display:none}
 .shareImg{display:block;width:100%;height:auto;margin:0 0 8px}
 .shareMsg{margin:60px 16px;text-align:center;color:#aaa;font-size:14px}
+
+/* 편집 화면 버튼: 한 줄 (쁘이) */
+.top.editor .tools{flex-wrap:nowrap;gap:6px}
+.top.editor .tools button{flex:1 1 0;min-width:0;white-space:nowrap;padding:8px 6px;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:720px){.top.editor .tools button{padding:8px 4px;font-size:11.5px}}
