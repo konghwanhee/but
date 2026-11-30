@@ -4401,6 +4401,8 @@ function markDirty(on) {
   if (!b) return;
   b.textContent = on ? '저장 •' : '저장';
   b.classList.toggle('dirty', !!on);
+  var rv = document.getElementById('btnRevert');
+  if (rv) rv.hidden = !on;
 }
 
 /* 카드뉴스 JSON 한 종 불러오기 (data/{id}.json) */
@@ -6666,6 +6668,10 @@ function wireChrome() {
     markDirty(false);
     loadDeck(state.presetId, { fresh: true }).then(function () { toast('원본으로 되돌렸습니다'); });
   });
+
+  // 상단 도구줄의 '원본으로 되돌리기' (자동 저장된 수정본이 있을 때만 보임) — 고칠 곳의 같은 버튼과 동작이 같다
+  var _rv = document.getElementById('btnRevert');
+  if (_rv) _rv.addEventListener('click', function () { document.getElementById('btnReset').click(); });
 
   // 결재 2차 확인 모달
   document.getElementById('cfmOk').addEventListener('click', function () { closeConfirm(true); });
