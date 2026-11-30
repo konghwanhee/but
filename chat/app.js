@@ -536,6 +536,31 @@ function syncLabel() {
   elSync.title = full;
 }
 
+
+/* ---------------------------------------------------------------- 7-1. 접속(작동) 표시 */
+/* chat/status.json 은 쁘이가 15분 점검마다 갱신한다. on=색 불 · idle=옅은 불(대기) · off=꺼짐(멈춤 의심) */
+function loadStatus() {
+  if (!state.token) return;
+  fetch(API + '/repos/' + OWNER + '/' + REPO + '/contents/chat/status.json?ref=' + BRANCH,
+    { headers: apiHeaders(state.token), cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.content) paintStatus(JSON.parse(unb64utf8(j.content))); })
+    .catch(function () { });
+}
+function paintStatus(s) {
+  var LB = { on: '작동 중', idle: '대기', off: '응답 없음' };
+  var age = s && s.updated ? (Date.now() - new Date(s.updated).getTime()) : Infinity;
+  ['keyring', 'pickle', 'vve'].forEach(function (who) {
+    var el = document.querySelector('.pres.' + who);
+    var a = s && s.agents && s.agents[who];
+    if (!el || !a) return;
+    var st = a.state || 'idle';
+    if (who === 'vve' && age > 70 * 60000) st = 'off';
+    el.className = 'pres ' + who + ' ' + st;
+    el.title = SENDERS[who] + ' · ' + LB[st] + (a.last ? ' · 마지막 활동 ' + hhmm(a.last) : '');
+  });
+}
+
 /* ---------------------------------------------------------------- 7. 불러오기 */
 function load(opts) {
   opts = opts || {};
@@ -552,6 +577,7 @@ function load(opts) {
       if (!elChat.hidden) markRead();
     }
     syncLabel();
+    loadStatus();
     return res;
   }).catch(function (err) {
     elSync.textContent = '불러오기 실패';
