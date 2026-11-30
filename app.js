@@ -4340,6 +4340,7 @@ var CHAPTERS = [
 var filterSeries = 'all';
 /* ☰ 메뉴의 결재 · 발행 상태 필터 — 챕터 필터와 함께 걸린다. */
 var filterStatus = 'all';
+var filterQuery = '';   /* 제목·주제 검색어 (쁘이 2026-11-30) */
 var STATUS_FILTERS = [
   { key: 'all', label: '전체' },
   { key: 'pending', label: '결재 대기' },     /* !approved && !uploaded */
@@ -6255,7 +6256,28 @@ function statusLabelOf(key) {
   for (var i = 0; i < STATUS_FILTERS.length; i++) if (STATUS_FILTERS[i].key === key) return STATUS_FILTERS[i].label;
   return '전체';
 }
+function deckMatchesQuery(d) {
+  if (!filterQuery) return true;
+  var ch = chapterOf(d.series);
+  var hay = [d.title, d.subtitle, d.seriesLabel, ch.label, ch.short, ch.badge, issueLabel(d), fmtDate(d.date), d.date].join(' ').toLowerCase();
+  return filterQuery.toLowerCase().split(/\s+/).filter(Boolean).every(function (t) { return hay.indexOf(t) >= 0; });
+}
+function wireSearch() {
+  var inp = document.getElementById('deckSearch'), clr = document.getElementById('deckSearchClear');
+  if (!inp) return;
+  var t = 0;
+  function apply() {
+    filterQuery = inp.value.replace(/^\s+|\s+$/g, '');
+    if (clr) clr.hidden = !inp.value;
+    GAL.page = {};
+    renderGallery();
+  }
+  inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(apply, 120); });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(t); apply(); inp.blur(); } });
+  if (clr) clr.addEventListener('click', function () { inp.value = ''; apply(); inp.focus(); });
+}
 function deckPassesStatus(d) {
+  if (!deckMatchesQuery(d)) return false;
   if (filterStatus === 'all') return true;
   if (deckIsTest(d)) return false;
   return statusKeyOf(d) === filterStatus;
@@ -6297,11 +6319,16 @@ function updateFilterNote() {
   if (btn) btn.classList.toggle('on', filterStatus !== 'all');
   var el = document.getElementById('filterNote');
   if (!el) return;
-  if (filterStatus === 'all') { el.hidden = true; el.innerHTML = ''; return; }
-  var label = statusLabelOf(filterStatus);
-  if (filterSeries !== 'all') label += ' · ' + chapterOf(filterSeries).label;
+  var parts = [];
+  if (filterQuery) parts.push('\u201C' + filterQuery + '\u201D');
+  if (filterStatus !== 'all') {
+    var label = statusLabelOf(filterStatus);
+    if (filterSeries !== 'all') label += ' · ' + chapterOf(filterSeries).label;
+    parts.push(label);
+  }
+  if (!parts.length) { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
-  el.innerHTML = '<span class="fnBadge">' + esc(label) + '</span>' +
+  el.innerHTML = '<span class="fnBadge">' + esc(parts.join(' · ')) + '</span>' +
     '<span class="fnCnt">' + shownDeckCount() + '건</span>' +
     '<button class="fnReset" type="button" id="fnReset">필터 초기화 ✕</button>';
   document.getElementById('fnReset').addEventListener('click', resetGalleryFilters);
@@ -6309,6 +6336,10 @@ function updateFilterNote() {
 function resetGalleryFilters() {
   filterStatus = 'all';
   filterSeries = 'all';
+  filterQuery = '';
+  var si = document.getElementById('deckSearch'), sc = document.getElementById('deckSearchClear');
+  if (si) si.value = '';
+  if (sc) sc.hidden = true;
   GAL.page = {};
   renderGallery();
 }
@@ -6356,7 +6387,7 @@ function renderGallery() {
     for (var i = 0; i < rails.length; i++) galWireRail(rails[i]);
   }
   if (!shown) {
-    sections.innerHTML = (filterStatus !== 'all' || filterSeries !== 'all')
+    sections.innerHTML = (filterStatus !== 'all' || filterSeries !== 'all' || filterQuery)
       ? '<p class="empty">이 조건에 맞는 카드뉴스가 없습니다 · <button class="link" type="button" id="emptyReset">필터 초기화</button></p>'
       : '<p class="empty">아직 올라온 카드뉴스가 없습니다 · <code>scripts/sync_to_github.py</code>로 올려 주세요.</p>';
     var er = document.getElementById('emptyReset');
@@ -6546,6 +6577,8 @@ function route() {
 }
 
 function wireChrome() {
+  var shareBtn = document.getElementById('btnShare');
+  if (shareBtn) shareBtn.addEventListener('click', shareLink);
   document.getElementById('btnBack').addEventListener('click', function () { location.hash = '#/'; });
   document.getElementById('btnPrev').addEventListener('click', function () { goPage(state.page - 1); });
   document.getElementById('btnNext').addEventListener('click', function () { goPage(state.page + 1); });
@@ -6642,10 +6675,82 @@ function wireChrome() {
   commit = function () { _commit0(); markDirty(!!state.dirty); };
 }
 
+
+/* ---------------------------------------------------------------- 공유 링크: 장표 이미지만 보는 페이지 (쁘이 2026-11-30)
+   ?v=카드뉴스ID 로 열면 허브 화면·메뉴·채팅·버튼 없이 장표 이미지만 세로로 보여 준다. 발행된 카드뉴스만 열린다. */
+function shareUrl(id) { return location.origin + location.pathname + '?v=' + encodeURIComponent(id); }
+function shareLink() {
+  var id = state.presetId, meta = id && DECK[id];
+  if (!meta) return;
+  if (!meta.publishedAt || deckIsTest(meta)) { toast('발행된 카드뉴스만 공유 링크를 만들 수 있어요'); return; }
+  var url = shareUrl(id);
+  function done() { toast('이미지 공유 링크를 복사했어요'); }
+  function fallback() { try { window.prompt('아래 링크를 복사해 주세요', url); } catch (e) { toast(url); } }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+  else fallback();
+}
+function viewerBoot() {
+  var m = String(location.search || '').match(/[?&]v=([^&]+)/);
+  if (!m) return false;
+  var id = decodeURIComponent(m[1]);
+  document.documentElement.classList.add('shareMode');
+  var host = document.getElementById('shareView');
+  host.hidden = false;
+  document.title = '카드뉴스';
+  var rb = document.createElement('meta'); rb.name = 'robots'; rb.content = 'noindex'; document.head.appendChild(rb);
+  function msg(t) { host.innerHTML = '<p class="shareMsg">' + esc(t) + '</p>'; }
+  msg('불러오는 중…');
+  fetch('data/manifest.json', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); })
+    .then(function (mf) {
+      MANIFEST = (mf && mf.decks) ? mf : { decks: [] };
+      indexDecks();
+      var meta = DECK[id];
+      if (!meta || !meta.publishedAt || deckIsTest(meta)) { msg('공유할 수 없는 카드뉴스예요.'); return null; }
+      document.title = meta.title || '카드뉴스';
+      return fetch(meta.jsonPath || ('data/' + id + '.json'), { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('deck'); return r.json(); })
+        .then(function (data) {
+          D = clone(data); migrateCaption(D);
+          state.family = familyOf(D); state.page = 0; _mc.clear();
+          buildPages();
+          return renderShare(host);
+        });
+    })
+    .catch(function () { msg('카드뉴스를 불러오지 못했어요.'); });
+  return true;
+}
+function renderShare(host) {
+  var pages = state.pages.slice();
+  function pass() { pages.forEach(function (p) { try { renderPage(p); } catch (e) { } }); }
+  function pending() { var n = 0; _imgMap.forEach(function (im) { if (im && !im.complete) n++; }); return n; }
+  pass();
+  var ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+  return ready.then(function () {
+    return new Promise(function (resolve) {
+      var t0 = Date.now();
+      (function poll() { if (!pending() || Date.now() - t0 > 12000) resolve(); else setTimeout(poll, 150); })();
+    });
+  }).then(function () {
+    _mc.clear();
+    host.innerHTML = '';
+    pages.forEach(function (p) {
+      try { renderPage(p); } catch (e) { }
+      var im = document.createElement('img');
+      im.className = 'shareImg';
+      im.alt = '';
+      im.src = cv.toDataURL('image/png');
+      host.appendChild(im);
+    });
+  });
+}
+
 function boot() {
   IMGS['__logo_black__'] = 'assets/logo-black.png';
   IMGS['__logo_white__'] = 'assets/logo-white.png';
+  if (viewerBoot()) return;
   wireChrome();
+  wireSearch();
   wireMenu();
   galWatch();
   updateGhChip();
