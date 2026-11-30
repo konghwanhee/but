@@ -497,12 +497,13 @@ function noticeKey(m) {
   return NOTICE_ORDER.indexOf(c) >= 0 ? c : 'etc';
 }
 function noticeLabel(k) { return k === 'etc' ? '기타' : chapterLabel(k); }
-function filterKey(m) { return state.tab === 'notice' ? noticeKey(m) : (m && m.deck_id ? String(m.deck_id) : ''); }
+function tabOf(m) { return m && m.reply_to ? 'reply' : (m && m.notice ? 'notice' : 'chat'); }
+function filterKey(m) { return m && m.notice ? noticeKey(m) : (m && m.deck_id ? String(m.deck_id) : ''); }
 function renderFilters() {
   var counts = {};
   var order = [];
   state.msgs.forEach(function (m) {
-    if (!m || (!!m.notice) !== (state.tab === 'notice')) return;
+    if (!m || tabOf(m) !== state.tab) return;
     var d = filterKey(m);
     if (!d) return;
     if (!counts[d]) { counts[d] = 0; order.push(d); }
@@ -511,7 +512,6 @@ function renderFilters() {
   if (state.tab === 'notice') order.sort(function (x, y) { return NOTICE_ORDER.indexOf(x) - NOTICE_ORDER.indexOf(y); });
   /* 덱별 칩이 하나도 없으면 필터 줄 자체를 감춘다(전체 보기와 다름이 없다). */
   var replyCnt = 0;
-  state.msgs.forEach(function (m) { if (m && m.reply_to && (!!m.notice) === (state.tab === 'notice')) replyCnt++; });
   if (!order.length && !replyCnt) {
     if (state.filterDeck !== 'all') state.filterDeck = 'all';
     elFilters.innerHTML = '';
@@ -523,7 +523,7 @@ function renderFilters() {
   order.forEach(function (d) {
     html += '<button type="button" class="chipBtn' + (state.filterDeck === d ? ' on' : '') +
       '" data-deck="' + esc(d) + '" aria-pressed="' + (state.filterDeck === d ? 'true' : 'false') +
-      '" title="' + esc(d) + '">' + esc(state.tab === 'notice' ? noticeLabel(d) : deckLabel(d)) +
+      '" title="' + esc(d) + '">' + esc(NOTICE_ORDER.indexOf(d) >= 0 ? noticeLabel(d) : deckLabel(d)) +
       '<span class="cnt">' + counts[d] + '</span></button>';
   });
   if (replyCnt) html += '<button type="button" class="chipBtn replyChip' + (state.filterDeck === '__reply__' ? ' on' : '') + '" data-deck="__reply__" aria-pressed="' + (state.filterDeck === '__reply__' ? 'true' : 'false') + '">↳ 답장<span class="cnt">' + replyCnt + '</span></button>';
@@ -532,7 +532,7 @@ function renderFilters() {
 
 function renderList() {
   var msgs = state.msgs.filter(function (m) {
-    if ((!!(m && m.notice)) !== (state.tab === 'notice')) return false;
+    if (tabOf(m) !== state.tab) return false;
     if (state.filterDeck === 'all') return true;
     if (state.filterDeck === '__reply__') return !!(m && m.reply_to);
     return !!m && filterKey(m) === state.filterDeck;
@@ -586,19 +586,19 @@ function scrollBottom() {
 }
 
 function syncTabs() {
-  var nc = 0, nn = 0;
-  state.msgs.forEach(function (m) { if (m) { if (m.notice) nn++; else nc++; } });
+  var nc = 0, nn = 0, nr = 0;
+  state.msgs.forEach(function (m) { if (m) { if (m.reply_to) nr++; else if (m.notice) nn++; else nc++; } });
   var box = document.getElementById('chatTabs');
   if (!box) return;
   Array.prototype.forEach.call(box.querySelectorAll('button[data-tab]'), function (b) {
     var t = b.getAttribute('data-tab'), on = t === state.tab;
     b.classList.toggle('on', on);
     b.setAttribute('aria-selected', on ? 'true' : 'false');
-    b.querySelector('.cnt').textContent = t === 'notice' ? nn : nc;
+    b.querySelector('.cnt').textContent = t === 'notice' ? nn : t === 'reply' ? nr : nc;
   });
   document.body.classList.toggle('tabNotice', state.tab === 'notice');
   document.body.classList.toggle('asOwner', state.sender === 'hwanhee');
-  elInput.placeholder = state.tab === 'notice' ? '허브 공지·운영 안내 입력' : (state.replyTo ? '답장 내용 입력' : '받는 사람 선택 후 입력');
+  elInput.placeholder = (state.tab === 'reply' && !state.replyTo) ? '글의 답장 버튼을 먼저 누르세요' : state.tab === 'notice' ? '허브 공지·운영 안내 입력' : (state.replyTo ? '답장 내용 입력' : '받는 사람 선택 후 입력');
 }
 (function () {
   var box = document.getElementById('chatTabs');
@@ -689,6 +689,7 @@ function send() {
   if (!text) { elInput.focus(); return; }
   if (!state.token) { showLogin(); return; }
   if (state.busy) return;
+  if (state.tab === 'reply' && !state.replyTo) { toast('답장 탭에서는 글의 답장 버튼을 먼저 눌러 주세요'); return; }
   if (state.tab !== 'notice' && !state.to.length) {
     var tb = document.getElementById('toBox');
     if (tb) { tb.classList.add('need'); try { tb.scrollIntoView({ block: 'nearest' }); } catch (e) { } }
@@ -698,6 +699,7 @@ function send() {
 
   var target = state.replyTo ? findMsg(state.replyTo) : null;
   var ownerView = state.sender === 'hwanhee';
+  var isN = state.tab === 'notice' || !!(target && target.notice);
   var pickDeck = ownerView ? null : currentDeckId();
   var selCh = ownerView ? '' : elChapter.value;
   var msg = {
@@ -705,12 +707,12 @@ function send() {
     timestamp: nowStamp(),
     sender: state.sender,
     type: 'chat',
-    deck_id: state.tab === 'notice' ? null : (pickDeck || (target && target.deck_id) || null),
-    chapter: state.tab === 'notice' ? (selCh || (target ? noticeKey(target) : 'etc')) : undefined,
+    deck_id: isN ? null : (pickDeck || (target && target.deck_id) || null),
+    chapter: isN ? (selCh || (target ? noticeKey(target) : 'etc')) : undefined,
     reply_to: target ? target.id : undefined,
     stage: null,
     to: state.tab === 'notice' ? [] : state.to.slice(),
-    notice: state.tab === 'notice' ? true : undefined,
+    notice: isN ? true : undefined,
     read_by: [state.sender],
     text: text
   };
