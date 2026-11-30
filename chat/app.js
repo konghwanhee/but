@@ -562,7 +562,7 @@ function msgHtml(m, foldBtn) {
     (m.reply_to && !parentOf(m) ? quoteMarkup(m) : '') +
     '<div class="bubble">' + linkify(displayText(m)) + '</div>' +
     '<div class="tags">' + tags + '</div>' +
-    '</div>' + (me ? '<span class="meTxt">나</span>' : '') + '</div>';
+    '</div>' + '' + '</div>';
 }
 
 function replyIcon(c) {
