@@ -389,3 +389,8 @@ body.asOwner .seg button[data-to="hwanhee"]{display:none}
 .msg.me .avatar.owner{flex:0 0 auto;order:2}
 .msg.me .msgBody{order:1}
 .avatar.owner img{object-fit:contain}
+
+/* 환희 님 표기: 아이콘 대신 텍스트 "나" (쁘이) */
+.meTxt{flex:0 0 auto;align-self:flex-start;margin:2px 0 0 6px;font-size:11px;font-weight:800;color:var(--accent);order:2}
+.meTxt.rT{align-self:center;margin:0;order:0;font-size:11px;padding:0 2px}
+@media (max-width:760px){.meTxt{font-size:10px}}
