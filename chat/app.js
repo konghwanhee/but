@@ -446,16 +446,28 @@ function readMarkup(m) {
   return html + '</span>';
 }
 
+var NOTICE_ORDER = ['briefing', 'point', 'tech', 'pick', 'etc'];
+function noticeKey(m) {
+  var c = m && m.chapter ? String(m.chapter) : '';
+  if (!c && m && m.deck_id) {
+    var x = String(m.deck_id).match(/^beauty-(point|tech|pick|brief)-/);
+    if (x) c = x[1] === 'brief' ? 'briefing' : x[1];
+  }
+  return NOTICE_ORDER.indexOf(c) >= 0 ? c : 'etc';
+}
+function noticeLabel(k) { return k === 'etc' ? '기타' : chapterLabel(k); }
+function filterKey(m) { return state.tab === 'notice' ? noticeKey(m) : (m && m.deck_id ? String(m.deck_id) : ''); }
 function renderFilters() {
   var counts = {};
   var order = [];
   state.msgs.forEach(function (m) {
     if (!m || (!!m.notice) !== (state.tab === 'notice')) return;
-    var d = m && m.deck_id ? String(m.deck_id) : '';
+    var d = filterKey(m);
     if (!d) return;
     if (!counts[d]) { counts[d] = 0; order.push(d); }
     counts[d]++;
   });
+  if (state.tab === 'notice') order.sort(function (x, y) { return NOTICE_ORDER.indexOf(x) - NOTICE_ORDER.indexOf(y); });
   /* 덱별 칩이 하나도 없으면 필터 줄 자체를 감춘다(전체 보기와 다름이 없다). */
   if (!order.length) {
     if (state.filterDeck !== 'all') state.filterDeck = 'all';
@@ -468,7 +480,7 @@ function renderFilters() {
   order.forEach(function (d) {
     html += '<button type="button" class="chipBtn' + (state.filterDeck === d ? ' on' : '') +
       '" data-deck="' + esc(d) + '" aria-pressed="' + (state.filterDeck === d ? 'true' : 'false') +
-      '" title="' + esc(d) + '">' + esc(deckLabel(d)) +
+      '" title="' + esc(d) + '">' + esc(state.tab === 'notice' ? noticeLabel(d) : deckLabel(d)) +
       '<span class="cnt">' + counts[d] + '</span></button>';
   });
   elFilters.innerHTML = html;
@@ -477,13 +489,13 @@ function renderFilters() {
 function renderList() {
   var msgs = state.msgs.filter(function (m) {
     if ((!!(m && m.notice)) !== (state.tab === 'notice')) return false;
-    return state.filterDeck === 'all' || (m && String(m.deck_id || '') === state.filterDeck);
+    return state.filterDeck === 'all' || (m && filterKey(m) === state.filterDeck);
   });
   if (!msgs.length) {
     elList.innerHTML = '<p class="empty">' +
       (state.filterDeck === 'all'
         ? (state.tab === 'notice' ? '아직 허브 공지가 없습니다.<br>허브 운영에 관한 안내를 여기에 남겨 보세요.' : '아직 메시지가 없습니다.<br><b>환희</b>로 첫 메시지를 남겨 보세요.')
-        : '이 덱(<b>' + esc(deckLabel(state.filterDeck)) + '</b>)에 쌓인 메시지가 없습니다.') +
+        : '이 덱(<b>' + esc(state.tab === 'notice' ? noticeLabel(state.filterDeck) : deckLabel(state.filterDeck)) + '</b>)에 쌓인 메시지가 없습니다.') +
       '</p>';
     return;
   }
@@ -503,7 +515,7 @@ function renderList() {
     var avatar = me ? '' : '<span class="avatar ' + who + '"><img src="' + (AVATARS[m.sender] || AVATARS.pickle) +
       '" alt="" loading="lazy" decoding="async"></span>';
     var tags = '';
-    var deckChip = m.deck_id ? '<span class="deckChip" title="' + esc(m.deck_id) + '">' + esc(deckLabel(m.deck_id)) + '</span>'
+    var deckChip = m.notice ? '<span class="deckChip">' + esc(noticeLabel(noticeKey(m))) + '</span>' : m.deck_id ? '<span class="deckChip" title="' + esc(m.deck_id) + '">' + esc(deckLabel(m.deck_id)) + '</span>'
       : (m.chapter ? '<span class="deckChip">' + esc(chapterLabel(m.chapter)) + '</span>' : '');
     tags += '<span class="tag time">' + esc(hhmm(m.timestamp)) + '</span>';
     tags += readMarkup(m);
@@ -639,7 +651,7 @@ function send() {
     sender: state.sender,
     type: 'chat',
     deck_id: state.tab === 'notice' ? null : currentDeckId(),
-    chapter: (state.tab === 'notice' && elChapter.value) ? elChapter.value : undefined,
+    chapter: state.tab === 'notice' ? (elChapter.value || 'etc') : undefined,
     stage: null,
     to: state.tab === 'notice' ? [] : state.to.slice(),
     notice: state.tab === 'notice' ? true : undefined,
