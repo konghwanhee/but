@@ -4369,7 +4369,7 @@ function deckIsTest(d) {
 }
 /* 갤러리 배지·상세 헤더에 쓰는 표기.
    · 뷰티 브리핑은 호수를 쓰지 않고 발행일로만 부른다 — 배지는 `11/30`, 전체 표기도 `11/30`(2026-11-30 환희 님 지시).
-   · 나머지 챕터는 영문 코드 + 0 없는 호수: POINT 7 / TECH 2 / PICK 1 / BRIEF TEST / PICK TEST */
+   · 나머지 챕터는 0 없는 호수 숫자만(2026-11-30 환희 님 지시, 영문 코드 제거): 7 / 2 / 1 · 테스트는 BRIEF TEST / PICK TEST */
 function isBriefSeries(d) { return !!(d && d.series === 'briefing'); }
 function briefDateShort(d) {
   var m = String((d && d.date) || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -4384,7 +4384,7 @@ function issueLabel(d) {
   var raw = (d && d.issueNo !== undefined && d.issueNo !== null) ? String(d.issueNo).trim() : '';
   if (!raw) return tag;
   var n = Number(raw);
-  return tag + ' ' + (isNaN(n) ? raw : n);
+  return String(isNaN(n) ? raw : n);
 }
 function fmtDate(d) {
   var m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
