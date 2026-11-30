@@ -915,6 +915,9 @@ function init() {
   /* 허브의 채팅 팝업(iframe) 안에서는 돌아가기 링크를 숨긴다. */
   if (/[?&]embed=1(&|$)/.test(location.search)) document.body.classList.add('embed');
   state.token = lsGet(LS_PAT) || '';
+  /* 말하는 사람 고르기: 버튼은 숨겼고, 전용 링크 ?as=keyring|pickle|vve|hwanhee 로 열면 그 사람으로 저장된다. */
+  var asM = String(location.search || '').match(/[?&]as=([a-z]+)/);
+  if (asM && SENDERS[asM[1]]) lsSet(LS_SENDER, asM[1]);
   setSender(lsGet(LS_SENDER) || 'hwanhee');
   buildChapterOptions();
   buildDeckOptions();
