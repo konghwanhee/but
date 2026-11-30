@@ -21,7 +21,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="style.css?v=20261130br">
+<link rel="stylesheet" href="style.css?v=20261130bs">
 </head>
 <body>
 
@@ -203,7 +203,6 @@
           <span class="ext">메일 문의 ↗</span>
         </a>
       </section>
-      <p class="menuNote">표시된 숫자는 지금 선택한 조건에서 보이는 카드뉴스 수입니다. 테스트 항목은 결재·업로드 상태에서 빠집니다.</p>
     </div>
   </aside>
 </div>
@@ -305,7 +304,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130br"></script>
+<script src="app.js?v=20261130bs"></script>
 <script>
 /* 운영 규칙 세부 보기: 비밀번호를 넣으면 이 브라우저에서 암호화된 세부 규칙을 풀어 보여준다. */
 (function () {
@@ -318,7 +317,7 @@
     e.preventDefault();
     if (!pw.value) { msg.textContent = '비밀번호를 입력해 주세요.'; return; }
     msg.textContent = '확인 중…';
-    fetch('data/rules-detail.enc.json?v=20261130br', { cache: 'no-store' })
+    fetch('data/rules-detail.enc.json?v=20261130bs', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         return crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value), 'PBKDF2', false, ['deriveKey'])
@@ -357,7 +356,7 @@
   var modal = document.getElementById('chatModal');
   var frame = document.getElementById('chatFrame');
   var closeBtn = document.getElementById('chatClose');
-  var BUILD = '20261130br';
+  var BUILD = '20261130bs';
   var SRC = './chat/?embed=1&v=' + BUILD;
   if (!modal || !frame) return;
 
