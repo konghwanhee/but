@@ -497,21 +497,31 @@ function noticeKey(m) {
   return NOTICE_ORDER.indexOf(c) >= 0 ? c : 'etc';
 }
 function noticeLabel(k) { return k === 'etc' ? '기타' : chapterLabel(k); }
-function tabOf(m) { return m && m.reply_to ? 'reply' : (m && m.notice ? 'notice' : 'chat'); }
+function parentOf(m) {
+  if (!m || !m.reply_to) return null;
+  var p = findMsg(m.reply_to);
+  return p && p !== m ? p : null;
+}
+function rootOf(m) {
+  var x = m, g = 0;
+  while (x && g++ < 20) { var p = parentOf(x); if (!p) return x; x = p; }
+  return x;
+}
+function tabOf(m) { var r = rootOf(m); return r && r.notice ? 'notice' : 'chat'; }
 function filterKey(m) { return m && m.notice ? noticeKey(m) : (m && m.deck_id ? String(m.deck_id) : ''); }
 function renderFilters() {
   var counts = {};
   var order = [];
+  var replyCnt = 0;
   state.msgs.forEach(function (m) {
     if (!m || tabOf(m) !== state.tab) return;
+    if (parentOf(m)) { replyCnt++; return; }
     var d = filterKey(m);
     if (!d) return;
     if (!counts[d]) { counts[d] = 0; order.push(d); }
     counts[d]++;
   });
   if (state.tab === 'notice') order.sort(function (x, y) { return NOTICE_ORDER.indexOf(x) - NOTICE_ORDER.indexOf(y); });
-  /* 덱별 칩이 하나도 없으면 필터 줄 자체를 감춘다(전체 보기와 다름이 없다). */
-  var replyCnt = 0;
   if (!order.length && !replyCnt) {
     if (state.filterDeck !== 'all') state.filterDeck = 'all';
     elFilters.innerHTML = '';
@@ -530,50 +540,81 @@ function renderFilters() {
   elFilters.innerHTML = html;
 }
 
+function msgHtml(m, foldBtn) {
+  var me = m.sender === 'hwanhee';
+  var cls = 'msg ' + (me ? 'me' : 'them') + (m.sender === 'pickle' ? ' pickle' : m.sender === 'vve' ? ' vve' : '');
+  var who = m.sender === 'keyring' ? 'keyring' : m.sender === 'vve' ? 'vve' : 'pickle';
+  var badge = me ? '' : '<span class="badge ' + who + '">' +
+    (m.sender === 'keyring' ? 'KKIRIT' : m.sender === 'vve' ? 'VVE' : 'PPIKKU') + '</span>';
+  var avatar = me ? '' : '<span class="avatar ' + who + '"><img src="' + (AVATARS[m.sender] || AVATARS.pickle) +
+    '" alt="" loading="lazy" decoding="async"></span>';
+  var tags = '';
+  var deckChip = m.notice ? '<span class="deckChip">' + esc(noticeLabel(noticeKey(m))) + '</span>' : m.deck_id ? '<span class="deckChip" title="' + esc(m.deck_id) + '">' + esc(deckLabel(m.deck_id)) + '</span>'
+    : (m.chapter ? '<span class="deckChip">' + esc(chapterLabel(m.chapter)) + '</span>' : '');
+  tags += '<span class="tag time">' + esc(hhmm(m.timestamp)) + '</span>';
+  tags += readMarkup(m);
+  if (foldBtn) tags += '<button class="replyBtn" type="button" data-fold="' + esc(m.id) + '">접기</button>';
+  tags += '<button class="replyBtn" type="button" data-reply="' + esc(m.id) + '" aria-label="이 메시지에 답장">답장</button>';
+  tags += '<button class="delBtn" type="button" data-del="' + esc(m.id) + '" aria-label="이 메시지 삭제" title="이 메시지 삭제">삭제</button>';
+  return '<div class="' + cls + '" data-mid="' + esc(m.id) + '">' + avatar +
+    '<div class="msgBody">' +
+    '<div class="who"><span>' + esc(senderLabel(m)) + '</span>' + badge + toMarkup(m) + deckChip + '</div>' +
+    (m.reply_to && !parentOf(m) ? quoteMarkup(m) : '') +
+    '<div class="bubble">' + linkify(displayText(m)) + '</div>' +
+    '<div class="tags">' + tags + '</div>' +
+    '</div></div>';
+}
+
+function replyIcon(c) {
+  if (AVATARS[c.sender] && c.sender !== 'hwanhee') return '<span class="avatar rIcon"><img src="' + AVATARS[c.sender] + '" alt="' + esc(senderLabel(c)) + '"></span>';
+  return '<span class="avatar rIcon me" title="' + esc(senderLabel(c)) + '">' + esc(String(senderLabel(c)).slice(0, 1)) + '</span>';
+}
+
 function renderList() {
-  var msgs = state.msgs.filter(function (m) {
-    if (tabOf(m) !== state.tab) return false;
-    if (state.filterDeck === 'all') return true;
-    if (state.filterDeck === '__reply__') return !!(m && m.reply_to);
-    return !!m && filterKey(m) === state.filterDeck;
+  var kids = {}, roots = [];
+  state.msgs.forEach(function (m) {
+    if (!m || tabOf(m) !== state.tab) return;
+    var p = parentOf(m);
+    if (p) { (kids[p.id] = kids[p.id] || []).push(m); } else roots.push(m);
   });
-  if (!msgs.length) {
+  var f = state.filterDeck;
+  roots = roots.filter(function (r) {
+    if (f === 'all') return true;
+    if (f === '__reply__') return !!(kids[r.id] && kids[r.id].length);
+    return filterKey(r) === f;
+  });
+  if (!roots.length) {
     elList.innerHTML = '<p class="empty">' +
-      (state.filterDeck === 'all'
+      (f === 'all'
         ? (state.tab === 'notice' ? '아직 허브 공지가 없습니다.<br>허브 운영에 관한 안내를 여기에 남겨 보세요.' : '아직 메시지가 없습니다.<br><b>환희</b>로 첫 메시지를 남겨 보세요.')
-        : '이 덱(<b>' + esc(state.filterDeck === '__reply__' ? '답장' : state.tab === 'notice' ? noticeLabel(state.filterDeck) : deckLabel(state.filterDeck)) + '</b>)에 쌓인 메시지가 없습니다.') +
+        : '이 항목(<b>' + esc(f === '__reply__' ? '답장' : state.tab === 'notice' ? noticeLabel(f) : (NOTICE_ORDER.indexOf(f) >= 0 ? noticeLabel(f) : deckLabel(f))) + '</b>)에 쌓인 메시지가 없습니다.') +
       '</p>';
     return;
   }
+  function thread(id, depth) {
+    var out = '';
+    (kids[id] || []).forEach(function (c) {
+      var d = Math.min(depth, 3);
+      var open = !!state.open[c.id] || f === '__reply__';
+      if (open) {
+        out += '<div class="replyRow open d' + d + '"><span class="arrow">↳</span><div class="replyInner">' + msgHtml(c, f !== '__reply__') + '</div></div>';
+      } else {
+        out += '<div class="replyRow d' + d + '" data-mid="' + esc(c.id) + '"><span class="arrow">↳</span>' +
+          '<button class="replyFold" type="button" data-fold="' + esc(c.id) + '" aria-label="답장 내용 보기">' + replyIcon(c) + '<span class="rl">답장</span></button></div>';
+      }
+      out += thread(c.id, depth + 1);
+    });
+    return out;
+  }
   var prevDay = '';
   var html = '';
-  msgs.forEach(function (m) {
+  roots.forEach(function (m) {
     var dk = dayKey(m.timestamp);
     if (dk && dk !== prevDay) {
       html += '<div class="dayDivider">' + esc(dayLabel(m.timestamp)) + '</div>';
       prevDay = dk;
     }
-    var me = m.sender === 'hwanhee';
-    var cls = 'msg ' + (me ? 'me' : 'them') + (m.sender === 'pickle' ? ' pickle' : m.sender === 'vve' ? ' vve' : '');
-    var who = m.sender === 'keyring' ? 'keyring' : m.sender === 'vve' ? 'vve' : 'pickle';
-    var badge = me ? '' : '<span class="badge ' + who + '">' +
-      (m.sender === 'keyring' ? 'KKIRIT' : m.sender === 'vve' ? 'VVE' : 'PPIKKU') + '</span>';
-    var avatar = me ? '' : '<span class="avatar ' + who + '"><img src="' + (AVATARS[m.sender] || AVATARS.pickle) +
-      '" alt="" loading="lazy" decoding="async"></span>';
-    var tags = '';
-    var deckChip = m.notice ? '<span class="deckChip">' + esc(noticeLabel(noticeKey(m))) + '</span>' : m.deck_id ? '<span class="deckChip" title="' + esc(m.deck_id) + '">' + esc(deckLabel(m.deck_id)) + '</span>'
-      : (m.chapter ? '<span class="deckChip">' + esc(chapterLabel(m.chapter)) + '</span>' : '');
-    tags += '<span class="tag time">' + esc(hhmm(m.timestamp)) + '</span>';
-    tags += readMarkup(m);
-    if (m.reply_to && state.open[m.id]) tags += '<button class="replyBtn" type="button" data-fold="' + esc(m.id) + '">접기</button>';
-    tags += '<button class="replyBtn" type="button" data-reply="' + esc(m.id) + '" aria-label="이 메시지에 답장">답장</button>';
-    tags += '<button class="delBtn" type="button" data-del="' + esc(m.id) + '" aria-label="이 메시지 삭제" title="이 메시지 삭제">삭제</button>';
-    html += '<div class="' + cls + '" data-mid="' + esc(m.id) + '">' + avatar +
-      '<div class="msgBody">' +
-      '<div class="who"><span>' + esc(senderLabel(m)) + '</span>' + badge + toMarkup(m) + deckChip + '</div>' +
-      bubbleMarkup(m) +
-      '<div class="tags">' + tags + '</div>' +
-      '</div></div>';
+    html += msgHtml(m, false) + thread(m.id, 1);
   });
   elList.innerHTML = html;
 }
