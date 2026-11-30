@@ -4876,7 +4876,8 @@ function whoEl(d) {
   function find(k) { for (var i = 0; i < flow.length; i++) if (flow[i].k === k) return flow[i]; return null; }
   var done = !!(d.approved || d.publishedAt);
   var wr = find('write') || { who: 'pickle' };
-  var rv = find('review');
+  var rvs = flow.filter(function (x) { return x.k === 'review'; });
+  var rv = rvs.length ? rvs[rvs.length - 1] : null;
   var html = '';
   function step(img, name, label, on, tip) {
     return '<span class="fs' + (on ? ' on' : '') + '" title="' + esc(tip) + '">' +
@@ -4888,15 +4889,18 @@ function whoEl(d) {
   html += '<span class="wArrow">›</span>';
   if (rv && rv.who && REV_WHO[rv.who]) {
     var rw = REV_WHO[rv.who];
-    html += step(rw.img, rw.name, '검수', true, '검수 · ' + rw.name + (rv.at ? ' · ' + revShort(rv.at) : ''));
+    var tipAll = rvs.map(function (x, i) { var w = REV_WHO[x.who]; return (i + 1) + '차 ' + (w ? w.name : '삐꾸') + (x.at ? ' ' + revShort(x.at) : '') + (x.result ? ' · ' + x.result : ''); }).join('\n');
+    html += step(rw.img, rw.name, rvs.length > 1 ? '검수 ' + rvs.length + '회…' : '검수', true, '검수 ' + rvs.length + '회\n' + tipAll);
+    var ppl = {}; rvs.forEach(function (x) { ppl[x.who] = 1; });
+    if (Object.keys(ppl).length > 1) html += '<span class="wMore" title="' + esc(tipAll) + '">…</span>';
   } else if (rv && rv.note) {
     html += step(ww.img, ww.name, '검수', true, '검수 · ' + rv.note);
   } else {
     html += step('', '', '검수', false, done ? '검수 기록 없음' : '검수 전');
   }
   html += '<span class="wArrow">›</span>';
-  html += '<span class="fs' + (done ? ' on' : '') + '" title="' + (done ? '최종 검수·결재 완료 · 나' : '최종 검수·결재 대기 · 나') + '">' +
-    '<span class="wp me' + (done ? ' ok' : '') + '">나</span><i>결재</i></span>';
+  html += '<span class="fs' + (done ? ' on' : '') + '" title="' + (done ? '환희 님 최종 검수·결재 완료' : '환희 님 최종 검수·결재 대기') + '">' +
+    '<span class="wp me' + (done ? ' ok' : '') + '">나</span><i>검수·결재</i></span>';
   var row = document.createElement('div');
   row.className = 'whoRow flow';
   row.innerHTML = html;
