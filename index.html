@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="style.css?v=20261130aa">
+<link rel="stylesheet" href="style.css?v=20261130ab">
 </head>
 <body>
 
@@ -46,6 +46,11 @@
       </div>
     </section>
 
+    <div class="searchBar">
+      <input id="deckSearch" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="제목·주제·날짜 검색" aria-label="카드뉴스 검색">
+      <button class="searchClear" id="deckSearchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+
     <nav class="chapters" id="chapters" aria-label="챕터 필터"></nav>
     <div class="filterNote" id="filterNote" role="status" hidden></div>
 
@@ -77,6 +82,7 @@
       <button class="ghost approve" id="btnApprove" type="button" aria-pressed="false">결재</button>
       <button class="ghost" id="btnPngAll" type="button">전체 장표 PNG</button>
       <button class="solid" id="btnPng" type="button">현재 장표 PNG</button>
+      <button class="ghost" id="btnShare" type="button">공유 링크</button>
       <button class="ghost" id="btnJson" type="button">JSON 내보내기</button>
       <button class="ghost chatLinkGhost" type="button" data-chat-open aria-haspopup="dialog">💬 Chat</button>
     </div>
@@ -116,6 +122,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
+<div class="shareView" id="shareView" hidden></div>
 
 <!-- ============================================================ 결재 2차 확인 -->
 <div class="modal" id="cfmModal" hidden>
@@ -291,7 +298,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130aa"></script>
+<script src="app.js?v=20261130ab"></script>
 <script>
 /* 운영 규칙 세부 보기: 비밀번호를 넣으면 이 브라우저에서 암호화된 세부 규칙을 풀어 보여준다. */
 (function () {
@@ -304,7 +311,7 @@
     e.preventDefault();
     if (!pw.value) { msg.textContent = '비밀번호를 입력해 주세요.'; return; }
     msg.textContent = '확인 중…';
-    fetch('data/rules-detail.enc.json?v=20261130aa', { cache: 'no-store' })
+    fetch('data/rules-detail.enc.json?v=20261130ab', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         return crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value), 'PBKDF2', false, ['deriveKey'])
@@ -343,7 +350,7 @@
   var modal = document.getElementById('chatModal');
   var frame = document.getElementById('chatFrame');
   var closeBtn = document.getElementById('chatClose');
-  var BUILD = '20261130aa';
+  var BUILD = '20261130ab';
   var SRC = './chat/?embed=1&v=' + BUILD;
   if (!modal || !frame) return;
 
