@@ -821,3 +821,13 @@ body.chatOpen{overflow:hidden}
 .wp,.gAv,.avatar,.pres,.chipAv{background:#fff}
 .wp,.gAv{box-shadow:0 0 0 1px #ebe8e2 inset}
 img[src$="ppui-avatar.jpg"]{filter:brightness(1.06)}
+
+/* 모바일: 채팅 팝업을 화면 거의 전체로, 상단 바 압축 (쁘이) */
+@media (max-width:760px){
+  .chatPanel{height:calc(100dvh - 10px);border-radius:12px 12px 0 0}
+  .chatBar{padding:5px 10px;gap:8px}
+  .chatBar h2{font-size:12px}
+  .chatBarLogo{height:13px}
+  .chatBar .chatHint{display:none}
+  .chatClose{width:26px;height:26px;font-size:15px;border-radius:7px}
+}
