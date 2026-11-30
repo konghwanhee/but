@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="style.css?v=20261130q">
+<link rel="stylesheet" href="style.css?v=20261130r">
 </head>
 <body>
 
@@ -212,8 +212,8 @@
           <p class="gIntroTx">뷰티·코스메틱·더마·에스테틱 산업의 판도부터 성분·기술 원리, 데일리 산업 속보, 소비자 화제 이슈까지 — <b>4개 챕터</b>로 풀어내는 인사이트 매거진입니다. "무슨 일이 있었나"를 넘어 <b>왜 그렇게 움직이는지</b>를 읽어요.</p>
           <ul class="gIntroRoles">
             <li><b>BRIEF 브리핑</b><span>날짜별 뷰티 산업 속보를 중요도 순으로. 업계 종사자·실무자께 추천해요.<br><i><em>발행</em>평일 매일</i></span></li>
-            <li><b>POINT 포인트</b><span>유통·제조·자본·글로벌, 산업 구조와 판도. 시장 흐름을 읽고 싶은 분께 추천해요.<br><i><em>발행</em>월, 수, 금 오전 8시 (4부작 주는 토요일 오전 8시 추가)</i></span></li>
-            <li><b>TECH 테크</b><span>성분·제형·전달체·기기의 원리와 기전. "왜 그렇게 작동하지?"가 궁금한 분께 추천해요.<br><i><em>발행</em>토요일 오전 8시 (포인트 4부작 주는 쉬어요)</i></span></li>
+            <li><b>POINT 포인트</b><span>유통·제조·자본·글로벌, 산업 구조와 판도. 시장 흐름을 읽고 싶은 분께 추천해요.<br><i><em>발행</em>월, 수, 금 오전 8시</i></span></li>
+            <li><b>TECH 테크</b><span>성분·제형·전달체·기기의 원리와 기전. "왜 그렇게 작동하지?"가 궁금한 분께 추천해요.<br><i><em>발행</em>토요일 오전 8시</i></span></li>
             <li><b>PICK 픽</b><span>소비자 눈높이의 신제품·이슈 체크리스트. 뷰티 소비 트렌드가 궁금한 분께 추천해요.<br><i><em>발행</em>화제 이슈가 생길 때 수시로</i></span></li>
           </ul>
 
@@ -277,7 +277,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130q"></script>
+<script src="app.js?v=20261130r"></script>
 <script>
 /* 운영 규칙 세부 보기: 비밀번호를 넣으면 이 브라우저에서 암호화된 세부 규칙을 풀어 보여준다. */
 (function () {
@@ -290,7 +290,7 @@
     e.preventDefault();
     if (!pw.value) { msg.textContent = '비밀번호를 입력해 주세요.'; return; }
     msg.textContent = '확인 중…';
-    fetch('data/rules-detail.enc.json?v=20261130q', { cache: 'no-store' })
+    fetch('data/rules-detail.enc.json?v=20261130r', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         return crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value), 'PBKDF2', false, ['deriveKey'])
@@ -329,7 +329,7 @@
   var modal = document.getElementById('chatModal');
   var frame = document.getElementById('chatFrame');
   var closeBtn = document.getElementById('chatClose');
-  var BUILD = '20261130q';
+  var BUILD = '20261130r';
   var SRC = './chat/?embed=1&v=' + BUILD;
   if (!modal || !frame) return;
 
