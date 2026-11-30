@@ -562,12 +562,12 @@ function msgHtml(m, foldBtn) {
     (m.reply_to && !parentOf(m) ? quoteMarkup(m) : '') +
     '<div class="bubble">' + linkify(displayText(m)) + '</div>' +
     '<div class="tags">' + tags + '</div>' +
-    '</div></div>';
+    '</div>' + (me ? '<span class="avatar owner"><img src="assets/hwanhee-avatar.svg" alt="환희" loading="lazy" decoding="async"></span>' : '') + '</div>';
 }
 
 function replyIcon(c) {
   if (AVATARS[c.sender] && c.sender !== 'hwanhee') return '<span class="avatar rIcon"><img src="' + AVATARS[c.sender] + '" alt="' + esc(senderLabel(c)) + '"></span>';
-  return '<span class="avatar rIcon me" title="' + esc(senderLabel(c)) + '">' + esc(String(senderLabel(c)).slice(0, 1)) + '</span>';
+  return '<span class="avatar rIcon"><img src="assets/hwanhee-avatar.svg" alt="' + esc(senderLabel(c)) + '"></span>';
 }
 
 function renderList() {
