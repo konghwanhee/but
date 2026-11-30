@@ -3075,6 +3075,39 @@ function pMix(a, b, t) {
     Math.round(x[1] * (1 - t) + y[1] * t) + ',' + Math.round(x[2] * (1 - t) + y[2] * t) + ')';
 }
 function pSmooth(t) { return t * t * (3 - 2 * t); }
+/* 띠 사진을 아래로 갈수록 흐리게 + 딥 컬러로 잠근다 (2026-11-30 환희 님 지시:
+   "그라데이션이 너무 구분지어져 있는데 조금 더 자연스럽게").
+   scripts/beauty_pick_carousel.py 의 `fade_to_deep` 과 같은 곡선이다:
+   흐림 단계를 함께 올려 사진이 녹아 들어가고, 알파는 smoothstep^gamma 로
+   y1 에서 정확히 255(=딥 컬러 원값)에 닿는다. */
+function pBandDissolve(y0, y1) {
+  function pass(r, from, to) {
+    var off = document.createElement('canvas');
+    off.width = W; off.height = 470;
+    var c = off.getContext('2d');
+    try { c.filter = 'blur(' + r + 'px)'; } catch (e) { }
+    c.drawImage(cv, 0, 0, W, 470, 0, 0, W, 470);
+    try { c.filter = 'none'; } catch (e) { }
+    var g = c.createLinearGradient(0, from, 0, to);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, 'rgba(0,0,0,1)');
+    c.globalCompositeOperation = 'destination-in';
+    c.fillStyle = g; c.fillRect(0, 0, W, 470);
+    _ctx.drawImage(off, 0, 0);
+  }
+  var span = y1 - y0;
+  pass(6, y0, y0 + span * 0.6);
+  pass(18, y0 + span * 0.5, y1);
+}
+function pFadeDeep(y0, y1, rgb, gamma) {
+  var g = _ctx.createLinearGradient(0, y0, 0, y1);
+  for (var i = 0; i <= 96; i++) {
+    var t = i / 96, a = Math.pow(pSmooth(t), gamma);
+    g.addColorStop(t, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a.toFixed(4) + ')');
+  }
+  _ctx.fillStyle = g;
+  _ctx.fillRect(0, y0, W, y1 - y0);
+}
 /* 구간별 알파가 있는 세로 스크림. stops 는 [[dy, alpha(0~255)], …] */
 function pStops(x, y, w, h, rgb, stops) {
   var g = _ctx.createLinearGradient(0, y, 0, y + h);
@@ -4086,6 +4119,12 @@ function pickClosing(s, page, total) {
     });
     pStops(0, 0, W, bandH, s.bg_scrim_rgb ? pRGB(s.bg_scrim_rgb) : [8, 10, 14],
       s.bg_scrim || [[0, 130], [200, 60], [bandH, 20]]);
+    // 긴 페이드 — `bg_fade` = [시작 y, 끝 y, 감마]. 없으면 예전처럼 scrim 만 쓴다.
+    if (s.bg_fade) {
+      var f0 = Number(s.bg_fade[0]), f1 = Number(s.bg_fade[1]), fg = Number(s.bg_fade[2]) || 1.5;
+      pBandDissolve(f0, f1);
+      pFadeDeep(f0, f1, s.bg_scrim_rgb ? pRGB(s.bg_scrim_rgb) : pRGB(pDeep()), fg);
+    }
   } else {
     var g = _ctx.createLinearGradient(0, 0, 0, H);
     for (var i = 0; i <= 24; i++) {

@@ -252,7 +252,7 @@
         "FAN BALM"
       ],
       "sources_label": "SOURCES",
-      "bg_image": "assets/p03-laneige-worn-band.jpg",
+      "bg_image": "assets/p03-laneige-worn-band-7340e7.jpg",
       "bg_focus": 0.5,
       "bg_scrim": [
         [
@@ -261,22 +261,23 @@
         ],
         [
           140,
-          102
+          104
         ],
         [
-          240,
-          60
+          220,
+          55
         ],
         [
-          380,
-          78
-        ],
-        [
-          470,
-          120
+          300,
+          0
         ]
       ],
-      "bg_scrim_rgb": "#0F1B2E"
+      "bg_scrim_rgb": "#0F1B2E",
+      "bg_fade": [
+        290,
+        470,
+        1.6
+      ]
     }
   ],
   "family": "pick",
