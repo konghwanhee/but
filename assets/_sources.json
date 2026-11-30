@@ -363,6 +363,13 @@
     "h": 742,
     "bytes": 194783
   },
+  "assets/cover_hk.jpg": {
+    "sha1": "1b0706ed07b64ed6d6e2ed5a148e72f1e67f0f50",
+    "source": "downloads/beauty-brief-2026-11-30/src/cover_hk.jpg",
+    "w": 768,
+    "h": 1024,
+    "bytes": 108523
+  },
   "assets/cover_iope_retinol.jpg": {
     "sha1": "9d552382b67c4474dbb6b9f9e990afaefc4631e1",
     "source": "downloads/beauty-tech-src/cover_iope_retinol.jpg",
@@ -692,12 +699,26 @@
     "h": 3447,
     "bytes": 249538
   },
+  "assets/musinsa.png": {
+    "sha1": "627c8c294ef68a8025837c991161aeb2f834f2f0",
+    "source": "downloads/beauty-brief-2026-11-30/logo/musinsa.png",
+    "w": 960,
+    "h": 162,
+    "bytes": 12292
+  },
   "assets/oligio_mono.png": {
     "sha1": "8c826a7256229616df3c9172b08e983a3c42e1ea",
     "source": "downloads/brand-src/oligio_mono.png",
     "w": 261,
     "h": 98,
     "bytes": 1111
+  },
+  "assets/oliveyoung.png": {
+    "sha1": "3f1910335dec1fe6abfa6f9c9b1cf0d3fd912f1a",
+    "source": "downloads/beauty-brief-2026-11-30/logo/oliveyoung.png",
+    "w": 960,
+    "h": 158,
+    "bytes": 23033
   },
   "assets/oliveyoung_logo.png": {
     "sha1": "8bd21375926c25e4613a24355a88325a0a86a96b",
