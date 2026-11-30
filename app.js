@@ -6256,10 +6256,23 @@ function statusLabelOf(key) {
   for (var i = 0; i < STATUS_FILTERS.length; i++) if (STATUS_FILTERS[i].key === key) return STATUS_FILTERS[i].label;
   return '전체';
 }
+var SEARCH_CAP = {}, searchLoaded = false;
+/* 검색용 캡션 색인: 발행된 카드뉴스의 캡션만 처음 검색할 때 한 번 불러온다. */
+function loadSearchIndex() {
+  if (searchLoaded) return;
+  searchLoaded = true;
+  var jobs = (MANIFEST.decks || []).filter(function (d) { return d && d.publishedAt && !deckIsTest(d); }).map(function (d) {
+    return fetch(d.jsonPath || ('data/' + d.id + '.json'), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.caption) SEARCH_CAP[d.id] = String(j.caption); })
+      .catch(function () { });
+  });
+  Promise.all(jobs).then(function () { if (filterQuery) renderGallery(); });
+}
 function deckMatchesQuery(d) {
   if (!filterQuery) return true;
   var ch = chapterOf(d.series);
-  var hay = [d.title, d.subtitle, d.seriesLabel, ch.label, ch.short, ch.badge, issueLabel(d), fmtDate(d.date), d.date].join(' ').toLowerCase();
+  var hay = [d.title, d.subtitle, d.seriesLabel, ch.label, ch.short, ch.badge, issueLabel(d), fmtDate(d.date), d.date, (d.publishedAt && SEARCH_CAP[d.id]) || ''].join(' ').toLowerCase();
   return filterQuery.toLowerCase().split(/\s+/).filter(Boolean).every(function (t) { return hay.indexOf(t) >= 0; });
 }
 function wireSearch() {
@@ -6272,7 +6285,8 @@ function wireSearch() {
     GAL.page = {};
     renderGallery();
   }
-  inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(apply, 120); });
+  inp.addEventListener('focus', loadSearchIndex);
+  inp.addEventListener('input', function () { loadSearchIndex(); clearTimeout(t); t = setTimeout(apply, 120); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(t); apply(); inp.blur(); } });
   if (clr) clr.addEventListener('click', function () { inp.value = ''; apply(); inp.focus(); });
 }
