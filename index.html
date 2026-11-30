@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="style.css?v=20261130o">
+<link rel="stylesheet" href="style.css?v=20261130p">
 </head>
 <body>
 
@@ -216,8 +216,17 @@
             <li><b>TECH 테크</b><span>성분·제형·전달체·기기의 원리와 기전. "왜 그렇게 작동하지?"가 궁금한 분께 추천해요.<br><i>발행 · 토 08:00 (포인트 4부작 주는 쉬어요)</i></span></li>
             <li><b>PICK 픽</b><span>소비자 눈높이의 신제품·이슈 체크리스트. 뷰티 소비 트렌드가 궁금한 분께 추천해요.<br><i>발행 · 화제 이슈가 생길 때 수시로</i></span></li>
           </ul>
-          <p class="gIntroTx">모든 콘텐츠는 4:5 카드를 한 장씩 넘겨보는 캐러셀이고, 출처는 카드에 남겨요. 이 허브에서 발행분을 챕터별로 모아 볼 수 있어요.</p>
+
         </div>
+      </section>
+
+      <section class="gSec">
+        <h3 class="gSecT"><span class="gNo">02</span>이렇게 읽어 주세요</h3>
+        <ul class="gRules">
+          <li><span class="gRuleT">카드뉴스</span><p>모든 콘텐츠는 4:5 카드를 한 장씩 넘겨보는 캐러셀이에요.</p></li>
+          <li><span class="gRuleT">출처</span><p>출처는 카드에 남겨요.</p></li>
+          <li><span class="gRuleT">모아 보기</span><p>이 허브에서 발행분을 챕터별로 모아 볼 수 있어요.</p></li>
+        </ul>
       </section>
     </div>
   </div>
@@ -268,7 +277,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130o"></script>
+<script src="app.js?v=20261130p"></script>
 <script>
 /* 운영 규칙 세부 보기: 비밀번호를 넣으면 이 브라우저에서 암호화된 세부 규칙을 풀어 보여준다. */
 (function () {
@@ -281,7 +290,7 @@
     e.preventDefault();
     if (!pw.value) { msg.textContent = '비밀번호를 입력해 주세요.'; return; }
     msg.textContent = '확인 중…';
-    fetch('data/rules-detail.enc.json?v=20261130o', { cache: 'no-store' })
+    fetch('data/rules-detail.enc.json?v=20261130p', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         return crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value), 'PBKDF2', false, ['deriveKey'])
@@ -320,7 +329,7 @@
   var modal = document.getElementById('chatModal');
   var frame = document.getElementById('chatFrame');
   var closeBtn = document.getElementById('chatClose');
-  var BUILD = '20261130o';
+  var BUILD = '20261130p';
   var SRC = './chat/?embed=1&v=' + BUILD;
   if (!modal || !frame) return;
 
