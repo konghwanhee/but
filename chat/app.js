@@ -537,7 +537,7 @@ function syncTabs() {
     b.querySelector('.cnt').textContent = t === 'notice' ? nn : nc;
   });
   document.body.classList.toggle('tabNotice', state.tab === 'notice');
-  elInput.placeholder = state.tab === 'notice' ? '허브 공지·운영 안내를 입력하세요 (받는 사람 선택 없음)' : '받는 사람을 먼저 고르고 메시지를 입력하세요';
+  elInput.placeholder = state.tab === 'notice' ? '허브 공지·운영 안내 입력' : '받는 사람 선택 후 입력';
 }
 (function () {
   var box = document.getElementById('chatTabs');
