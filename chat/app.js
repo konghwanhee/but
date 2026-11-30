@@ -968,11 +968,13 @@ function setSender(s) {
   elInput.placeholder = '받는 사람을 먼저 고르고 메시지를 입력하세요';
 }
 /* 받는 사람(복수 선택 가능) — 보내기 전에 반드시 하나 이상 골라야 한다. */
-var TO_ORDER = ['pickle', 'keyring', 'vve'];
+var TO_ORDER = ['hwanhee', 'pickle', 'keyring', 'vve'];
+var TO_ALL = ['pickle', 'keyring', 'vve'];
+function allOn() { return TO_ALL.every(function (w) { return state.to.indexOf(w) >= 0; }); }
 function syncTo() {
   Array.prototype.forEach.call(elSeg.querySelectorAll('button[data-to]'), function (b) {
     var w = b.getAttribute('data-to');
-    var on = w === 'all' ? state.to.length === TO_ORDER.length : state.to.indexOf(w) >= 0;
+    var on = w === 'all' ? allOn() : state.to.indexOf(w) >= 0;
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
@@ -980,7 +982,11 @@ function syncTo() {
   if (box) box.classList.toggle('need', false);
 }
 function toggleTo(w) {
-  if (w === 'all') state.to = state.to.length === TO_ORDER.length ? [] : TO_ORDER.slice();
+  if (w === 'all') {
+    if (allOn()) state.to = state.to.filter(function (x) { return TO_ALL.indexOf(x) < 0; });
+    else TO_ALL.forEach(function (x) { if (state.to.indexOf(x) < 0) state.to.push(x); });
+    state.to.sort(function (x, y) { return TO_ORDER.indexOf(x) - TO_ORDER.indexOf(y); });
+  }
   else {
     var i = state.to.indexOf(w);
     if (i >= 0) state.to.splice(i, 1); else state.to.push(w);
@@ -1010,7 +1016,7 @@ function toMarkup(m) {
   var r = recipientsOf(m);
   if (!r.length) return '';
   return '<span class="toChips" title="받는 사람"><i>→</i>' + r.map(function (w) {
-    return TO_IMG[w]
+    return w === 'hwanhee' ? '<span class="toChip icon crown" title="환희">👑</span>' : TO_IMG[w]
       ? '<span class="toChip icon" title="' + esc(SENDERS[w] || w) + '"><img src="' + TO_IMG[w] + '" alt="' + esc(SENDERS[w] || w) + '"></span>'
       : '<span class="toChip" title="' + esc(SENDERS[w] || w) + '">' + esc(SENDERS[w] || w) + '</span>';
   }).join('') + '</span>';
