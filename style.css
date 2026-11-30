@@ -839,3 +839,7 @@ img[src$="ppui-avatar.jpg"]{filter:brightness(1.06)}
 /* 매거진 소개: 쁘이 아이콘 투명 배경 (쁘이) */
 .gAv.gT{background:transparent!important;box-shadow:none!important;border-radius:0;overflow:visible}
 .gAv.gT img{object-fit:contain}
+
+/* 도구줄 '원본으로 되돌리기' — 수정본이 있을 때만 표시 */
+#btnRevert[hidden]{display:none}
+#btnRevert{color:#b3261e;border-color:#e6b8b4}
