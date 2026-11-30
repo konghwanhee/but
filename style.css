@@ -771,3 +771,10 @@ body.chatOpen{overflow:hidden}
 .gSub li{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:10px;background:#f6f6f7;font-size:13px;line-height:1.5}
 .gSub li em{flex:0 0 58px;font-style:normal;font-weight:800;font-size:12px;color:#111;padding-top:1px}
 .gSub li span{flex:1;min-width:0;color:#333}
+
+/* 항목형 설명: 바깥 번호 배지·테두리가 안쪽 줄에 겹치던 문제 수정 (쁘이) */
+.gRules .gSub{margin:8px 0 0;padding:0}
+.gRules .gSub li{position:static;margin:0;padding:8px 10px;border:0;border-radius:10px;background:#f6f6f7}
+.gRules .gSub li::before{content:none;display:none;counter-increment:none}
+.gRules .gSub li em{flex:0 0 74px;white-space:nowrap}
+.gRules .gSub li span{flex:1;min-width:0;font-size:13px;line-height:1.5;color:#333;word-break:keep-all}
