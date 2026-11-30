@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-30T17:51:31+09:00",
+ "updated": "2026-11-30T18:18:41+09:00",
  "note": "쁘이가 15분 점검마다 갱신 · 허브 카드 상태/직전 검수자/보완본 변경 표시용",
  "decks": {
   "beauty-brief-2026-11-30": {
    "key": "4_sent_to_but|2026-11-30T17:35:00+09:00|2026-11-30T17:28:39+09:00|2026-11-30T17:34:00+09:00|",
    "dataUpdated": "2026-11-30T08:44:23.731Z",
-   "stage": "pending",
+   "stage": "published",
    "last": "pickle",
    "lastAt": "2026-11-30T17:34:00+09:00",
    "rev": 2,
@@ -21,7 +21,24 @@
      2
     ]
    },
-   "baselineAt": "2026-11-30T17:28:39+09:00"
+   "baselineAt": "2026-11-30T17:28:39+09:00",
+   "flow": [
+    {
+     "k": "write",
+     "who": "pickle",
+     "at": "2026-11-30T17:20:00+09:00"
+    },
+    {
+     "k": "review",
+     "who": "keyring",
+     "at": "2026-11-30T17:43:51+09:00"
+    },
+    {
+     "k": "approve",
+     "who": "owner",
+     "at": "2026-11-30T17:44:04+09:00"
+    }
+   ]
   },
   "beauty-pick-03": {
    "key": "4_sent_to_but|2026-11-28T07:18:00+09:00|2026-11-27T18:35:05+09:00|2026-11-28T07:20:00+09:00|",
@@ -42,7 +59,145 @@
      5
     ]
    },
-   "baselineAt": "2026-11-27T18:35:05+09:00"
+   "baselineAt": "2026-11-27T18:35:05+09:00",
+   "flow": [
+    {
+     "k": "write",
+     "who": "pickle",
+     "at": "2026-11-27T13:20:00+09:00"
+    },
+    {
+     "k": "review",
+     "who": "vve",
+     "at": "2026-11-27T18:35:00+09:00"
+    }
+   ]
+  },
+  "beauty-point-01": {
+   "stage": "published",
+   "last": "pickle",
+   "rev": 1,
+   "flow": [
+    {
+     "k": "write",
+     "who": "pickle"
+    },
+    {
+     "k": "review",
+     "who": null,
+     "note": "삐꾸 2차 검증(끼릿 검수 기록 없음)"
+    },
+    {
+     "k": "approve",
+     "who": "owner",
+     "at": "2026-11-22T20:05:00+09:00"
+    }
+   ]
+  },
+  "beauty-point-02": {
+   "stage": "published",
+   "last": "pickle",
+   "rev": 1,
+   "flow": [
+    {
+     "k": "write",
+     "who": "pickle"
+    },
+    {
+     "k": "review",
+     "who": null,
+     "note": "삐꾸 2차 검증(끼릿 검수 기록 없음)"
+    },
+    {
+     "k": "approve",
+     "who": "owner",
+     "at": "2026-11-22T20:06:00+09:00"
+    }
+   ]
+  },
+  "beauty-point-03": {
+   "stage": "published",
+   "last": "pickle",
+   "rev": 1,
+   "flow": [
+    {
+     "k": "write",
+     "who": "pickle"
+    },
+    {
+     "k": "review",
+     "who": null,
+     "note": "삐꾸 2차 검증(끼릿 검수 기록 없음)"
+    },
+    {
+     "k": "approve",
+     "who": "owner",
+     "at": "2026-11-22T20:07:00+09:00"
+    }
+   ]
+  },
+  "beauty-tech-01": {
+   "stage": "published",
+   "last": "pickle",
+   "rev": 1,
+   "flow": [
+    {
+     "k": "write",
+     "who": "pickle"
+    },
+    {
+     "k": "review",
+     "who": null,
+     "note": "삐꾸 2차 검증(끼릿 검수 기록 없음)"
+    },
+    {
+     "k": "approve",
+     "who": "owner",
+     "at": "2026-11-27T08:51:00+09:00"
+    }
+   ]
+  },
+  "beauty-pick-01": {
+   "stage": "published",
+   "last": "pickle",
+   "rev": 1,
+   "flow": [
+    {
+     "k": "write",
+     "who": "pickle"
+    },
+    {
+     "k": "review",
+     "who": null,
+     "note": "삐꾸 2차 검증(끼릿 검수 기록 없음)"
+    },
+    {
+     "k": "approve",
+     "who": "owner",
+     "at": "2026-11-24T07:57:00+09:00"
+    }
+   ]
+  },
+  "beauty-pick-02": {
+   "stage": "published",
+   "last": "pickle",
+   "rev": 1,
+   "flow": [
+    {
+     "k": "write",
+     "who": "pickle"
+    },
+    {
+     "k": "review",
+     "who": null,
+     "note": "삐꾸 2차 검증(끼릿 검수 기록 없음)"
+    },
+    {
+     "k": "approve",
+     "who": "owner",
+     "at": "2026-11-26T08:31:00+09:00"
+    }
+   ]
   }
  }
 }
