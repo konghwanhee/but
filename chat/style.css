@@ -271,3 +271,9 @@ body.embed .loginLogo{margin-top:4px}
 /* 친구 아이콘: 흰 배경 통일 (쁘이) */
 .avatar,.pres,.chipAv{background:#fff}
 img[src$="ppui-avatar.jpg"]{filter:brightness(1.06)}
+
+/* 아이콘 흰 배경 보정: 네모 모서리가 보이지 않게 이미지에만 흰색 (쁘이) */
+.pres{background:transparent}
+.topPair img,.pres img{background:#fff;border-radius:50%}
+.avatar,.avatar.pickle,.avatar.vve,.avatar.keyring{background:#fff;border-radius:50%}
+.chipAv{background:#fff;border-radius:50%}
