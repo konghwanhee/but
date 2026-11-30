@@ -12,7 +12,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="style.css?v=20261130al">
+<link rel="stylesheet" href="style.css?v=20261130am">
 <script>
 /* 라이브 점검용: 페이지에서 난 스크립트 오류를 모아 둔다(사용자에게는 보이지 않음). */
 window.__chatErrors = [];
@@ -87,12 +87,12 @@ window.addEventListener('unhandledrejection', function (e) { window.__chatErrors
 
   <form class="composer" id="composer" autocomplete="off">
     <div class="composerTop">
-      <div class="seg" id="senderSeg" role="group" aria-label="말하는 사람">
-        <button type="button" data-sender="hwanhee" class="on">환희</button>
-        <button type="button" data-sender="keyring"><img class="chipAv" src="assets/kkirit-avatar-t.png" alt="">끼릿</button>
-        <button type="button" data-sender="pickle"><img class="chipAv" src="assets/ppikku-avatar-t.png" alt="">삐꾸</button>
-        <button type="button" data-sender="vve"><img class="chipAv" src="assets/ppui-avatar-t.png" alt="">쁘이</button>
-      </div>
+      <div class="toBox" id="toBox"><span class="toLabel">받는 사람 <b>필수</b></span><div class="seg" id="senderSeg" role="group" aria-label="받는 사람 (복수 선택 가능)">
+        <button type="button" data-to="keyring"><img class="chipAv" src="assets/kkirit-avatar-t.png" alt="">끼릿</button>
+        <button type="button" data-to="pickle"><img class="chipAv" src="assets/ppikku-avatar-t.png" alt="">삐꾸</button>
+        <button type="button" data-to="vve"><img class="chipAv" src="assets/ppui-avatar-t.png" alt="">쁘이</button>
+        <button type="button" data-to="all">전체</button>
+      </div></div>
     </div>
     <div class="composerMid">
       <select id="chapterSel" aria-label="챕터 선택">
@@ -118,6 +118,6 @@ window.addEventListener('unhandledrejection', function (e) { window.__chatErrors
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=20261130al"></script>
+<script src="app.js?v=20261130am"></script>
 </body>
 </html>
