@@ -267,3 +267,7 @@ body.embed .topSub{font-size:11.5px}
 body.embed .loginCard{margin-top:0}
 body.embed .loginEyebrow{margin-top:0}
 body.embed .loginLogo{margin-top:4px}
+
+/* 친구 아이콘: 흰 배경 통일 (쁘이) */
+.avatar,.pres,.chipAv{background:#fff}
+img[src$="ppui-avatar.jpg"]{filter:brightness(1.06)}
