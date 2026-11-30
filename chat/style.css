@@ -385,3 +385,8 @@ body.asOwner .seg button[data-to="hwanhee"]{display:none}
 .seg button img.chipAv[src$="crown.svg"]{background:#fff!important;border-radius:50%!important}
 .toChip.crown img{width:20px;height:20px}
 @media (max-width:760px){.toChip.crown img{width:16px;height:16px}}
+
+/* 환희 님 아이콘 (쁘이) */
+.msg.me .avatar.owner{flex:0 0 auto;order:2}
+.msg.me .msgBody{order:1}
+.avatar.owner img{object-fit:contain}
