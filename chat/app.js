@@ -18,7 +18,7 @@ var LS_PAT = 'agentchat:pat';
 var LS_SENDER = 'agentchat:sender';
 
 var SENDERS = { hwanhee: '환희', keyring: '끼릿', pickle: '삐꾸', vve: '쁘이' };
-var AVATARS = { keyring: 'assets/kkirit-avatar-w.png', pickle: 'assets/ppikku-avatar-w.png', vve: 'assets/ppui-avatar.jpg' };
+var AVATARS = { keyring: 'assets/kkirit-avatar-t.png', pickle: 'assets/ppikku-avatar-t.png', vve: 'assets/ppui-avatar-t.png' };
 var READ_ORDER = ['keyring', 'pickle', 'vve', 'hwanhee'];
 
 /* 챕터·호수 선택 — deck_id 는 지금처럼 문자열 그대로 저장하고, 화면에는 사람이 읽는 라벨로 보여준다. */
