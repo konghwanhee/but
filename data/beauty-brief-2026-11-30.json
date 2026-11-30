@@ -610,5 +610,9 @@
   "uploaded": false,
   "uploadedAt": "",
   "instagramUrl": "",
-  "__briefBody": 28
+  "__briefBody": 28,
+  "approved": true,
+  "approvedAt": "2026-11-30T08:44:04.420Z",
+  "scheduledUploadAt": "2026-11-30T18:00:00+09:00",
+  "publishedAt": null
 }
