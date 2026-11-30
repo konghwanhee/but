@@ -835,3 +835,7 @@ img[src$="ppui-avatar.jpg"]{filter:brightness(1.06)}
 /* 챕터 제목: 뷰티 포인트 • POINT ——— n (쁘이) */
 .chapterHead .en{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.08em;white-space:nowrap}
 .chapterHead .en i{font-style:normal;margin-right:2px}
+
+/* 매거진 소개: 쁘이 아이콘 투명 배경 (쁘이) */
+.gAv.gT{background:transparent!important;box-shadow:none!important;border-radius:0;overflow:visible}
+.gAv.gT img{object-fit:contain}
