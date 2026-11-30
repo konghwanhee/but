@@ -508,7 +508,7 @@ function renderList() {
     html += '<div class="' + cls + '">' + avatar +
       '<div class="msgBody">' +
       '<div class="who"><span>' + esc(senderLabel(m)) + '</span>' + badge + toMarkup(m) + '</div>' +
-      '<div class="bubble">' + linkify(m.text) + '</div>' +
+      '<div class="bubble">' + linkify(displayText(m)) + '</div>' +
       '<div class="tags">' + tags + '</div>' +
       '</div></div>';
   });
@@ -821,9 +821,30 @@ function toggleTo(w) {
   }
   syncTo();
 }
+var TO_IMG = { keyring: 'assets/kkirit-avatar-t.png', pickle: 'assets/ppikku-avatar-t.png', vve: 'assets/ppui-avatar-t.png' };
+var MENTION_RE = /@(끼릿|삐꾸|쁘이|환희)/g;
+var NAME2KEY = { '끼릿': 'keyring', '삐꾸': 'pickle', '쁘이': 'vve', '환희': 'hwanhee' };
+/* 받는 사람: to 필드가 있으면 그것을, 없으면 본문 속 @이름에서 찾아 직접 이름으로 보여 준다. */
+function recipientsOf(m) {
+  if (!m) return [];
+  if (Array.isArray(m.to) && m.to.length) return m.to;
+  var out = [], t = String(m.text || ''), mm;
+  MENTION_RE.lastIndex = 0;
+  while ((mm = MENTION_RE.exec(t))) { var k = NAME2KEY[mm[1]]; if (k && out.indexOf(k) < 0 && k !== m.sender) out.push(k); }
+  return out;
+}
+function displayText(m) {
+  var r = recipientsOf(m);
+  var t = String(m.text || '');
+  if (!r.length) return t;
+  return t.replace(MENTION_RE, '').replace(/^[\s,]+/, '').replace(/ {2,}/g, ' ');
+}
 function toMarkup(m) {
-  if (!m || !Array.isArray(m.to) || !m.to.length) return '';
-  return '<span class="toTag">→ ' + m.to.map(function (w) { return esc(SENDERS[w] || w); }).join('·') + '</span>';
+  var r = recipientsOf(m);
+  if (!r.length) return '';
+  return '<span class="toChips" title="받는 사람"><i>→</i>' + r.map(function (w) {
+    return '<span class="toChip">' + (TO_IMG[w] ? '<img src="' + TO_IMG[w] + '" alt="">' : '') + esc(SENDERS[w] || w) + '</span>';
+  }).join('') + '</span>';
 }
 
 /* ---------------------------------------------------------------- 10. 이벤트 */
