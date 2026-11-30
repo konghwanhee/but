@@ -4404,6 +4404,7 @@ function loadDeck(id, opts) {
       buildPanel();
       requestRender();
       updateStageHead();
+      revBanner();
       markDirty(state.dirty);
       updateApproveBtn();
       if (restored) toast('이전에 수정하던 내용을 불러왔습니다 · 원본은 [원본으로 되돌리기]');
@@ -4806,6 +4807,84 @@ function isoToDotted(iso) {
   var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? m[1] + '.' + m[2] + '.' + m[3] : '';
 }
+/* ---------------------------------------------------------------- 검수 상태 · 보완본 표시
+   meta/review-meta.json 은 쁘이가 15분 점검마다 갱신한다(단계 · 직전 검수자 · 보완본 변경 장표). */
+var REVIEW = {};
+var REV_WHO = {
+  pickle: { name: '삐꾸', img: 'chat/assets/ppikku-avatar.png' },
+  keyring: { name: '끼릿', img: 'chat/assets/kkirit-avatar.png' },
+  vve: { name: '쁘이', img: 'chat/assets/ppui-avatar.jpg' }
+};
+function loadReview() {
+  return fetch('meta/review-meta.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      REVIEW = (j && j.decks) || {};
+      if (!(MANIFEST.decks && MANIFEST.decks.length)) return;
+      renderGallery();
+      var ed = document.getElementById('viewEditor');
+      if (ed && !ed.hidden && state.presetId && D) { updateApproveBtn(); buildTabs(); updateStageHead(); revBanner(); }
+    }).catch(function () { });
+}
+function revStamp(m) { return m ? (m.rev + '|' + (m.revAt || '')) : ''; }
+function revIsNew(d) {
+  var m = REVIEW[d.id];
+  return !!(m && m.rev > 1 && m.stage !== 'published' && !d.publishedAt && lsGet('but:revseen:' + d.id) !== revStamp(m));
+}
+function pageChanged(p) {
+  var m = REVIEW[state.presetId];
+  var ch = m && m.rev > 1 && m.stage !== 'published' && m.changed;
+  if (!ch || !p) return false;
+  if (p.type === 'cover') return !!ch.cover;
+  if (p.type === 'index') return !!ch.index;
+  return (ch.slides || []).indexOf(p.i) >= 0;
+}
+function revShort(iso) {
+  var m = String(iso || '').match(/^\d{4}-(\d{2})-(\d{2})T(\d{2}:\d{2})/);
+  return m ? m[1] + '/' + m[2] + ' ' + m[3] : '';
+}
+function revBanner() {
+  var el = document.getElementById('revBanner');
+  if (!el) {
+    var sh = document.querySelector('.stageHead');
+    if (!sh) return;
+    el = document.createElement('div');
+    el.id = 'revBanner';
+    el.className = 'revBanner';
+    sh.parentNode.insertBefore(el, sh);
+  }
+  var m = REVIEW[state.presetId];
+  var ch = m && m.rev > 1 && m.stage !== 'published' && m.changed;
+  var names = [];
+  if (ch) {
+    if (ch.cover) names.push('표지');
+    if (ch.index) names.push('요약');
+    (ch.slides || []).forEach(function (i) { names.push(pad2(i + 1)); });
+    if (ch.caption) names.push('캡션');
+  }
+  if (!names.length) { el.hidden = true; return; }
+  var w = REV_WHO[m.revBy] || REV_WHO.pickle;
+  el.innerHTML = '<img src="' + w.img + '" alt="' + esc(w.name) + '"><span><b>보완본</b> · ' + esc(w.name) + ' ' +
+    esc(revShort(m.revAt)) + ' · 끼릿 검수 뒤 바뀐 곳: ' + esc(names.join(' · ')) + '</span>';
+  el.hidden = false;
+  lsSet('but:revseen:' + state.presetId, revStamp(m));
+}
+function whoEl(d) {
+  if (deckIsTest(d) || !APPROVE_SERIES[d.series]) return null;
+  var m = REVIEW[d.id];
+  var done = !!(d.approved || d.publishedAt);
+  var html = '';
+  if (m && REV_WHO[m.last]) {
+    var w = REV_WHO[m.last];
+    html += '<span class="wp" title="직전 검수자 · ' + esc(w.name) + '"><img src="' + w.img + '" alt="' + esc(w.name) + '"></span><span class="wArrow">›</span>';
+  }
+  html += '<span class="wp me' + (done ? ' ok' : '') + '" title="최종 검수·결재 · 환희' + (done ? ' (결재 완료)' : '') + '">환</span>';
+  var row = document.createElement('div');
+  row.className = 'whoRow';
+  row.innerHTML = html;
+  return row;
+}
+
 function deckStatus(d) {
   if (!d) return null;
   if (deckIsTest(d)) return { kind: 'test', text: '테스트 전용 · 결재·업로드 제외' };
@@ -4819,7 +4898,10 @@ function deckStatus(d) {
       : (when ? ' · 예정 ' + when : ' · 업로드 예정');
     return { kind: 'scheduled', text: '결재됨' + tail };
   }
-  return null;
+  var rm = REVIEW[d.id];
+  if (rm && rm.stage === 'review_wait') return { kind: 'wait', text: '검수 대기' };
+  if (rm && rm.stage === 'fixing') return { kind: 'fix', text: '보완 중' };
+  return { kind: 'pending', text: (rm && rm.rev > 1) ? '결재 대기 · 보완본' : '결재 대기' };
 }
 function statusTip(d) {
   if (!d) return '';
@@ -5080,6 +5162,7 @@ function buildTabs() {
       ? ((D.slides || [])[p.i] || {}).label || ''
       : (p.type === 'cover' ? '첫 장' : '오늘의 뷰티');
     b.innerHTML = '<span class="num">' + esc(num) + '</span><span class="nm">' + esc(String(nm).replace(/^\d+\s*·\s*/, '')) + '</span>';
+    if (pageChanged(p)) { b.classList.add('chg'); b.title = '보완본에서 바뀐 장표'; }
     b.addEventListener('click', function () { goPage(i); });
     nav.appendChild(b);
   });
@@ -5099,7 +5182,7 @@ function goPage(i) {
 }
 function updateStageHead() {
   var p = state.pages[state.page];
-  document.getElementById('stageTitle').textContent = pageName(p);
+  document.getElementById('stageTitle').textContent = pageName(p) + (pageChanged(p) ? '  ● 보완 변경' : '');
   document.getElementById('pageInfo').textContent = (state.page + 1) + ' / ' + state.pages.length;
 }
 function esc(s) {
@@ -5901,6 +5984,12 @@ function cardEl(d, i) {
   issue.className = 'issue' + (deckIsTest(d) ? ' test' : '');
   issue.textContent = issueLabel(d);
   cover.appendChild(issue);
+  if (revIsNew(d)) {
+    var rf = document.createElement('span');
+    rf.className = 'revFlag';
+    rf.textContent = '보완본';
+    cover.appendChild(rf);
+  }
   b.appendChild(cover);
 
   var body = document.createElement('div');
@@ -5913,6 +6002,8 @@ function cardEl(d, i) {
     pill.title = statusTip(d);
     body.appendChild(pill);
   }
+  var whoRow = whoEl(d);
+  if (whoRow) body.appendChild(whoRow);
 
   var kick = document.createElement('div');
   kick.className = 'cardKicker';
@@ -6504,6 +6595,7 @@ function boot() {
   galWatch();
   updateGhChip();
   showGallery();
+  loadReview();
   fetch('data/manifest.json', { cache: 'no-store' })
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status + ' · data/manifest.json');
