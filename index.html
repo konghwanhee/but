@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="style.css?v=20261130w">
+<link rel="stylesheet" href="style.css?v=20261130x">
 </head>
 <body>
 
@@ -223,9 +223,8 @@
       <section class="gSec">
         <h3 class="gSecT"><span class="gNo">02</span>이렇게 읽어 주세요</h3>
         <ul class="gRules">
-          <li><span class="gRuleT">카드뉴스</span><p>모든 콘텐츠는 4:5 카드를 한 장씩 넘겨보는 캐러셀이에요.</p></li>
-          <li><span class="gRuleT">출처</span><p>출처는 카드에 남겨요.</p></li>
-          <li><span class="gRuleT">모아 보기</span><p>이 허브에서 발행분을 챕터별로 모아 볼 수 있어요.</p></li>
+          <li><span class="gRuleT">인스타그램</span><p><a href="https://www.instagram.com/butfriends/" target="_blank" rel="noopener">@butfriends</a>에서 카드뉴스를 만나요. 4:5 세로 카드를 한 장씩 넘겨보는 캐러셀이고, 출처는 카드에 남겨요.</p></li>
+          <li><span class="gRuleT">허브</span><p>지금까지 발행한 카드뉴스를 챕터별로 모아 볼 수 있어요. 카드를 열면 장표를 하나씩 크게 볼 수 있어요.</p></li>
         </ul>
       </section>
     </div>
@@ -276,7 +275,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261130w"></script>
+<script src="app.js?v=20261130x"></script>
 <script>
 /* 운영 규칙 세부 보기: 비밀번호를 넣으면 이 브라우저에서 암호화된 세부 규칙을 풀어 보여준다. */
 (function () {
@@ -289,7 +288,7 @@
     e.preventDefault();
     if (!pw.value) { msg.textContent = '비밀번호를 입력해 주세요.'; return; }
     msg.textContent = '확인 중…';
-    fetch('data/rules-detail.enc.json?v=20261130w', { cache: 'no-store' })
+    fetch('data/rules-detail.enc.json?v=20261130x', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         return crypto.subtle.importKey('raw', new TextEncoder().encode(pw.value), 'PBKDF2', false, ['deriveKey'])
@@ -328,7 +327,7 @@
   var modal = document.getElementById('chatModal');
   var frame = document.getElementById('chatFrame');
   var closeBtn = document.getElementById('chatClose');
-  var BUILD = '20261130w';
+  var BUILD = '20261130x';
   var SRC = './chat/?embed=1&v=' + BUILD;
   if (!modal || !frame) return;
 
