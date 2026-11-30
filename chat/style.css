@@ -356,3 +356,9 @@ body.tabNotice .composerMid select{flex:1 1 100%;width:auto}
 .msg.flash .bubble{box-shadow:0 0 0 3px var(--accent-line)}
 body.asOwner .composerMid{display:none}
 @media (max-width:760px){.replyBar{padding:3px 7px;font-size:10.5px}.replyBtn{font-size:9.5px}.quote{font-size:10px;padding:3px 7px}}
+
+/* 답장 접기/펼치기 (쁘이) */
+.bubble.fold{cursor:pointer;color:var(--muted);font-size:12px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 11px}
+.bubble.fold .more{color:var(--accent);font-weight:700;font-size:10.5px}
+.chipBtn.replyChip{border-style:dashed}
+@media (max-width:760px){.bubble.fold{font-size:11px;padding:4px 9px}}
