@@ -4912,34 +4912,28 @@ function whoEl(d) {
   if (deckIsTest(d) || !APPROVE_SERIES[d.series]) return null;
   var m = REVIEW[d.id] || {};
   var flow = m.flow || [];
-  function find(k) { for (var i = 0; i < flow.length; i++) if (flow[i].k === k) return flow[i]; return null; }
   var done = !!(d.approved || d.publishedAt);
-  var wr = find('write') || { who: 'pickle' };
-  var rvs = flow.filter(function (x) { return x.k === 'review'; });
-  var rv = rvs.length ? rvs[rvs.length - 1] : null;
-  var html = '';
-  function step(img, name, label, on, tip) {
-    return '<span class="fs' + (on ? ' on' : '') + '" title="' + esc(tip) + '">' +
-      (img ? '<span class="wp"><img src="' + img + '" alt="' + esc(name) + '"></span>' : '<span class="wp ghost">–</span>') +
-      '<i>' + label + '</i></span>';
+  var wr = null, rvs = [];
+  flow.forEach(function (x) { if (x.k === 'write' && !wr) wr = x; if (x.k === 'review' && x.who) rvs.push(x); });
+  rvs.sort(function (a, b) { return String(a.at || '').localeCompare(String(b.at || '')); });
+  function face(who) {
+    if (who === 'owner') return '<span class="wp me">나</span>';
+    var w = REV_WHO[who] || REV_WHO.pickle;
+    return '<span class="wp"><img src="' + w.img + '" alt="' + esc(w.name) + '"></span>';
   }
-  var ww = REV_WHO[wr.who] || REV_WHO.pickle;
-  html += step(ww.img, ww.name, '작성', true, '작성 · ' + ww.name);
-  html += '<span class="wArrow">›</span>';
-  if (rv && rv.who && REV_WHO[rv.who]) {
-    var rw = REV_WHO[rv.who];
-    var tipAll = rvs.map(function (x, i) { var w = REV_WHO[x.who]; return (i + 1) + '차 ' + (w ? w.name : '삐꾸') + (x.at ? ' ' + revShort(x.at) : '') + (x.result ? ' · ' + x.result : ''); }).join('\n');
-    html += step(rw.img, rw.name, rvs.length > 1 ? '검수 ' + rvs.length + '회…' : '검수', true, '검수 ' + rvs.length + '회\n' + tipAll);
-    var ppl = {}; rvs.forEach(function (x) { ppl[x.who] = 1; });
-    if (Object.keys(ppl).length > 1) html += '<span class="wMore" title="' + esc(tipAll) + '">…</span>';
-  } else if (rv && rv.note) {
-    html += step(ww.img, ww.name, '검수', true, '검수 · ' + rv.note);
+  function nameOf(who) { return who === 'owner' ? '나(환희)' : (REV_WHO[who] || REV_WHO.pickle).name; }
+  var ww = (wr && wr.who) || 'pickle';
+  var html = '<span class="fs on" title="' + esc('작성 · ' + nameOf(ww)) + '">' + face(ww) + '<i>작성</i></span><span class="wArrow">›</span>';
+  if (rvs.length) {
+    var seen = {}, faces = '';
+    rvs.forEach(function (x) { if (!seen[x.who]) { seen[x.who] = 1; faces += face(x.who); } });
+    var tip = rvs.map(function (x, i) { return (i + 1) + '. ' + nameOf(x.who) + (x.at ? ' ' + revShort(x.at) : '') + (x.result ? ' · ' + x.result : ''); }).join('\n');
+    html += '<span class="fs on" title="' + esc('검수 ' + rvs.length + '회\n' + tip) + '"><span class="faces">' + faces + '</span><i>검수</i></span>';
   } else {
-    html += step('', '', '검수', false, done ? '검수 기록 없음' : '검수 전');
+    html += '<span class="fs" title="' + (done ? '검수 기록 없음' : '검수 전') + '"><span class="wp ghost">–</span><i>검수</i></span>';
   }
   html += '<span class="wArrow">›</span>';
-  html += '<span class="fs' + (done ? ' on' : '') + '" title="' + (done ? '환희 님 최종 검수·결재 완료' : '환희 님 최종 검수·결재 대기') + '">' +
-    '<span class="wp me' + (done ? ' ok' : '') + '">나</span><i>검수·결재</i></span>';
+  html += '<span class="fs' + (done ? ' on' : '') + '" title="' + (done ? '결재 완료 · 나(환희)' : '결재 대기 · 나(환희)') + '"><span class="wp me' + (done ? ' ok' : '') + '">나</span><i>결재</i></span>';
   var row = document.createElement('div');
   row.className = 'whoRow flow';
   row.innerHTML = html;
