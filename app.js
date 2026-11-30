@@ -4399,7 +4399,7 @@ function dateRange(list) {
 function markDirty(on) {
   var b = document.getElementById('btnGhSave');
   if (!b) return;
-  b.textContent = on ? 'GitHub에 저장 •' : 'GitHub에 저장';
+  b.textContent = on ? '저장 •' : '저장';
   b.classList.toggle('dirty', !!on);
 }
 
@@ -6597,9 +6597,9 @@ function wireChrome() {
   document.getElementById('btnPrev').addEventListener('click', function () { goPage(state.page - 1); });
   document.getElementById('btnNext').addEventListener('click', function () { goPage(state.page + 1); });
   document.getElementById('btnPng').addEventListener('click', exportPng);
-  document.getElementById('btnPngAll').addEventListener('click', exportAllPng);
+  var _bpa = document.getElementById('btnPngAll'); if (_bpa) _bpa.addEventListener('click', exportAllPng);
   document.getElementById('btnZip').addEventListener('click', exportAllZip);
-  document.getElementById('btnJson').addEventListener('click', exportJson);
+  var _bj = document.getElementById('btnJson'); if (_bj) _bj.addEventListener('click', exportJson);
   document.getElementById('btnGhSave').addEventListener('click', ghSave);
   document.getElementById('btnApprove').addEventListener('click', approveToggle);
   document.getElementById('btnPat').addEventListener('click', function () { openPat(); });
