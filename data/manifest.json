@@ -201,7 +201,9 @@
       "approved": true,
       "approvedAt": "2026-11-30T08:44:04.420Z",
       "scheduledUploadAt": "2026-11-30T18:00:00+09:00",
-      "publishedAt": null
+      "publishedAt": "2026-11-30T17:52:00+09:00",
+      "uploaded": true,
+      "instagramUrl": "https://www.instagram.com/p/DgXBH0gkxjq/"
     },
     {
       "id": "beauty-pick-01",
