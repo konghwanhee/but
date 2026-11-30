@@ -1,7 +1,7 @@
 {
   "site": "뷰티 카드뉴스 허브",
   "repo": "konghwanhee/but",
-  "generatedAt": "2026-11-30T17:14:54+09:00",
+  "generatedAt": "2026-11-30T17:33:46+09:00",
   "decks": [
     {
       "id": "beauty-point-01",
@@ -197,7 +197,7 @@
       "subtitle": "대마도 택배 중단 · 아마존 33개 · 3,900억 인수",
       "coverThumb": "covers/beauty-brief-2026-11-30-cover.png",
       "jsonPath": "data/beauty-brief-2026-11-30.json",
-      "updatedAt": "2026-11-30T17:14:37+09:00"
+      "updatedAt": "2026-11-30T17:33:45+09:00"
     },
     {
       "id": "beauty-pick-01",
