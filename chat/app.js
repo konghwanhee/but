@@ -23,7 +23,7 @@ var READ_ORDER = ['keyring', 'pickle', 'vve', 'hwanhee'];
 
 /* 챕터·호수 선택 — deck_id 는 지금처럼 문자열 그대로 저장하고, 화면에는 사람이 읽는 라벨로 보여준다. */
 var CHAPTERS = [
-  { series: 'briefing', label: '뷰티 브리핑', prefix: 'beauty-brief-' },
+  { series: 'briefing', label: '뷰티 브리프', prefix: 'beauty-brief-' },
   { series: 'point', label: '뷰티 포인트', prefix: 'beauty-point-' },
   { series: 'tech', label: '뷰티 테크', prefix: 'beauty-tech-' },
   { series: 'pick', label: '뷰티 픽', prefix: 'beauty-pick-' }
@@ -229,7 +229,7 @@ function briefDates() {
 function buildChapterOptions() {
   var cur = elChapter.value;
   var html = '';
-  var EN = { briefing: 'Briefing', point: 'Point', tech: 'Tech', pick: 'Pick' };
+  var EN = { briefing: 'Brief', point: 'Point', tech: 'Tech', pick: 'Pick' };
   CHAPTERS.forEach(function (c) {
     html += '<option value="' + esc(c.series) + '">' + esc(EN[c.series] || c.label) + '</option>';
   });
@@ -260,9 +260,8 @@ function buildDeckOptions() {
   if (series === 'briefing') {
     var byDate = {};
     (MANIFEST.decks || []).forEach(function (d) {
-      if (d && d.id && d.series === 'briefing' && d.date) byDate[String(d.date).slice(0, 10)] = d.id;
+      if (d && d.id && d.series === 'briefing' && d.date && !d.publishedAt && !d.isTest) byDate[String(d.date).slice(0, 10)] = d.id;
     });
-    briefDates().forEach(function (dt) { if (!byDate[dt]) byDate[dt] = 'beauty-brief-' + dt; });
     Object.keys(byDate).sort().reverse().forEach(function (dt) {
       items.push({ value: byDate[dt], label: fmtFullDate(dt), title: '' });
     });
@@ -504,7 +503,8 @@ function renderList() {
     var avatar = me ? '' : '<span class="avatar ' + who + '"><img src="' + (AVATARS[m.sender] || AVATARS.pickle) +
       '" alt="" loading="lazy" decoding="async"></span>';
     var tags = '';
-    var deckChip = m.deck_id ? '<span class="deckChip" title="' + esc(m.deck_id) + '">' + esc(deckLabel(m.deck_id)) + '</span>' : '';
+    var deckChip = m.deck_id ? '<span class="deckChip" title="' + esc(m.deck_id) + '">' + esc(deckLabel(m.deck_id)) + '</span>'
+      : (m.chapter ? '<span class="deckChip">' + esc(chapterLabel(m.chapter)) + '</span>' : '');
     tags += '<span class="tag time">' + esc(hhmm(m.timestamp)) + '</span>';
     tags += readMarkup(m);
     tags += '<button class="delBtn" type="button" data-del="' + esc(m.id) + '" aria-label="이 메시지 삭제" title="이 메시지 삭제">삭제</button>';
@@ -638,7 +638,8 @@ function send() {
     timestamp: nowStamp(),
     sender: state.sender,
     type: 'chat',
-    deck_id: currentDeckId(),
+    deck_id: state.tab === 'notice' ? null : currentDeckId(),
+    chapter: (state.tab === 'notice' && elChapter.value) ? elChapter.value : undefined,
     stage: null,
     to: state.tab === 'notice' ? [] : state.to.slice(),
     notice: state.tab === 'notice' ? true : undefined,
