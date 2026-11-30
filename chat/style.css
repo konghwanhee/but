@@ -362,3 +362,16 @@ body.asOwner .composerMid{display:none}
 .bubble.fold .more{color:var(--accent);font-weight:700;font-size:10.5px}
 .chipBtn.replyChip{border-style:dashed}
 @media (max-width:760px){.bubble.fold{font-size:11px;padding:4px 9px}}
+
+/* 답장 스레드: 원문 바로 밑에 화살표로 연결, 내용은 접힘 (쁘이) */
+.replyRow{display:flex;align-items:flex-start;gap:6px;margin:-2px 0 0 14px}
+.replyRow.d2{margin-left:34px}.replyRow.d3{margin-left:54px}
+.replyRow .arrow{flex:0 0 auto;color:var(--muted);font-size:15px;line-height:26px;font-weight:700}
+.replyRow .replyInner{flex:1 1 auto;min-width:0}
+.replyRow.open .msg.me{justify-content:flex-start}
+.replyFold{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line);background:var(--card);border-radius:999px;padding:3px 10px 3px 4px;font-size:11px;font-weight:800;color:var(--muted)}
+.replyFold:hover{border-color:var(--accent-line);color:var(--accent)}
+.avatar.rIcon{width:22px!important;height:22px!important;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.avatar.rIcon img{width:100%;height:100%;object-fit:contain}
+.avatar.rIcon.me{background:var(--accent);color:#fff;font-size:10px;font-weight:800}
+@media (max-width:760px){.replyRow{margin-left:8px}.replyRow.d2{margin-left:24px}.replyRow.d3{margin-left:40px}.replyRow .arrow{font-size:13px;line-height:22px}.replyFold{font-size:10px;padding:2px 8px 2px 3px}.avatar.rIcon{width:18px!important;height:18px!important}}
