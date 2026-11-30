@@ -4449,7 +4449,7 @@ function loadDeck(id, opts) {
       revBanner();
       markDirty(state.dirty);
       updateApproveBtn();
-      if (restored) toast('이전에 수정하던 내용을 불러왔습니다 · 원본은 [원본으로 되돌리기]');
+      if (restored) toast('이전에 수정하던 내용을 불러왔습니다 · 원본은 [취소]');
       return true;
     })
     .catch(function (err) {
@@ -6744,7 +6744,7 @@ function shareUrl(id) { return location.origin + location.pathname + '?v=' + enc
 function shareLink() {
   var id = state.presetId, meta = id && DECK[id];
   if (!meta) return;
-  if (!meta.publishedAt || deckIsTest(meta)) { toast('발행된 카드뉴스만 공유 링크를 만들 수 있어요'); return; }
+  if (!meta.publishedAt || deckIsTest(meta)) { toast('발행된 카드뉴스만 링크를 만들 수 있어요'); return; }
   var url = shareUrl(id);
   function done() { toast('이미지 공유 링크를 복사했어요'); }
   function fallback() { try { window.prompt('아래 링크를 복사해 주세요', url); } catch (e) { toast(url); } }
