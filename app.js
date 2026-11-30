@@ -4871,16 +4871,34 @@ function revBanner() {
 }
 function whoEl(d) {
   if (deckIsTest(d) || !APPROVE_SERIES[d.series]) return null;
-  var m = REVIEW[d.id];
+  var m = REVIEW[d.id] || {};
+  var flow = m.flow || [];
+  function find(k) { for (var i = 0; i < flow.length; i++) if (flow[i].k === k) return flow[i]; return null; }
   var done = !!(d.approved || d.publishedAt);
+  var wr = find('write') || { who: 'pickle' };
+  var rv = find('review');
   var html = '';
-  if (m && REV_WHO[m.last]) {
-    var w = REV_WHO[m.last];
-    html += '<span class="wp" title="직전 검수자 · ' + esc(w.name) + '"><img src="' + w.img + '" alt="' + esc(w.name) + '"></span><span class="wArrow">›</span>';
+  function step(img, name, label, on, tip) {
+    return '<span class="fs' + (on ? ' on' : '') + '" title="' + esc(tip) + '">' +
+      (img ? '<span class="wp"><img src="' + img + '" alt="' + esc(name) + '"></span>' : '<span class="wp ghost">–</span>') +
+      '<i>' + label + '</i></span>';
   }
-  html += '<span class="wp me' + (done ? ' ok' : '') + '" title="최종 검수·결재 · 환희' + (done ? ' (결재 완료)' : '') + '">나</span>';
+  var ww = REV_WHO[wr.who] || REV_WHO.pickle;
+  html += step(ww.img, ww.name, '작성', true, '작성 · ' + ww.name);
+  html += '<span class="wArrow">›</span>';
+  if (rv && rv.who && REV_WHO[rv.who]) {
+    var rw = REV_WHO[rv.who];
+    html += step(rw.img, rw.name, '검수', true, '검수 · ' + rw.name + (rv.at ? ' · ' + revShort(rv.at) : ''));
+  } else if (rv && rv.note) {
+    html += step(ww.img, ww.name, '검수', true, '검수 · ' + rv.note);
+  } else {
+    html += step('', '', '검수', false, done ? '검수 기록 없음' : '검수 전');
+  }
+  html += '<span class="wArrow">›</span>';
+  html += '<span class="fs' + (done ? ' on' : '') + '" title="' + (done ? '최종 검수·결재 완료 · 나' : '최종 검수·결재 대기 · 나') + '">' +
+    '<span class="wp me' + (done ? ' ok' : '') + '">나</span><i>결재</i></span>';
   var row = document.createElement('div');
-  row.className = 'whoRow';
+  row.className = 'whoRow flow';
   row.innerHTML = html;
   return row;
 }
