@@ -4540,7 +4540,46 @@ function applyDeckMetaLocal(id, fields) {
   }
   renderGallery();
 }
+/* 저장·결재 비밀번호 확인 (쁘이 2026-11-30) — 세부 운영 규칙과 같은 비밀번호. 맞는지는 암호화된 규칙 파일을 풀어 보는 것으로 확인한다(비밀번호 자체는 코드에 없다). */
+function checkPw(pw) {
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  return fetch('data/rules-detail.enc.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (km) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(j.salt), iterations: j.iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }).then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.iv) }, key, b64(j.ct)); });
+  }).then(function () { return true; }, function () { return false; });
+}
+function askPassword(what) {
+  return new Promise(function (resolve) {
+    var wrap = document.createElement('div');
+    wrap.className = 'pwModal';
+    wrap.innerHTML = '<form class="pwCard" autocomplete="off"><h3>' + esc(what) + ' 비밀번호</h3>' +
+      '<p>' + esc(what) + '하려면 비밀번호를 입력해 주세요.</p>' +
+      '<input type="password" class="pwIn" placeholder="비밀번호" aria-label="비밀번호" autocomplete="off">' +
+      '<p class="pwMsg" role="status"></p>' +
+      '<div class="pwBtns"><button type="button" class="ghost pwNo">취소</button><button type="submit" class="solid pwOk">확인</button></div></form>';
+    document.body.appendChild(wrap);
+    var form = wrap.querySelector('form'), inp = wrap.querySelector('.pwIn'), msg = wrap.querySelector('.pwMsg');
+    function done(v) { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); resolve(v); }
+    wrap.querySelector('.pwNo').addEventListener('click', function () { done(false); });
+    wrap.addEventListener('click', function (e) { if (e.target === wrap) done(false); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!inp.value) { msg.textContent = '비밀번호를 입력해 주세요.'; return; }
+      msg.textContent = '확인 중…';
+      checkPw(inp.value).then(function (ok) {
+        if (ok) done(true);
+        else { msg.textContent = '비밀번호가 맞지 않아요.'; inp.select(); }
+      });
+    });
+    setTimeout(function () { try { inp.focus(); } catch (e) { } }, 40);
+  });
+}
 function ghSave() {
+  if (!D || !state.presetId) return;
+  askPassword('저장').then(function (ok) { if (ok) ghSaveRun(); });
+}
+function ghSaveRun() {
   var token = lsGet(LS_PAT);
   if (!token) { openPat('GitHub에 저장하려면 먼저 토큰을 연결해 주세요.'); return; }
   if (!D || !state.presetId) return;
@@ -5156,7 +5195,10 @@ function approveToggle() {
     body: '이 호의 결재를 취소할까요? 취소하면 갤러리의 결재됨·업로드 예정 표시가 사라집니다.',
     ok: '결재 취소',
     danger: true
-  }).then(function (yes) { if (yes) commitApproval(next, token); });
+  }).then(function (yes) {
+    if (!yes) return;
+    askPassword(next ? '결재' : '결재 취소').then(function (ok) { if (ok) commitApproval(next, token); });
+  });
 }
 
 /* 토큰 모달 */
