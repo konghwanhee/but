@@ -729,3 +729,10 @@ body.chatOpen{overflow:hidden}
 .revBanner[hidden]{display:none}
 .revBanner img{width:22px;height:22px;border-radius:50%;flex:0 0 auto;object-fit:cover}
 .tab.chg .num::after{content:'●';color:#F59E0B;font-size:9px;margin-left:3px}
+
+/* 작성 > 검수 > 결재 흐름 (쁘이) */
+.whoRow.flow{gap:3px;margin-top:4px}
+.whoRow .fs{display:inline-flex;flex-direction:column;align-items:center;gap:1px;opacity:.38}
+.whoRow .fs.on{opacity:1}
+.whoRow .fs i{font-style:normal;font-size:8.5px;font-weight:700;color:#737373;line-height:1}
+.wp.ghost{background:#fff;border:1.5px dashed #d4d4d4;color:#a3a3a3;font-size:11px;line-height:1}
