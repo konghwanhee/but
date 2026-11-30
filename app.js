@@ -4890,8 +4890,8 @@ function isoToDotted(iso) {
    meta/review-meta.json 은 쁘이가 15분 점검마다 갱신한다(단계 · 직전 검수자 · 보완본 변경 장표). */
 var REVIEW = {};
 var REV_WHO = {
-  pickle: { name: '삐꾸', img: 'chat/assets/ppikku-avatar.png' },
-  keyring: { name: '끼릿', img: 'chat/assets/kkirit-avatar.png' },
+  pickle: { name: '삐꾸', img: 'chat/assets/ppikku-avatar-w.png' },
+  keyring: { name: '끼릿', img: 'chat/assets/kkirit-avatar-w.png' },
   vve: { name: '쁘이', img: 'chat/assets/ppui-avatar.jpg' }
 };
 function loadReview() {
