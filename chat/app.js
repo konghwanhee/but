@@ -555,7 +555,7 @@ function msgHtml(m, foldBtn) {
   tags += readMarkup(m);
   if (foldBtn) tags += '<button class="replyBtn" type="button" data-fold="' + esc(m.id) + '">접기</button>';
   tags += '<button class="replyBtn" type="button" data-reply="' + esc(m.id) + '" aria-label="이 메시지에 답장">답장</button>';
-  tags += '<button class="delBtn" type="button" data-del="' + esc(m.id) + '" aria-label="이 메시지 삭제" title="이 메시지 삭제">삭제</button>';
+  if (!(m.notice || tabOf(m) === 'notice')) tags += '<button class="delBtn" type="button" data-del="' + esc(m.id) + '" aria-label="이 메시지 삭제" title="이 메시지 삭제">삭제</button>';
   return '<div class="' + cls + '" data-mid="' + esc(m.id) + '">' + avatar +
     '<div class="msgBody">' +
     '<div class="who"><span>' + esc(senderLabel(m)) + '</span>' + badge + toMarkup(m) + deckChip + '</div>' +
@@ -740,7 +740,7 @@ function send() {
 
   var target = state.replyTo ? findMsg(state.replyTo) : null;
   var ownerView = state.sender === 'hwanhee';
-  var isN = state.tab === 'notice' || !!(target && target.notice);
+  var isN = state.tab === 'notice' || !!(target && tabOf(target) === 'notice');
   var pickDeck = ownerView ? null : currentDeckId();
   var selCh = ownerView ? '' : elChapter.value;
   var msg = {
@@ -848,6 +848,7 @@ function deleteMessage(id) {
   var target = null;
   state.msgs.forEach(function (m) { if (!target && m && m.id === id) target = m; });
   if (!target) return;
+  if (protectedSet(state.msgs)[id]) { toast('허브 공지와 그 답장은 지우지 않는 규칙이에요'); return; }
   var preview = String(target.text || '').replace(/\s+/g, ' ').slice(0, 40);
   if (!confirm('이 메시지를 삭제할까요?\n\n' + senderLabel(target) + ' · ' + preview +
     (String(target.text || '').length > 40 ? '…' : '') + '\n\n삭제하면 되돌릴 수 없습니다.')) return;
@@ -869,17 +870,32 @@ function deleteMessage(id) {
   });
 }
 
+/* 허브 공지 규칙: 공지 글과 그 답장(답장의 답장 포함)은 어떤 경로로도 지우지 않는다. */
+function protectedSet(arr) {
+  var by = {}, out = {};
+  arr.forEach(function (m) { if (m) by[m.id] = m; });
+  arr.forEach(function (m) {
+    var x = m, g = 0;
+    while (x && g++ < 20) {
+      if (x.notice) { if (m) out[m.id] = 1; break; }
+      x = x.reply_to ? by[x.reply_to] : null;
+    }
+  });
+  return out;
+}
 function clearAll() {
   if (!state.token || state.busy) return;
-  var n = state.msgs.filter(function (m) { return !(m && m.notice); }).length;
+  var ps0 = protectedSet(state.msgs);
+  var n = state.msgs.filter(function (m) { return m && !ps0[m.id]; }).length;
   if (!n) { toast('지울 대화가 없습니다 (허브 공지는 지워지지 않아요)'); return; }
-  if (!confirm('대화를 전체 삭제할까요?\n\n메시지 ' + n + '개를 모두 지웁니다.\n※ 허브 공지 탭의 글은 지워지지 않고 남습니다.\n삭제하면 되돌릴 수 없습니다.')) return;
+  if (!confirm('대화를 전체 삭제할까요?\n\n메시지 ' + n + '개를 모두 지웁니다.\n※ 허브 공지와 그 답장은 지워지지 않고 남습니다.\n삭제하면 되돌릴 수 없습니다.')) return;
 
   state.busy = true;
   elClear.disabled = true;
   elRefresh.disabled = true;
   mutateFile(function (arr) {
-    var keep = arr.filter(function (m) { return m && m.notice; });
+    var ps = protectedSet(arr);
+    var keep = arr.filter(function (m) { return m && ps[m.id]; });
     return keep.length === arr.length ? null : keep;
   }, 'chat: 대화 전체 삭제(허브 공지 제외)').then(function (res) {
     toast(res && res.skipped ? '이미 비어 있습니다' : '대화를 전체 삭제했습니다 · ' + shortSha(res && res.commit));
