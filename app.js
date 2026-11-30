@@ -4878,7 +4878,7 @@ function whoEl(d) {
     var w = REV_WHO[m.last];
     html += '<span class="wp" title="직전 검수자 · ' + esc(w.name) + '"><img src="' + w.img + '" alt="' + esc(w.name) + '"></span><span class="wArrow">›</span>';
   }
-  html += '<span class="wp me' + (done ? ' ok' : '') + '" title="최종 검수·결재 · 환희' + (done ? ' (결재 완료)' : '') + '">환</span>';
+  html += '<span class="wp me' + (done ? ' ok' : '') + '" title="최종 검수·결재 · 환희' + (done ? ' (결재 완료)' : '') + '">나</span>';
   var row = document.createElement('div');
   row.className = 'whoRow';
   row.innerHTML = html;
