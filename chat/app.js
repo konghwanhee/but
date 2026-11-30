@@ -1016,7 +1016,7 @@ function toMarkup(m) {
   var r = recipientsOf(m);
   if (!r.length) return '';
   return '<span class="toChips" title="받는 사람"><i>→</i>' + r.map(function (w) {
-    return w === 'hwanhee' ? '<span class="toChip" title="환희">나</span>' : TO_IMG[w]
+    return w === 'hwanhee' ? '<span class="toChip meChip" title="환희">나</span>' : TO_IMG[w]
       ? '<span class="toChip icon" title="' + esc(SENDERS[w] || w) + '"><img src="' + TO_IMG[w] + '" alt="' + esc(SENDERS[w] || w) + '"></span>'
       : '<span class="toChip" title="' + esc(SENDERS[w] || w) + '">' + esc(SENDERS[w] || w) + '</span>';
   }).join('') + '</span>';
