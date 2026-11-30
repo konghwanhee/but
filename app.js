@@ -4368,14 +4368,14 @@ function deckIsTest(d) {
   return String(d.issueNo || '').toUpperCase() === 'TEST';
 }
 /* 갤러리 배지·상세 헤더에 쓰는 표기.
-   · 뷰티 브리핑은 호수를 쓰지 않고 발행일로만 부른다 — 배지는 `11/30`, 전체 표기는 `2026.11.30`.
+   · 뷰티 브리핑은 호수를 쓰지 않고 발행일로만 부른다 — 배지는 `11/30`, 전체 표기도 `11/30`(2026-11-30 환희 님 지시).
    · 나머지 챕터는 영문 코드 + 0 없는 호수: POINT 7 / TECH 2 / PICK 1 / BRIEF TEST / PICK TEST */
 function isBriefSeries(d) { return !!(d && d.series === 'briefing'); }
 function briefDateShort(d) {
   var m = String((d && d.date) || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   return m ? m[2] + '/' + m[3] : (fmtDate(d && d.date) || 'BRIEF');
 }
-function briefDateFull(d) { return fmtDate(d && d.date); }
+function briefDateFull(d) { return briefDateShort(d); }
 function issueLabel(d) {
   var ch = chapterOf(d && d.series);
   var tag = ch.badge || ch.short;
@@ -6106,7 +6106,7 @@ function cardEl(d, i) {
   var kick = document.createElement('div');
   kick.className = 'cardKicker';
   kick.innerHTML = '<span class="dot"></span><span class="k">' + esc(d.seriesLabel || ch.label) + '</span>' +
-    '<span class="date">' + esc(fmtDate(d.date)) + '</span>';
+    '<span class="date">' + esc(isBriefSeries(d) ? briefDateShort(d) : fmtDate(d.date)) + '</span>';
   body.appendChild(kick);
   var t = document.createElement('div');
   t.className = 'cardTitle';
@@ -6314,7 +6314,7 @@ function loadSearchIndex() {
 function deckMatchesQuery(d) {
   if (!filterQuery) return true;
   var ch = chapterOf(d.series);
-  var hay = [d.title, d.subtitle, d.seriesLabel, ch.label, ch.short, ch.badge, issueLabel(d), fmtDate(d.date), d.date, (d.publishedAt && SEARCH_CAP[d.id]) || ''].join(' ').toLowerCase();
+  var hay = [d.title, d.subtitle, d.seriesLabel, ch.label, ch.short, ch.badge, issueLabel(d), fmtDate(d.date), (isBriefSeries(d) ? briefDateShort(d) : ''), d.date, (d.publishedAt && SEARCH_CAP[d.id]) || ''].join(' ').toLowerCase();
   return filterQuery.toLowerCase().split(/\s+/).filter(Boolean).every(function (t) { return hay.indexOf(t) >= 0; });
 }
 function wireSearch() {
