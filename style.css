@@ -796,3 +796,12 @@ body.chatOpen{overflow:hidden}
 .top.editor .tools{flex-wrap:nowrap;gap:6px}
 .top.editor .tools button{flex:1 1 0;min-width:0;white-space:nowrap;padding:8px 6px;font-size:12px;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:720px){.top.editor .tools button{padding:8px 4px;font-size:11.5px}}
+
+/* 규칙 문서 전체 (쁘이) */
+.gDocNote{margin:0 0 10px;font-size:12.5px;color:#777;line-height:1.5}
+.gDoc{border:1px solid #e5e2dc;border-radius:12px;margin:0 0 8px;background:#fff;overflow:hidden}
+.gDoc>summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:13.5px;list-style:none;display:flex;flex-direction:column;gap:2px}
+.gDoc>summary::-webkit-details-marker{display:none}
+.gDoc>summary small{font-weight:400;font-size:11px;color:#999}
+.gDoc[open]>summary{border-bottom:1px solid #eee}
+.gPre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:#333;max-height:60vh;overflow:auto;background:#faf9f6}
