@@ -36,6 +36,7 @@ var DECK_META = {};
 
 /* ---------------------------------------------------------------- 1. 상태 */
 var state = {
+  to: [],
   token: '',
   sha: null,
   msgs: [],
@@ -506,7 +507,7 @@ function renderList() {
     tags += '<button class="delBtn" type="button" data-del="' + esc(m.id) + '" aria-label="이 메시지 삭제" title="이 메시지 삭제">삭제</button>';
     html += '<div class="' + cls + '">' + avatar +
       '<div class="msgBody">' +
-      '<div class="who"><span>' + esc(senderLabel(m)) + '</span>' + badge + '</div>' +
+      '<div class="who"><span>' + esc(senderLabel(m)) + '</span>' + badge + toMarkup(m) + '</div>' +
       '<div class="bubble">' + linkify(m.text) + '</div>' +
       '<div class="tags">' + tags + '</div>' +
       '</div></div>';
@@ -596,6 +597,12 @@ function send() {
   if (!text) { elInput.focus(); return; }
   if (!state.token) { showLogin(); return; }
   if (state.busy) return;
+  if (!state.to.length) {
+    var tb = document.getElementById('toBox');
+    if (tb) { tb.classList.add('need'); try { tb.scrollIntoView({ block: 'nearest' }); } catch (e) { } }
+    toast('받는 사람을 먼저 선택해 주세요 (필수)');
+    return;
+  }
 
   var msg = {
     id: newId(),
@@ -604,6 +611,7 @@ function send() {
     type: 'chat',
     deck_id: currentDeckId(),
     stage: null,
+    to: state.to.slice(),
     read_by: [state.sender],
     text: text
   };
@@ -636,6 +644,8 @@ function send() {
         render();
         syncLabel();
         elInput.value = '';
+        state.to = [];
+        syncTo();
         autoGrow();
         toast('보냈습니다 · ' + (res.commit ? String(res.commit).slice(0, 7) : '커밋 완료'));
       });
@@ -788,12 +798,32 @@ function setSender(s) {
   if (!SENDERS[s]) s = 'hwanhee';
   state.sender = s;
   lsSet(LS_SENDER, s);
-  Array.prototype.forEach.call(elSeg.querySelectorAll('button'), function (b) {
-    var on = b.getAttribute('data-sender') === s;
+  elInput.placeholder = '받는 사람을 먼저 고르고 메시지를 입력하세요';
+}
+/* 받는 사람(복수 선택 가능) — 보내기 전에 반드시 하나 이상 골라야 한다. */
+var TO_ORDER = ['keyring', 'pickle', 'vve'];
+function syncTo() {
+  Array.prototype.forEach.call(elSeg.querySelectorAll('button[data-to]'), function (b) {
+    var w = b.getAttribute('data-to');
+    var on = w === 'all' ? state.to.length === TO_ORDER.length : state.to.indexOf(w) >= 0;
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  elInput.placeholder = (SENDERS[s] || '') + withRo(SENDERS[s]) + ' 보내기';
+  var box = document.getElementById('toBox');
+  if (box) box.classList.toggle('need', false);
+}
+function toggleTo(w) {
+  if (w === 'all') state.to = state.to.length === TO_ORDER.length ? [] : TO_ORDER.slice();
+  else {
+    var i = state.to.indexOf(w);
+    if (i >= 0) state.to.splice(i, 1); else state.to.push(w);
+    state.to.sort(function (x, y) { return TO_ORDER.indexOf(x) - TO_ORDER.indexOf(y); });
+  }
+  syncTo();
+}
+function toMarkup(m) {
+  if (!m || !Array.isArray(m.to) || !m.to.length) return '';
+  return '<span class="toTag">→ ' + m.to.map(function (w) { return esc(SENDERS[w] || w); }).join('·') + '</span>';
 }
 
 /* ---------------------------------------------------------------- 10. 이벤트 */
@@ -874,9 +904,9 @@ elFilters.addEventListener('click', function (e) {
 });
 
 elSeg.addEventListener('click', function (e) {
-  var b = e.target.closest ? e.target.closest('button[data-sender]') : null;
+  var b = e.target.closest ? e.target.closest('button[data-to]') : null;
   if (!b) return;
-  setSender(b.getAttribute('data-sender'));
+  toggleTo(b.getAttribute('data-to'));
 });
 
 elChapter.addEventListener('change', function () {
@@ -919,6 +949,7 @@ function init() {
   var asM = String(location.search || '').match(/[?&]as=([a-z]+)/);
   if (asM && SENDERS[asM[1]]) lsSet(LS_SENDER, asM[1]);
   setSender(lsGet(LS_SENDER) || 'hwanhee');
+  syncTo();
   buildChapterOptions();
   buildDeckOptions();
   loadManifest();
