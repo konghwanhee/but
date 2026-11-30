@@ -228,10 +228,12 @@ function briefDates() {
 }
 function buildChapterOptions() {
   var cur = elChapter.value;
-  var html = '<option value="">선택 안 함 (일반)</option>';
+  var html = '';
+  var EN = { briefing: 'Briefing', point: 'Point', tech: 'Tech', pick: 'Pick' };
   CHAPTERS.forEach(function (c) {
-    html += '<option value="' + esc(c.series) + '">' + esc(c.label) + '</option>';
+    html += '<option value="' + esc(c.series) + '">' + esc(EN[c.series] || c.label) + '</option>';
   });
+  html += '<option value="">기타</option>';
   elChapter.innerHTML = html;
   elChapter.value = (cur && chapterOf(cur)) ? cur : '';
 }
@@ -248,7 +250,7 @@ function buildDeckOptions() {
   var series = elChapter.value;
   var prev = elDeckSel.value;
   if (!series) {
-    elDeckSel.innerHTML = '<option value="">일반 대화</option>';
+    elDeckSel.innerHTML = '<option value="">기타</option>';
     elDeckSel.value = '';
     elDeckSel.disabled = true;
     syncDirect(false);
