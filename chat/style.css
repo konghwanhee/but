@@ -381,3 +381,7 @@ body.asOwner .composerMid{display:none}
 .toChip.crown{font-size:14px;line-height:1;padding:0;border:0;background:none}
 body.asOwner .seg button[data-to="hwanhee"]{display:none}
 @media (max-width:760px){.seg button .chipAv.crown{font-size:11px}.toChip.crown{font-size:12px}}
+
+.seg button img.chipAv[src$="crown.svg"]{background:#fff!important;border-radius:50%!important}
+.toChip.crown img{width:20px;height:20px}
+@media (max-width:760px){.toChip.crown img{width:16px;height:16px}}
