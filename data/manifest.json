@@ -1,7 +1,7 @@
 {
   "site": "뷰티 카드뉴스 허브",
   "repo": "konghwanhee/but",
-  "generatedAt": "2026-11-30T22:18:01.574Z",
+  "generatedAt": "2026-12-01T07:32:13+09:00",
   "decks": [
     {
       "id": "beauty-point-01",
@@ -250,10 +250,10 @@
       "issueNo": 3,
       "date": "2026-11-27",
       "title": "화장품, 이제 얼굴 말고 몸에 걸친다고?",
-      "subtitle": "파우치 탈출한 웨어러블 뷰티템",
+      "subtitle": "올겨울, 파우치에서 나온 뷰티",
       "coverThumb": "covers/beauty-pick-03-cover.png",
       "jsonPath": "data/beauty-pick-03.json",
-      "updatedAt": "2026-11-30T22:18:01.574Z",
+      "updatedAt": "2026-12-01T07:32:11+09:00",
       "approved": false,
       "publishedAt": null
     }
