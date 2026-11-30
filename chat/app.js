@@ -36,6 +36,7 @@ var DECK_META = {};
 
 /* ---------------------------------------------------------------- 1. 상태 */
 var state = {
+  tab: 'chat',
   to: [],
   token: '',
   sha: null,
@@ -448,6 +449,7 @@ function renderFilters() {
   var counts = {};
   var order = [];
   state.msgs.forEach(function (m) {
+    if (!m || (!!m.notice) !== (state.tab === 'notice')) return;
     var d = m && m.deck_id ? String(m.deck_id) : '';
     if (!d) return;
     if (!counts[d]) { counts[d] = 0; order.push(d); }
@@ -473,12 +475,13 @@ function renderFilters() {
 
 function renderList() {
   var msgs = state.msgs.filter(function (m) {
+    if ((!!(m && m.notice)) !== (state.tab === 'notice')) return false;
     return state.filterDeck === 'all' || (m && String(m.deck_id || '') === state.filterDeck);
   });
   if (!msgs.length) {
     elList.innerHTML = '<p class="empty">' +
       (state.filterDeck === 'all'
-        ? '아직 메시지가 없습니다.<br><b>환희</b>로 첫 메시지를 남겨 보세요.'
+        ? (state.tab === 'notice' ? '아직 허브 공지가 없습니다.<br>허브 운영에 관한 안내를 여기에 남겨 보세요.' : '아직 메시지가 없습니다.<br><b>환희</b>로 첫 메시지를 남겨 보세요.')
         : '이 덱(<b>' + esc(deckLabel(state.filterDeck)) + '</b>)에 쌓인 메시지가 없습니다.') +
       '</p>';
     return;
@@ -520,8 +523,34 @@ function scrollBottom() {
   elList.scrollTop = elList.scrollHeight;
 }
 
+function syncTabs() {
+  var nc = 0, nn = 0;
+  state.msgs.forEach(function (m) { if (m) { if (m.notice) nn++; else nc++; } });
+  var box = document.getElementById('chatTabs');
+  if (!box) return;
+  Array.prototype.forEach.call(box.querySelectorAll('button[data-tab]'), function (b) {
+    var t = b.getAttribute('data-tab'), on = t === state.tab;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.querySelector('.cnt').textContent = t === 'notice' ? nn : nc;
+  });
+  document.body.classList.toggle('tabNotice', state.tab === 'notice');
+  elInput.placeholder = state.tab === 'notice' ? '허브 공지·운영 안내를 입력하세요 (받는 사람 선택 없음)' : '받는 사람을 먼저 고르고 메시지를 입력하세요';
+}
+(function () {
+  var box = document.getElementById('chatTabs');
+  if (!box) return;
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-tab]') : null;
+    if (!b) return;
+    state.tab = b.getAttribute('data-tab');
+    state.filterDeck = 'all';
+    render();
+  });
+})();
 function render(keepScroll) {
   var stick = keepScroll ? nearBottom() : true;
+  syncTabs();
   renderFilters();
   renderList();
   if (stick) scrollBottom();
@@ -595,7 +624,7 @@ function send() {
   if (!text) { elInput.focus(); return; }
   if (!state.token) { showLogin(); return; }
   if (state.busy) return;
-  if (!state.to.length) {
+  if (state.tab !== 'notice' && !state.to.length) {
     var tb = document.getElementById('toBox');
     if (tb) { tb.classList.add('need'); try { tb.scrollIntoView({ block: 'nearest' }); } catch (e) { } }
     toast('받는 사람을 먼저 선택해 주세요 (필수)');
@@ -609,7 +638,8 @@ function send() {
     type: 'chat',
     deck_id: currentDeckId(),
     stage: null,
-    to: state.to.slice(),
+    to: state.tab === 'notice' ? [] : state.to.slice(),
+    notice: state.tab === 'notice' ? true : undefined,
     read_by: [state.sender],
     text: text
   };
@@ -725,16 +755,17 @@ function deleteMessage(id) {
 
 function clearAll() {
   if (!state.token || state.busy) return;
-  var n = state.msgs.length;
-  if (!n) { toast('이미 비어 있습니다'); return; }
-  if (!confirm('대화를 전체 삭제할까요?\n\n메시지 ' + n + '개를 모두 지우고 빈 대화로 되돌립니다.\n삭제하면 되돌릴 수 없습니다.')) return;
+  var n = state.msgs.filter(function (m) { return !(m && m.notice); }).length;
+  if (!n) { toast('지울 대화가 없습니다 (허브 공지는 지워지지 않아요)'); return; }
+  if (!confirm('대화를 전체 삭제할까요?\n\n메시지 ' + n + '개를 모두 지웁니다.\n※ 허브 공지 탭의 글은 지워지지 않고 남습니다.\n삭제하면 되돌릴 수 없습니다.')) return;
 
   state.busy = true;
   elClear.disabled = true;
   elRefresh.disabled = true;
   mutateFile(function (arr) {
-    return arr.length ? [] : null;
-  }, 'chat: 대화 전체 삭제').then(function (res) {
+    var keep = arr.filter(function (m) { return m && m.notice; });
+    return keep.length === arr.length ? null : keep;
+  }, 'chat: 대화 전체 삭제(허브 공지 제외)').then(function (res) {
     toast(res && res.skipped ? '이미 비어 있습니다' : '대화를 전체 삭제했습니다 · ' + shortSha(res && res.commit));
   }).catch(function (err) {
     toast('전체 삭제하지 못했습니다 · ' + err.message);
