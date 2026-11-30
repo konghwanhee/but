@@ -37,6 +37,7 @@ var DECK_META = {};
 /* ---------------------------------------------------------------- 1. 상태 */
 var state = {
   tab: 'chat',
+  replyTo: null,
   to: [],
   token: '',
   sha: null,
@@ -446,6 +447,39 @@ function readMarkup(m) {
   return html + '</span>';
 }
 
+function findMsg(id) {
+  for (var i = 0; i < state.msgs.length; i++) if (state.msgs[i] && state.msgs[i].id === id) return state.msgs[i];
+  return null;
+}
+function snippet(m, n) { return String((m && m.text) || '').replace(/\s+/g, ' ').trim().slice(0, n || 48); }
+function quoteMarkup(m) {
+  if (!m || !m.reply_to) return '';
+  var o = findMsg(m.reply_to);
+  if (!o) return '<div class="quote gone">↳ 지워진 글에 답장</div>';
+  return '<div class="quote" data-goto="' + esc(o.id) + '">↳ <b>' + esc(senderLabel(o)) + '</b> ' + esc(snippet(o, 44)) + '</div>';
+}
+function renderReplyBar() {
+  var bar = document.getElementById('replyBar'), tx = document.getElementById('replyTxt');
+  var o = state.replyTo ? findMsg(state.replyTo) : null;
+  if (state.replyTo && !o) state.replyTo = null;
+  if (bar) {
+    bar.hidden = !o;
+    if (o && tx) tx.innerHTML = '↳ <b>' + esc(senderLabel(o)) + '</b>에게 답장 · ' + esc(snippet(o, 40));
+  }
+  syncTabs();
+}
+function startReply(id) {
+  var o = findMsg(id);
+  if (!o) return;
+  state.replyTo = id;
+  if (state.tab !== 'notice') {
+    var base = o.sender === state.sender ? recipientsOf(o).filter(function (x) { return x !== state.sender; }) : [o.sender];
+    state.to = base.filter(function (x) { return TO_ORDER.indexOf(x) >= 0; }).sort(function (x, y) { return TO_ORDER.indexOf(x) - TO_ORDER.indexOf(y); });
+    syncTo();
+  }
+  renderReplyBar();
+  elInput.focus();
+}
 var NOTICE_ORDER = ['briefing', 'point', 'tech', 'pick', 'etc'];
 function noticeKey(m) {
   var c = m && m.chapter ? String(m.chapter) : '';
@@ -519,11 +553,12 @@ function renderList() {
       : (m.chapter ? '<span class="deckChip">' + esc(chapterLabel(m.chapter)) + '</span>' : '');
     tags += '<span class="tag time">' + esc(hhmm(m.timestamp)) + '</span>';
     tags += readMarkup(m);
+    tags += '<button class="replyBtn" type="button" data-reply="' + esc(m.id) + '" aria-label="이 메시지에 답장">답장</button>';
     tags += '<button class="delBtn" type="button" data-del="' + esc(m.id) + '" aria-label="이 메시지 삭제" title="이 메시지 삭제">삭제</button>';
-    html += '<div class="' + cls + '">' + avatar +
+    html += '<div class="' + cls + '" data-mid="' + esc(m.id) + '">' + avatar +
       '<div class="msgBody">' +
       '<div class="who"><span>' + esc(senderLabel(m)) + '</span>' + badge + toMarkup(m) + deckChip + '</div>' +
-      '<div class="bubble">' + linkify(displayText(m)) + '</div>' +
+      quoteMarkup(m) + '<div class="bubble">' + linkify(displayText(m)) + '</div>' +
       '<div class="tags">' + tags + '</div>' +
       '</div></div>';
   });
@@ -549,7 +584,8 @@ function syncTabs() {
     b.querySelector('.cnt').textContent = t === 'notice' ? nn : nc;
   });
   document.body.classList.toggle('tabNotice', state.tab === 'notice');
-  elInput.placeholder = state.tab === 'notice' ? '허브 공지·운영 안내 입력' : '받는 사람 선택 후 입력';
+  document.body.classList.toggle('asOwner', state.sender === 'hwanhee');
+  elInput.placeholder = state.tab === 'notice' ? '허브 공지·운영 안내 입력' : (state.replyTo ? '답장 내용 입력' : '받는 사람 선택 후 입력');
 }
 (function () {
   var box = document.getElementById('chatTabs');
@@ -558,6 +594,8 @@ function syncTabs() {
     var b = e.target.closest ? e.target.closest('button[data-tab]') : null;
     if (!b) return;
     state.tab = b.getAttribute('data-tab');
+    state.replyTo = null;
+    document.getElementById('replyBar').hidden = true;
     state.filterDeck = 'all';
     render();
   });
@@ -645,13 +683,18 @@ function send() {
     return;
   }
 
+  var target = state.replyTo ? findMsg(state.replyTo) : null;
+  var ownerView = state.sender === 'hwanhee';
+  var pickDeck = ownerView ? null : currentDeckId();
+  var selCh = ownerView ? '' : elChapter.value;
   var msg = {
     id: newId(),
     timestamp: nowStamp(),
     sender: state.sender,
     type: 'chat',
-    deck_id: state.tab === 'notice' ? null : currentDeckId(),
-    chapter: state.tab === 'notice' ? (elChapter.value || 'etc') : undefined,
+    deck_id: state.tab === 'notice' ? null : (pickDeck || (target && target.deck_id) || null),
+    chapter: state.tab === 'notice' ? (selCh || (target ? noticeKey(target) : 'etc')) : undefined,
+    reply_to: target ? target.id : undefined,
     stage: null,
     to: state.tab === 'notice' ? [] : state.to.slice(),
     notice: state.tab === 'notice' ? true : undefined,
@@ -688,6 +731,8 @@ function send() {
         syncLabel();
         elInput.value = '';
         state.to = [];
+        state.replyTo = null;
+        renderReplyBar();
         syncTo();
         autoGrow();
         toast('보냈습니다 · ' + (res.commit ? String(res.commit).slice(0, 7) : '커밋 완료'));
@@ -954,6 +999,14 @@ elClear.addEventListener('click', clearAll);
 elList.addEventListener('click', function (e) {
   if (!e.target.closest) return;
   if (e.target.closest('[data-act="token"]')) { showLogin(); return; }
+  var rb = e.target.closest('button[data-reply]');
+  if (rb) { startReply(rb.getAttribute('data-reply')); return; }
+  var q = e.target.closest('[data-goto]');
+  if (q) {
+    var el = elList.querySelector('[data-mid="' + q.getAttribute('data-goto') + '"]');
+    if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1400); }
+    return;
+  }
   var b = e.target.closest('button[data-del]');
   if (!b) return;
   deleteMessage(b.getAttribute('data-del'));
@@ -1018,7 +1071,9 @@ function init() {
   setSender(lsGet(LS_SENDER) || 'hwanhee');
   syncTo();
   buildChapterOptions();
+  elChapter.value = '';
   buildDeckOptions();
+  document.getElementById('replyX').addEventListener('click', function () { state.replyTo = null; renderReplyBar(); });
   loadManifest();
 
   if (!state.token) { showLogin(); return; }
