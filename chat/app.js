@@ -266,7 +266,7 @@ function buildDeckOptions() {
       items.push({ value: byDate[dt], label: fmtFullDate(dt), title: '' });
     });
   } else {
-    (MANIFEST.decks || []).filter(function (d) { return d && d.id && d.series === series; })
+    (MANIFEST.decks || []).filter(function (d) { return d && d.id && d.series === series && !d.publishedAt; })
       .sort(function (a, b) {
         var na = Number(a.issueNo), nb = Number(b.issueNo);
         if (isNaN(na) || isNaN(nb)) return String(b.date || '').localeCompare(String(a.date || ''));
