@@ -343,3 +343,16 @@ body.tabNotice .composerMid select{flex:1 1 100%;width:auto}
   #msgInput{padding:7px 10px;font-size:13.5px;border-radius:12px}
   .send{padding:0 12px;font-size:12.5px}
 }
+
+/* 답장 (쁘이) */
+.replyBar{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:5px 8px;font-size:11.5px;color:var(--muted)}
+.replyBar[hidden]{display:none}
+.replyBar .rq{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.replyBar button{border:0;background:none;color:var(--muted);font-size:13px;padding:0 4px}
+.replyBtn{font-size:10.5px;font-weight:700;color:var(--accent);background:none;border:0;padding:2px 4px}
+.quote{max-width:86%;margin:0 0 4px;padding:4px 8px;border-left:3px solid var(--accent-line);background:var(--soft);border-radius:6px;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.quote.gone{cursor:default;font-style:italic}
+.msg.me .quote{margin-left:auto}
+.msg.flash .bubble{box-shadow:0 0 0 3px var(--accent-line)}
+body.asOwner .composerMid{display:none}
+@media (max-width:760px){.replyBar{padding:3px 7px;font-size:10.5px}.replyBtn{font-size:9.5px}.quote{font-size:10px;padding:3px 7px}}
