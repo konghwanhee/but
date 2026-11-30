@@ -753,3 +753,5 @@ body.chatOpen{overflow:hidden}
 
 /* 매거진 소개: 발행 줄 (쁘이) */
 .gIntroRoles li span i{display:block;margin-top:3px;font-style:normal;font-size:12px;opacity:.7}
+
+.gIntroRoles li span i em{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:#111;color:#fff;font-style:normal;font-size:11px;font-weight:700;opacity:1}
