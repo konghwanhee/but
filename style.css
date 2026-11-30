@@ -736,3 +736,5 @@ body.chatOpen{overflow:hidden}
 .whoRow .fs.on{opacity:1}
 .whoRow .fs i{font-style:normal;font-size:8.5px;font-weight:700;color:#737373;line-height:1}
 .wp.ghost{background:#fff;border:1.5px dashed #d4d4d4;color:#a3a3a3;font-size:11px;line-height:1}
+
+.wMore{font-size:13px;font-weight:800;color:#737373;line-height:1;margin-left:-1px;align-self:flex-start;cursor:default}
