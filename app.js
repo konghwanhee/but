@@ -6193,7 +6193,7 @@ function galPager(series, total, page) {
 function galHead(c, count) {
   var head = document.createElement('div');
   head.className = 'chapterHead';
-  head.innerHTML = '<h3>' + esc(c.label) + '</h3><span class="desc">' + esc(c.desc) + '</span>' +
+  head.innerHTML = '<h3>' + esc(c.label) + '</h3><span class="en" title="' + esc(c.desc) + '"><i>•</i> ' + esc(c.badge || c.short) + '</span>' +
     '<span class="rule"></span><span class="n">' + count + '</span>';
   return head;
 }
