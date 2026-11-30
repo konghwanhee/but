@@ -499,15 +499,13 @@ function renderList() {
     var avatar = me ? '' : '<span class="avatar ' + who + '"><img src="' + (AVATARS[m.sender] || AVATARS.pickle) +
       '" alt="" loading="lazy" decoding="async"></span>';
     var tags = '';
-    if (m.deck_id) {
-      tags += '<span class="tag deck" title="' + esc(m.deck_id) + '">' + esc(deckLabel(m.deck_id)) + '</span>';
-    }
+    var deckChip = m.deck_id ? '<span class="deckChip" title="' + esc(m.deck_id) + '">' + esc(deckLabel(m.deck_id)) + '</span>' : '';
     tags += '<span class="tag time">' + esc(hhmm(m.timestamp)) + '</span>';
     tags += readMarkup(m);
     tags += '<button class="delBtn" type="button" data-del="' + esc(m.id) + '" aria-label="이 메시지 삭제" title="이 메시지 삭제">삭제</button>';
     html += '<div class="' + cls + '">' + avatar +
       '<div class="msgBody">' +
-      '<div class="who"><span>' + esc(senderLabel(m)) + '</span>' + badge + toMarkup(m) + '</div>' +
+      '<div class="who"><span>' + esc(senderLabel(m)) + '</span>' + badge + toMarkup(m) + deckChip + '</div>' +
       '<div class="bubble">' + linkify(displayText(m)) + '</div>' +
       '<div class="tags">' + tags + '</div>' +
       '</div></div>';
@@ -843,7 +841,9 @@ function toMarkup(m) {
   var r = recipientsOf(m);
   if (!r.length) return '';
   return '<span class="toChips" title="받는 사람"><i>→</i>' + r.map(function (w) {
-    return '<span class="toChip">' + (TO_IMG[w] ? '<img src="' + TO_IMG[w] + '" alt="">' : '') + esc(SENDERS[w] || w) + '</span>';
+    return TO_IMG[w]
+      ? '<span class="toChip icon" title="' + esc(SENDERS[w] || w) + '"><img src="' + TO_IMG[w] + '" alt="' + esc(SENDERS[w] || w) + '"></span>'
+      : '<span class="toChip" title="' + esc(SENDERS[w] || w) + '">' + esc(SENDERS[w] || w) + '</span>';
   }).join('') + '</span>';
 }
 
