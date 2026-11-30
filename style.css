@@ -750,3 +750,6 @@ body.chatOpen{overflow:hidden}
 .ruleLockRow input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d4d4d4;border-radius:10px;font:inherit;font-size:14px;background:#fff}
 .ruleLockRow button{padding:10px 16px;border:0;border-radius:10px;background:#111;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .ruleLockMsg{margin:0;min-height:1em;font-size:12px;color:#b91c1c}
+
+/* 매거진 소개: 발행 줄 (쁘이) */
+.gIntroRoles li span i{display:block;margin-top:3px;font-style:normal;font-size:12px;opacity:.7}
