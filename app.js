@@ -4192,6 +4192,10 @@ function fVersus(c, s, page, total, headLast) {
     var x0 = cfg[0];
     _ctx.fillStyle = c.CARD;
     _ctx.fillRect(Math.round(x0), cy0, Math.round(cw), cy1 - cy0);
+    if (!c.pick) {                       /* 흰 바탕 챕터에서는 카드 면이 안 보여 테두리를 준다 */
+      _ctx.strokeStyle = fTint(c, c.INK, 0.16); _ctx.lineWidth = 1;
+      _ctx.strokeRect(Math.round(x0) + 0.5, cy0 + 0.5, Math.round(cw) - 1, cy1 - cy0 - 1);
+    }
     _ctx.fillStyle = cfg[1];
     _ctx.fillRect(Math.round(x0), cy0, Math.round(cw), hh);
     var bx = x0 + 34, by = cy0 + hh / 2;
