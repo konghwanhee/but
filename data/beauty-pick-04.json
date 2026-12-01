@@ -359,11 +359,11 @@
         470,
         1.6
       ],
-      "sources_size": 15,
-      "sources_alpha": 0.8,
-      "sources_label_alpha": 0.66,
-      "disclaimer_alpha": 0.62,
-      "disclaimer_size": 16
+      "sources_size": 21,
+      "sources_alpha": 0.88,
+      "sources_label_alpha": 0.7,
+      "disclaimer_alpha": 0.72,
+      "disclaimer_size": 19
     }
   ],
   "family": "pick",
