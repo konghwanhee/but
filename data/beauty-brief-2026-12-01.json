@@ -1,6 +1,6 @@
 {
   "cover": {
-    "kicker": "BEAUTY BRIEF · 2026.12.01",
+    "kicker": "BEAUTY BRIEF · 2026-12-01",
     "headline": [
       [
         "수출은 사상 최대"
@@ -12,11 +12,11 @@
     ],
     "sub": "화장품 14.5억 달러 · 환자 200만 · 스시자로 중단",
     "image": "assets/cover_sephora.jpg",
-    "image_source": "뉴스1 2026.11.25 평택항 수출 컨테이너 보도사진(산업통상부 11월 수출입 동향 기사)",
+    "image_source": "CJ올리브영 제공 2026.12.01 보도사진(미국 세포라 매장 '올리브영 K-뷰티 에딧' 매대)",
     "focus": 0.5
   },
   "index": {
-    "date": "2026.12.01",
+    "date": "2026-12-01",
     "headline": "오늘의 뷰티",
     "lead": "수출 14억 달러부터 피부과 200만 명까지, 오늘 아홉 가지.",
     "keywords": [
