@@ -1,7 +1,7 @@
 {
   "site": "뷰티 카드뉴스 허브",
   "repo": "konghwanhee/but",
-  "generatedAt": "2026-12-01T18:43:07+09:00",
+  "generatedAt": "2026-12-01T09:45:19.354Z",
   "decks": [
     {
       "id": "beauty-point-01",
@@ -197,7 +197,11 @@
       "subtitle": "화장품 14.5억 달러 · AI 광고 금지 · 환자 200만",
       "coverThumb": "covers/beauty-brief-2026-12-01-cover.png",
       "jsonPath": "data/beauty-brief-2026-12-01.json",
-      "updatedAt": "2026-12-01T18:38:23+09:00"
+      "updatedAt": "2026-12-01T09:45:19.354Z",
+      "approved": true,
+      "approvedAt": "2026-12-01T09:45:16.129Z",
+      "scheduledUploadAt": "2026-12-02T18:00:00+09:00",
+      "publishedAt": null
     },
     {
       "id": "beauty-brief-2026-11-30",
