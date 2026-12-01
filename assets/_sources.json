@@ -384,6 +384,13 @@
     "h": 1380,
     "bytes": 295861
   },
+  "assets/cover_sephora.jpg": {
+    "sha1": "3bd4e429f9264b1bd0eed61af1cd997bf91c8fde",
+    "source": "downloads/beauty-brief-2026-12-01/src/cover_sephora.jpg",
+    "w": 960,
+    "h": 640,
+    "bytes": 117984
+  },
   "assets/cover_v2.jpg": {
     "sha1": "b9cc5bf7cecba346166b2055b8cd086ad9bd71af",
     "source": "downloads/beauty-tech-04-assets/cover_v2.png",
@@ -1293,12 +1300,5 @@
     "w": 300,
     "h": 52,
     "bytes": 3170
-  },
-  "assets/cover_sephora.jpg": {
-    "sha1": "3bd4e429f9264b1bd0eed61af1cd997bf91c8fde",
-    "source": "downloads/beauty-brief-2026-12-01/src/cover_sephora.jpg",
-    "w": 960,
-    "h": 640,
-    "bytes": 117984
   }
 }

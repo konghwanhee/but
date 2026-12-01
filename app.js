@@ -4930,8 +4930,46 @@ function pickPolaroidScrap(s, page, total) {
     hy += Math.round(hlSize * 1.1);
   });
 
-  /* 폴라로이드 — 사진 + 아래 필기 두 줄 */
-  var pw = 470, pPad = 26, pCap = 112, photoH = pw - pPad * 2, ph = pPad + photoH + pCap;
+  /* 폴라로이드 — 사진 + 아래 필기 두 줄.
+     2026-12-01 환희 님: 헤드라인과 겹치지 않게 크기를 살짝 줄이고 아래로 내렸다. 회전(-3.2°)
+     한 프레임·테이프의 실제 위·아래 끝을 계산해, 좌상단 테이프가 헤드라인 잉크 아래
+     POL_HEAD_GAP 이상, 우하단 테이프가 아래 강조 줄 위 POL_FOOT_GAP 이상 뜨는 띠의
+     가운데에 앉힌다. 파이썬 렌더러(`scripts/pick_mz_formats.py`)와 같은 식·같은 값이다. */
+  var POL_ANGLE = -3.2, POL_TAPE_A = [146, 38, -32], POL_TAPE_B = [132, 36, 26];
+  var POL_HEAD_GAP = 24, POL_FOOT_GAP = 24, POL_FOOT_TOP = 1006;
+  var headBottom = hy - Math.round(hlSize * 1.1) + hlSize * 0.82 + 2;
+  function polRot(x, y, deg) {
+    var r = deg * Math.PI / 180;
+    return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)];
+  }
+  function polTapeBox(w, h, deg) {
+    var r = deg * Math.PI / 180;
+    return [Math.abs(w * Math.cos(r)) + Math.abs(h * Math.sin(r)),
+            Math.abs(w * Math.sin(r)) + Math.abs(h * Math.cos(r))];
+  }
+  function polGeom(w) {
+    var pad = 26, cap = 112, h = pad + (w - pad * 2) + cap;
+    var tl = polRot(-w / 2, -h / 2, POL_ANGLE), tr = polRot(w / 2, -h / 2, POL_ANGLE);
+    var br = polRot(w / 2, h / 2, POL_ANGLE), bl = polRot(-w / 2, h / 2, POL_ANGLE);
+    var ab = polTapeBox(POL_TAPE_A[0], POL_TAPE_A[1], POL_TAPE_A[2]);
+    var bb = polTapeBox(POL_TAPE_B[0], POL_TAPE_B[1], POL_TAPE_B[2]);
+    return {
+      pw: w, ph: h, photoH: w - pad * 2,
+      top: Math.min(tl[1], tr[1], br[1], bl[1]),
+      bottom: Math.max(tl[1], tr[1], br[1], bl[1]),
+      tapeA: [tl[0] + 8, tl[1] - 32, ab[0], ab[1]],
+      tapeB: [br[0] - 134, br[1] - 32, bb[0], bb[1]]
+    };
+  }
+  var pw = 416, geom = polGeom(pw), cyLo, cyHi;
+  while (true) {
+    cyLo = headBottom + POL_HEAD_GAP - Math.min(geom.tapeA[1], geom.top);
+    cyHi = POL_FOOT_TOP - POL_FOOT_GAP - Math.max(geom.tapeB[1] + geom.tapeB[3], geom.bottom);
+    if (cyHi >= cyLo || pw <= 336) break;
+    pw -= 16; geom = polGeom(pw);
+  }
+  var cy = cyHi > cyLo ? (cyLo + cyHi) / 2 : cyLo, cx = P_MX + 236;
+  var pPad = 26, pCap = 112, photoH = geom.photoH, ph = geom.ph;
   var off = document.createElement('canvas');
   off.width = pw; off.height = ph;
   var oc = off.getContext('2d');
@@ -4960,8 +4998,8 @@ function pickPolaroidScrap(s, page, total) {
     oc.fillText(capSub, pPad + 2, pPad + photoH + 98);
   }
   _ctx.save();
-  _ctx.translate(P_MX + 236, 676);
-  _ctx.rotate(-3.2 * Math.PI / 180);
+  _ctx.translate(cx, cy);
+  _ctx.rotate(POL_ANGLE * Math.PI / 180);
   _ctx.shadowColor = 'rgba(26,30,28,0.25)';
   _ctx.shadowBlur = 20;
   _ctx.shadowOffsetX = 2; _ctx.shadowOffsetY = 12;
@@ -4971,9 +5009,12 @@ function pickPolaroidScrap(s, page, total) {
   _ctx.drawImage(off, -pw / 2, -ph / 2);
   _ctx.restore();
 
-  /* 테이프 두 장 */
-  _ctx.save(); _ctx.translate(P_MX - 6 + 73, 380 + 19); mzTape(146, 38, -32); _ctx.restore();
-  _ctx.save(); _ctx.translate(P_MX + 352 + 66, 908 + 18); mzTape(132, 36, 26); _ctx.restore();
+  /* 테이프 두 장 — 프레임 좌상단·우하단 모서리에 붙여 회전 후 경계 상자 기준으로 앉힌다. */
+  var ta = geom.tapeA, tb = geom.tapeB;
+  _ctx.save(); _ctx.translate(cx + ta[0] + ta[2] / 2, cy + ta[1] + ta[3] / 2);
+  mzTape(POL_TAPE_A[0], POL_TAPE_A[1], POL_TAPE_A[2]); _ctx.restore();
+  _ctx.save(); _ctx.translate(cx + tb[0] + tb[2] / 2, cy + tb[1] + tb[3] / 2);
+  mzTape(POL_TAPE_B[0], POL_TAPE_B[1], POL_TAPE_B[2]); _ctx.restore();
 
   /* 오른쪽 인덱스 */
   var items = mzItems(s), rx = 640;
