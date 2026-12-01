@@ -881,26 +881,12 @@
     "h": 1120,
     "bytes": 120905
   },
-  "assets/p04-case-ad2.jpg": {
-    "sha1": "7ac18cd5490f80ba5de4b491a0dd6fd02388628d",
-    "source": "downloads/beauty-pick-04-photos/p04-case-ad2.jpg",
-    "w": 1402,
-    "h": 1122,
-    "bytes": 1885947
-  },
   "assets/p04-close-2e25fc.jpg": {
     "sha1": "2e25fc52b4f52407e8437eace95219954a5abd14",
     "source": "downloads/beauty-pick-04-photos/web/p04-close.jpg",
     "w": 1400,
     "h": 1120,
     "bytes": 275204
-  },
-  "assets/p04-close.jpg": {
-    "sha1": "4f738dc1dc5f4f673b00bf1e6303c9aa84cf63b8",
-    "source": "downloads/beauty-pick-04-photos/p04-close.jpg",
-    "w": 1402,
-    "h": 1122,
-    "bytes": 2408724
   },
   "assets/p04-cover-8484ae.jpg": {
     "sha1": "8484ae1461979f9b60c6a0ae6562d91505bd4673",
@@ -909,13 +895,6 @@
     "h": 1400,
     "bytes": 201145
   },
-  "assets/p04-cover.jpg": {
-    "sha1": "3a1c45bcae67b8ddc4713f4e13494e4c9e85a7c7",
-    "source": "downloads/beauty-pick-04-photos/p04-cover.jpg",
-    "w": 1122,
-    "h": 1402,
-    "bytes": 2142940
-  },
   "assets/p04-type1-side-7c3f35.jpg": {
     "sha1": "7c3f35dccfa38775ffb6decd064d890e89f104ea",
     "source": "downloads/beauty-pick-04-photos/web/p04-type1-side.jpg",
@@ -923,26 +902,12 @@
     "h": 1400,
     "bytes": 120958
   },
-  "assets/p04-type1-side.jpg": {
-    "sha1": "70aad6a667051090e859b7cdc829ae3cd58c2d04",
-    "source": "downloads/beauty-pick-04-photos/p04-type1-side.jpg",
-    "w": 1024,
-    "h": 1536,
-    "bytes": 2034819
-  },
   "assets/p04-type2-band-38ff89.jpg": {
     "sha1": "38ff891ce450024e57d176fb517a47cfe0120905",
     "source": "downloads/beauty-pick-04-photos/web/p04-type2-band.jpg",
     "w": 1400,
     "h": 933,
     "bytes": 149727
-  },
-  "assets/p04-type2-band.jpg": {
-    "sha1": "a7aca7e79baad17756f4e7868edc2a49e16953c2",
-    "source": "downloads/beauty-pick-04-photos/p04-type2-band.jpg",
-    "w": 1536,
-    "h": 1024,
-    "bytes": 2194327
   },
   "assets/panel-1f.jpg": {
     "sha1": "cd721102dfbeb0aaedba36d207ce31ab5d73c362",
