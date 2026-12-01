@@ -3348,6 +3348,9 @@ function pickSlide(s, idx, total) {
   else if (kind === 'scale') fn = pickScale;
   else if (kind === 'age') fn = pickAge;
   else if (kind === 'check') fn = pickCheck;
+  else if (kind === 'case_index') fn = pickCaseIndex;
+  else if (kind === 'tag_board') fn = pickTagBoard;
+  else if (kind === 'case_brief') fn = pickCaseBrief;
   else if (kind === 'closing') fn = pickClosing;
   var out = fn(s, page, total);
   // 방송 캡처·보도 사진 네모 스티커 — scripts/beauty_pick_carousel.py photo_sticker() 와 같은 규격
@@ -3896,6 +3899,147 @@ function pickSpot(s, page, total) {
   if (s.note) drawText(s.note, P_MX, Math.max(photoH + 132, tkBottom + 30), 18, 'regular', pA(P_INK, 0.5), 'ls');
   pFooter(page, total, s.source, false);
   pProgress(total, Number(page) || 3, false);
+}
+
+/* ---- 뷰티 픽: 케이스 3형(case_index·tag_board·case_brief) 2026-12-01 정식 양식
+   좌표·폰트·여백은 scripts/beauty_pick_carousel.py 의 make_case_index / make_tag_board /
+   make_case_brief 와 같다. 받는 키: headline · image(선택) · items(또는 callouts[].text) ·
+   items_label(선택) · takeaway · note · source. */
+function pCaseFocus(v, def) {
+  var n = (v === undefined || v === null || v === '') ? NaN : Number(v);
+  return (isNaN(n) || n === 0.5) ? def : n;
+}
+function pPickCaseItems(s) {
+  var raw = (s.items && s.items.length) ? s.items : (s.callouts || []).map(function (c) { return c && c.text; });
+  var out = [];
+  (raw || []).forEach(function (it) {
+    if (it && typeof it === 'object') it = it.text || it.title || it.label || '';
+    it = String(it === undefined || it === null ? '' : it).trim();
+    if (it) out.push(it);
+  });
+  return out;
+}
+function pPickCaseFoot(s, top, size) {
+  size = size || 26;
+  var text = s.takeaway || '';
+  while (size > 18 && text && wrapText(text, size, 'bold', P_CW - 34).length > 3) size -= 2;
+  var tk = pTakeaway(text, top, false, undefined, size);
+  if (s.note) drawText(s.note, P_MX, Math.min(1176, Math.max(1140, tk + 24)), 18, 'regular', pA(P_INK, 0.5), 'ls');
+  return tk;
+}
+function pickCaseIndex(s, page, total) {
+  _ctx.fillStyle = pPaper(); _ctx.fillRect(0, 0, W, H);
+  pHead(page, s.label, false);
+  pHeadText(s.headline, 258, 72, P_INK);
+  var items = pPickCaseItems(s);
+  var top = 436, bot = 1002, pw = 440, lx = P_MX;
+  if (s.image) {
+    pImgFilter('contrast(1.04) saturate(1.0)', function () {
+      drawCoverCrop(s.image, P_MX, top, pw, bot - top, pCaseFocus(s.focus_x, 0.74), pCaseFocus(s.focus_y, 0.50), 1);
+    });
+    lx = P_MX + pw + 50;
+  }
+  var lw = P_RIGHT - lx, rows = Math.max(1, items.length), rh = (bot - top) / rows;
+  var baseSize = rh < 74 ? Math.max(18, Math.min(30, Math.floor(rh * 0.55))) : 30;
+  items.forEach(function (t, i) {
+    var ry = top + rh * i;
+    if (i) pHLine(lx, Math.round(ry), P_RIGHT, Math.round(ry), pA(P_INK, 0.14), 1);
+    var size = baseSize;
+    while (size > 14 && measure(t, size, 'bold') > lw - 54) size -= 1;
+    drawText(pad2(i + 1), lx, ry + rh / 2 + 10, 17, 'extrabold', pKey(), 'ls');
+    drawText(t, lx + 54, ry + rh / 2 + 10, size, 'bold', P_INK, 'ls');
+  });
+  if (items.length) pHLine(lx, bot, P_RIGHT, bot, pA(P_INK, 0.14), 1);
+  pPickCaseFoot(s, 1030, 26);
+  pFooter(page, total, s.source, false);
+  pProgress(total, Number(page) || 4, false);
+}
+function pickTagBoard(s, page, total) {
+  _ctx.fillStyle = pPaper(); _ctx.fillRect(0, 0, W, H);
+  pHead(page, s.label, false);
+  pHeadText(s.headline, 258, 72, P_INK);
+  var items = pPickCaseItems(s), rowsArr = [];
+  for (var i = 0; i < items.length; i += 2) rowsArr.push(items.slice(i, i + 2));
+  if (!rowsArr.length) rowsArr.push([]);
+  var rn = rowsArr.length, py = 430;
+  /* 카드가 4줄을 넘으면 사진 띠를 조금 줄이고 줄 간격을 좁혀 보드를 1004 아래로 키운다. */
+  var ph = rn <= 4 ? 360 : Math.max(240, 360 - (rn - 4) * 40);
+  var top = py + ph + 26;
+  if (s.image) {
+    pImgFilter('contrast(1.04) saturate(1.0)', function () {
+      drawCoverCrop(s.image, 0, py, W, ph, pCaseFocus(s.focus_x, 0.62), pCaseFocus(s.focus_y, 0.70), 1);
+    });
+  } else top = py;
+  var gap = 20, cg = rn <= 4 ? 10 : 8, cw = (P_CW - gap) / 2;
+  var avail = 1004 - top;
+  var ch = rowsArr[0].length ? Math.min(56, Math.floor((avail - cg * (rn - 1)) / rn)) : 56;
+  ch = Math.max(30, ch);
+  var size = Math.min(27, Math.max(15, ch - 22));
+  rowsArr.forEach(function (row, ri) {
+    var ry = top + ri * (ch + cg), wide = row.length === 1;
+    row.forEach(function (t, ci) {
+      var x0 = wide ? P_MX : P_MX + ci * (cw + gap), wCard = wide ? P_CW : cw;
+      _ctx.fillStyle = '#FFFDF8';
+      _ctx.fillRect(Math.round(x0), Math.round(ry), Math.round(wCard), Math.round(ch));
+      _ctx.strokeStyle = pA(P_INK, 0.16); _ctx.lineWidth = 1;
+      _ctx.strokeRect(Math.round(x0) + 0.5, Math.round(ry) + 0.5, Math.round(wCard) - 1, Math.round(ch) - 1);
+      var fsz = size;
+      while (fsz > 13 && measure(t, fsz, 'bold') > wCard - 40) fsz -= 1;
+      var base = cellBase(fsz, 'bold', Math.round(ry), Math.round(ry) + ch);
+      drawText(t, x0 + wCard / 2, base, fsz, 'bold', P_INK, 'ms');
+    });
+  });
+  var boardBot = items.length ? top + rn * (ch + cg) - cg : top;
+  pPickCaseFoot(s, boardBot + 26, 26);
+  pFooter(page, total, s.source, false);
+  pProgress(total, Number(page) || 4, false);
+}
+function pCaseQuote(x, base, text, size) {
+  var q1 = measure('\u201c', size, 'extrabold'), w2 = measure(text, size, 'extrabold'), q2 = measure('\u201d', size, 'extrabold');
+  drawText('\u201c', x, base, size, 'extrabold', pKey(), 'ls');
+  drawText(text, x + q1 - 10, base, size, 'extrabold', P_INK, 'ls');
+  drawText('\u201d', x + q1 - 10 + w2 - 4, base, size, 'extrabold', pKey(), 'ls');
+  return x + q1 - 10 + w2 - 4 + q2;
+}
+function pickCaseBrief(s, page, total) {
+  _ctx.fillStyle = pDeep(); _ctx.fillRect(0, 0, W, H);
+  var pad = 34, cardTop = pad - 4, cardBot = 1316;
+  _ctx.fillStyle = pPaper();
+  _ctx.fillRect(pad, cardTop, W - pad * 2, cardBot - cardTop);
+  _ctx.strokeStyle = pA(P_INK, 0.10); _ctx.lineWidth = 1;
+  _ctx.strokeRect(pad + 14 + 0.5, cardTop + 14 + 0.5, W - pad * 2 - 28 - 1, cardBot - cardTop - 28 - 1);
+  pHead(page, s.label, false);
+  pHeadText(s.headline, 258, 72, P_INK);
+  var ts = 168, tx = P_RIGHT - ts, ty = 258;
+  if (s.image) {
+    pImgFilter('contrast(1.04) saturate(1.0)', function () {
+      drawCoverCrop(s.image, tx, ty, ts, ts, pCaseFocus(s.focus_x, 0.66), pCaseFocus(s.focus_y, 0.52), 1);
+    });
+    _ctx.strokeStyle = pA(P_INK, 0.16); _ctx.lineWidth = 1;
+    _ctx.strokeRect(tx + 0.5, ty + 0.5, ts - 1, ts - 1);
+  }
+  var items = pPickCaseItems(s);
+  drawText(s.items_label || '핵심 문구', P_MX, 480, 21, 'medium', pA(P_INK, 0.60), 'ls');
+  pHLine(P_MX, 502, P_RIGHT, 502, pA(P_INK, 0.20), 1);
+  /* 인용문 — 개수에 맞춰 글자 크기·줄 간격을 줄이고, 적으면 영역 안에서 세로 가운데로 앉힌다. */
+  var qTop = 566, qSpan = 382, n = Math.max(1, items.length), qs = 50;
+  while (qs > 28 && n > 1 && qSpan / (n - 1) < qs * 1.35) qs -= 2;
+  while (qs > 26 && items.some(function (t) { return measure(t, qs, 'extrabold') > P_CW - 60; })) qs -= 2;
+  var lead = n <= 5 ? 98 : Math.round(qSpan / (n - 1));
+  var block = items.length ? lead * (n - 1) : 0;
+  var first = qTop + Math.max(0, Math.floor((qSpan - block) / 2));
+  items.forEach(function (t, i) {
+    var base = first + i * lead;
+    if (i) pHLine(P_MX, base - lead + 34, P_RIGHT, base - lead + 34, pA(P_INK, 0.10), 1);
+    pCaseQuote(P_MX, base, t, qs);
+  });
+  if (items.length) {
+    var closeY = Math.min(988, first + block + 40);
+    pHLine(P_MX, closeY, P_RIGHT, closeY, pA(P_INK, 0.20), 1);
+  }
+  pPickCaseFoot(s, 1030, 26);
+  pFooter(page, total, s.source, false);
+  pProgress(total, Number(page) || 4, true);
 }
 
 /* ---- 뷰티 픽: 층별 안내(04 FLOOR) ---- */
@@ -5813,6 +5957,12 @@ function slideSpec(s, i) {
       } });
       // 장표 맨 아래 안내 줄(예: 07 CHECK 의 "보고 싶은 층을 …"). 비우면 캔버스에서 바로 사라진다.
       push({ t: 'text', path: ['body'], label: '하단 안내 문구', rows: 2, hint: '비우면 장표에서 사라짐' });
+    } else if (kind === 'case_index' || kind === 'tag_board' || kind === 'case_brief') {
+      push({ t: 'strarr', path: ['items'], label: '케이스 문구 (순서대로)', hint: '비우면 callouts 문구를 씀 · 개수에 맞춰 줄 간격이 잡힘' });
+      if (kind === 'case_brief') {
+        push({ t: 'text', path: ['items_label'], label: '문구 목록 라벨', rows: 1, hint: '기본 “핵심 문구” · 예: 적발 문구' });
+      }
+      if (s.note !== undefined) push({ t: 'text', path: ['note'], label: '강조 줄 아래 각주', rows: 2 });
     } else if (kind === 'closing') {
       push({ t: 'text', path: ['cta'], label: '저장·공유 유도 문구', rows: 2 });
       push({ t: 'text', path: ['sources_label'], label: '출처 라벨', rows: 1, hint: '기본 SOURCES', seed: 'SOURCES' });
@@ -5872,7 +6022,8 @@ function kindName(kind, fam) {
     compare: '비교 패널', products: '제품', quad: '4칸 카드', steps: '단계', lineage: '계보', closing: '마무리', brief: '도표',
     story: '사실 · 요약', stats: '숫자 카드', diagram: '막대 도해', checks: '항목 목록', notes: '사진 · 스티커',
     how: '매대 비교 도해', spot: '현장 사진 · 스티커', floor: '층별 안내', scale: '수치 카드',
-    age: '큰 숫자 · 비교표', check: '확인 항목'
+    age: '큰 숫자 · 비교표', check: '확인 항목',
+    case_index: '케이스 인덱스', tag_board: '태그 보드', case_brief: '케이스 브리프'
   };
   return names[kind] || '내용';
 }
