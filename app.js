@@ -3341,6 +3341,11 @@ function pickSlide(s, idx, total) {
     pPickStickers(s);
     return;
   }
+  if (PICK_MZ_KINDS.indexOf(kind) >= 0) {      /* 뷰티 픽 전용 MZ 양식 4종(2026-12-01) */
+    pickMz(kind, s, page, total);
+    pPickStickers(s);
+    return;
+  }
   var fn = pickStory;
   if (kind === 'stats') fn = pickStats;
   else if (kind === 'diagram') fn = pickDiagram;
@@ -4356,6 +4361,663 @@ function fKind(kind, fam, s, page, total, headLast) {
   var fn = { case_index: fCaseIndex, tag_board: fTagBoard, case_brief: fCaseBrief, timeline: fTimeline,
     versus: fVersus, myth_fact: fMythFact, photo_trio: fPhotoTrio }[kind];
   if (fn) fn(c, s, page, total, headLast);
+}
+
+/* ---- 뷰티 픽 전용 MZ 매거진 양식 4종 (2026-12-01) ---------------------------
+   chat_bubble · receipt_memo · polaroid_scrap · pop_rank
+   좌표·글자 크기·여백은 scripts/pick_mz_formats.py 와 같다. **뷰티 픽 전용**이라
+   포인트·테크에는 넣지 않는다(공용 7종과 달리 픽 그라운드 전용 양식). */
+var PICK_MZ_KINDS = ['chat_bubble', 'receipt_memo', 'polaroid_scrap', 'pop_rank'];
+var PICK_MZ_NAMES = {
+  chat_bubble: '말풍선 대화', receipt_memo: '영수증 메모',
+  polaroid_scrap: '폴라로이드 스크랩', pop_rank: '팝 넘버 랭크'
+};
+var MZ_CREAM = '#FFFDF9', MZ_TINT = '#E7F0EC', MZ_TINT2 = '#DCEFE9', MZ_CHATBG = '#F5F2EA';
+var MZ_PEN = '"Nanum Pen Script","NanumPenScript","Apple SD Gothic Neo",sans-serif';
+var _penMc = new Map();
+function penW(str, size) {
+  var s = String(str === undefined || str === null ? '' : str);
+  if (!s) return 0;
+  var k = size + '|' + s;
+  if (_penMc.has(k)) return _penMc.get(k);
+  if (_penMc.size > 4000) _penMc.clear();
+  _ctx.font = size + 'px ' + MZ_PEN;
+  var v = _ctx.measureText(s).width;
+  _penMc.set(k, v);
+  return v;
+}
+function penText(str, x, y, size, color, anchor) {
+  var s = String(str === undefined || str === null ? '' : str);
+  if (!s) return;
+  _ctx.font = size + 'px ' + MZ_PEN;
+  _ctx.fillStyle = color;
+  var a = anchor || 'ls';
+  _ctx.textAlign = a.charAt(0) === 'l' ? 'left' : a.charAt(0) === 'r' ? 'right' : 'center';
+  _ctx.textBaseline = a.charAt(1) === 'm' ? 'middle' : 'alphabetic';
+  _ctx.fillText(s, x, y);
+}
+function penFit(str, size, maxW, floor) {
+  while (size > floor && penW(str, size) > maxW) size -= 2;
+  return size;
+}
+function mzFit(str, size, weight, maxW, floor) {
+  while (size > floor && measure(str, size, weight) > maxW) size -= 1;
+  return size;
+}
+function mzRect(x, y, w, h, fill, stroke, r, lw) {
+  _ctx.beginPath(); roundRect(_ctx, x, y, w, h, r || 0);
+  if (fill) { _ctx.fillStyle = fill; _ctx.fill(); }
+  if (stroke) { _ctx.strokeStyle = stroke; _ctx.lineWidth = lw || 1; _ctx.stroke(); }
+}
+function mzDash(x0, x1, y, color, dashLen, gap, lw) {
+  dashLen = dashLen || 9; gap = gap === undefined ? 7 : gap;
+  _ctx.save();
+  _ctx.strokeStyle = color; _ctx.lineWidth = lw || 2;
+  if (_ctx.setLineDash) _ctx.setLineDash([dashLen, gap]);
+  _ctx.beginPath(); _ctx.moveTo(x0, y); _ctx.lineTo(x1, y); _ctx.stroke();
+  _ctx.restore();
+}
+function mzCover(ctx2, path, x, y, w, h, fx, fy) {
+  var im = getImage(path);
+  if (!imgOk(im)) { placeholder(path, x, y, w, h); return false; }
+  var sw = im.naturalWidth, sh = im.naturalHeight, target = w / h;
+  var ch = Math.min(sh, sw / target), cw = ch * target;
+  if (cw > sw) { cw = sw; ch = cw / target; }
+  var left = (sw - cw) * clamp01(fx === undefined ? 0.5 : fx);
+  var top = (sh - ch) * clamp01(fy === undefined ? 0.5 : fy);
+  ctx2.drawImage(im, left, top, cw, ch, x, y, w, h);
+  return true;
+}
+/* `items` 우선, 없으면 `callouts[].text` — 파이썬 `_items` 와 같다. */
+function mzItems(s) {
+  var raw = s.items;
+  if (!raw || !raw.length) raw = (s.callouts || []).map(function (c) { return c.text; });
+  var out = [];
+  (raw || []).forEach(function (it) {
+    var t = it && typeof it === 'object' ? (it.text || it.title || it.label || '') : it;
+    t = String(t === undefined || t === null ? '' : t).trim();
+    if (t) out.push(t);
+  });
+  return out;
+}
+function mzTakeaway(text, top, width) {
+  if (!text) return top;
+  var w = width || P_CW, size = 26;
+  while (size > 18 && wrapText(text, size, 'bold', w - 34).length > 3) size -= 2;
+  return pTakeaway(text, top, false, w, size);
+}
+function mzFoot(s, page, total, top, width) {
+  var tk = mzTakeaway(s.takeaway, top, width);
+  if (s.note) {
+    var y = Math.min(1176, Math.max(1140, tk + 24));
+    drawText(s.note, P_MX, y, 18, 'regular', pA(P_INK, 0.5), 'ls');
+  }
+  pFooter(page, total, s.source, false);
+  pProgress(total, Number(page) || Number(total), false);
+}
+
+/* ---------------------------------------------------------------- 1 · chat_bubble */
+function mzMessages(s) {
+  var out = [];
+  if (s.messages && s.messages.length) {
+    s.messages.forEach(function (m) {
+      if (!m) return;
+      if (typeof m === 'object') {
+        var side = String(m.side || m.from || 'you').toLowerCase();
+        side = (side === 'me' || side === 'right' || side === 'mine' || side === 'user') ? 'me' : 'you';
+        var text = String(m.text || m.message || '').trim();
+        if (text) out.push({ side: side, text: text, time: String(m.time || m.stamp || '').trim() });
+      } else if (String(m).trim()) {
+        out.push({ side: 'you', text: String(m).trim(), time: '' });
+      }
+    });
+    return out;
+  }
+  mzItems(s).forEach(function (t, i) {
+    out.push({ side: i % 2 === 0 ? 'me' : 'you', text: t, time: '' });
+  });
+  return out;
+}
+
+function pickChatBubble(s, page, total) {
+  pHead(page, s.label, false);
+  var room = s.room || {};
+  var name = String(room.name || '화장품 잘 아는 친구');
+  var sub = room.sub === undefined ? '적발 사례 같이 보는 중' : String(room.sub || '');
+  var avatar = String(room.avatar || name.substr(0, 1));
+  var status = room.status === undefined ? '온라인' : String(room.status || '');
+  tracked(String(s.kicker || '친구에게 물어봤습니다'), P_MX, 214, 17, 'medium', pMix(pPaper(), pKey(), 0.9), 3.2);
+
+  var msgs = mzMessages(s);
+  var top = 246, headH = 80, winBot = 890, x0 = P_MX, x1 = P_RIGHT;
+  var padX = 22, padY = 16, maxW = 566;
+  var bodyTop = top + headH + 24, bodyBot = winBot - 24;
+  var fact = s.fact || {};
+
+  function layout(list, size, lh, gi, go) {
+    var blocks = [], gaps = [];
+    list.forEach(function (m, i) {
+      var lines = wrapText(m.text, size, 'medium', maxW - padX * 2);
+      blocks.push({ m: m, lines: lines.length ? lines : [''], h: padY * 2 + lh * Math.max(1, lines.length) });
+      gaps.push(i % 2 === 0 ? gi : go);
+    });
+    var full = 0;
+    blocks.forEach(function (b) { full += b.h; });
+    for (var i = 0; i < gaps.length - 1; i++) full += gaps[i];
+    var y = bodyTop + Math.max(0, Math.floor((bodyBot - bodyTop - full) / 2));
+    blocks.forEach(function (b, i) { b.y = y; y += b.h + (i < gaps.length - 1 ? gaps[i] : 0); });
+    return { blocks: blocks, full: full, size: size };
+  }
+
+  var L = layout(msgs, 27, 39, 10, 30);
+  var alt = [[25, 36, 10, 26], [23, 33, 8, 22], [21, 30, 8, 20]];
+  for (var ai = 0; ai < alt.length && L.full > bodyBot - bodyTop; ai++) {
+    L = layout(msgs, alt[ai][0], alt[ai][1], alt[ai][2], alt[ai][3]);
+  }
+  while (L.full > bodyBot - bodyTop && msgs.length > 2 && L.blocks.length > 2) {
+    msgs = msgs.slice(1);                 /* 넘치면 앞쪽 말풍선부터 덜어 낸다 */
+    L = layout(msgs, 22, 31, 8, 20);
+  }
+  mzRect(x0, top, x1 - x0, winBot - top, MZ_CHATBG, pMix(MZ_CHATBG, P_INK, 0.16), 28, 2);
+  /* 상단 바 — 창 테두리 안쪽에 맞춰 위 모서리만 둥글게 */
+  _ctx.save();
+  _ctx.beginPath(); roundRect(_ctx, x0 + 2, top + 2, x1 - x0 - 4, winBot - top - 4, 26); _ctx.clip();
+  _ctx.fillStyle = MZ_CREAM; _ctx.fillRect(x0 + 2, top + 2, x1 - x0 - 4, headH - 2);
+  _ctx.restore();
+  pHLine(x0 + 2, top + headH, x1 - 2, top + headH, pMix(MZ_CREAM, P_INK, 0.10), 1);
+
+  var av = 46, ax = x0 + 26, ay = top + (headH - av) / 2;
+  _ctx.fillStyle = MZ_TINT2;
+  _ctx.beginPath(); _ctx.arc(ax + av / 2, ay + av / 2, av / 2, 0, Math.PI * 2); _ctx.fill();
+  drawText(avatar, ax + av / 2, ay + av / 2 + 1, 21, 'bold', pKey(), 'mm');
+  drawText(name, ax + av + 16, top + 37, 23, 'bold', P_INK, 'ls');
+  if (sub) drawText(sub, ax + av + 16, top + 63, 16, 'regular', pMix(MZ_CREAM, P_INK, 0.45), 'ls');
+  if (status) {
+    _ctx.fillStyle = '#3FAE7C';
+    _ctx.beginPath(); _ctx.arc(x1 - 81, top + 39, 3, 0, Math.PI * 2); _ctx.fill();
+    drawText(status, x1 - 28, top + 41, 15, 'regular', pMix(MZ_CREAM, P_INK, 0.45), 'rs');
+  }
+
+  L.blocks.forEach(function (b) {
+    var tw = 0;
+    b.lines.forEach(function (ln) { tw = Math.max(tw, measure(ln, L.size, 'medium')); });
+    var bw = tw + padX * 2, me = b.m.side === 'me';
+    var bx = me ? (x1 - 30 - bw) : (x0 + 30);
+    var by = b.y;
+    mzRect(bx, by, bw, b.h, me ? pKey() : WHITE, me ? null : pMix(WHITE, P_INK, 0.14), 18, 1);
+    b.lines.forEach(function (ln, li) {
+      drawText(ln, bx + padX, by + padY + L.size * 0.82 + li * Math.round(L.size * 1.44),
+        L.size, 'medium', me ? WHITE : P_INK, 'ls');
+    });
+    if (b.m.time) {
+      if (me) drawText(b.m.time, bx - 10, by + b.h - 12, 14, 'regular', pMix(MZ_CHATBG, P_INK, 0.38), 'rs');
+      else drawText(b.m.time, bx + bw + 10, by + b.h - 12, 14, 'regular', pMix(MZ_CHATBG, P_INK, 0.38), 'ls');
+    }
+  });
+
+  var ty = winBot + 26;
+  if (fact.text) {
+    var fy = winBot + 26;
+    mzRect(P_MX, fy, P_CW, 78, MZ_TINT2, null, 16);
+    var label = String(fact.label || 'FACT');
+    var tag = String(fact.tag || '');
+    var tagW = tag ? measure(tag, 17, 'medium') + 40 : 0;
+    var lw = measure(label, 15, 'extrabold');
+    var fs = mzFit(fact.text, 28, 'bold', P_RIGHT - 24 - tagW - (P_MX + 24 + lw + 28), 18);
+    drawText(label, P_MX + 24, fy + 50, 15, 'extrabold', pKey(), 'ls');
+    drawText(fact.text, P_MX + 24 + lw + 28, fy + 50, fs, 'bold', pMix(P_INK, pDeep(), 0.5), 'ls');
+    if (tag) drawText(tag, P_RIGHT - 24, fy + 48, 17, 'medium', pKey(), 'rs');
+    ty = fy + 78 + 36;
+  } else {
+    ty = winBot + 34;
+  }
+  mzFoot(s, page, total, ty);
+}
+
+/* ---------------------------------------------------------------- 2 · receipt_memo */
+function pickReceiptMemo(s, page, total) {
+  pHead(page, s.label, false);
+  var rcp = s.receipt || {};
+  var rows = (rcp.rows || []).filter(function (r) { return r && (r.label || r.value); });
+  var checks = (rcp.checks || []).filter(function (c) { return c && c.label; });
+  var totalBox = rcp.total || {};
+  var stamp = rcp.stamp || {};
+  var phrases = mzItems(s);
+
+  tracked(String(s.kicker || 'RECEIPT MEMO'), P_MX, 240, 17, 'medium', pMix(pPaper(), pKey(), 0.9), 3.2);
+  var hlSize = 52, head = (s.headline || []).map(function (l) { return Array.isArray(l) ? l.join('') : String(l); });
+  while (hlSize > 38 && head.some(function (r) { return measure(r, hlSize, 'extrabold') > 380; })) hlSize -= 2;
+  var hy = 286;
+  head.forEach(function (row) {
+    drawText(row, P_MX, hy + hlSize * 0.82, hlSize, 'extrabold', P_INK, 'ls');
+    hy += Math.round(hlSize * 1.08);
+  });
+  pHLine(P_MX, hy + 4, P_MX + 56, hy + 4, pMix(pPaper(), pKey(), 0.85), 3);
+
+  drawText(String(s.items_label || '핵심 문구'), P_MX, hy + 52, 19, 'bold', pMix(pPaper(), P_INK, 0.55), 'ls');
+  var py0 = hy + 100;
+  var step = phrases.length <= 7 ? 50 : Math.max(34, Math.round((760 - py0) / Math.max(1, phrases.length)));
+  var py = py0;
+  phrases.forEach(function (t) {
+    var ps = penFit(t, 38, 344, 22);
+    drawText('×', P_MX + 8, py - 1, 16, 'medium', pMix(pPaper(), pKey(), 0.85), 'ls');
+    penText(t, P_MX + 36, py, ps, P_INK, 'ls');
+    py += step;
+  });
+
+  /* 영수증 카드 — 넉넉한 오프스크린에 그린 뒤 실제 높이로 잘라 쓴다 */
+  var rw = 470, padL = 42;
+  var off = document.createElement('canvas');
+  off.width = rw; off.height = 1400;
+  var oc = off.getContext('2d');
+  function t2(str, x, y, size, weight, color, anchor) {
+    oc.font = fnt(size, weight); oc.fillStyle = color;
+    var a = anchor || 'ls';
+    oc.textAlign = a.charAt(0) === 'l' ? 'left' : a.charAt(0) === 'r' ? 'right' : 'center';
+    oc.textBaseline = a.charAt(1) === 'm' ? 'middle' : 'alphabetic';
+    oc.fillText(String(str), x, y);
+  }
+  function tr2(str, x, y, size, weight, color, track) {
+    var cx = x, chars = Array.from(String(str));
+    for (var i = 0; i < chars.length; i++) {
+      t2(chars[i], cx, y, size, weight, color, 'ls');
+      oc.font = fnt(size, weight);
+      cx += oc.measureText(chars[i]).width + (track || 0);
+    }
+  }
+  function w2(str, size, weight) { oc.font = fnt(size, weight); return oc.measureText(String(str)).width; }
+  function penW2(str, size) { oc.font = size + 'px ' + MZ_PEN; return oc.measureText(String(str)).width; }
+  function penT2(str, x, y, size, color) {
+    oc.font = size + 'px ' + MZ_PEN; oc.fillStyle = color;
+    oc.textAlign = 'left'; oc.textBaseline = 'alphabetic';
+    oc.fillText(String(str), x, y);
+  }
+  function rect2(x, y, w, h, fill) { if (fill) { oc.fillStyle = fill; oc.fillRect(x, y, w, h); } }
+  function dash2(x0, x1, y, color) {
+    oc.save(); oc.strokeStyle = color; oc.lineWidth = 2;
+    if (oc.setLineDash) oc.setLineDash([8, 6]);
+    oc.beginPath(); oc.moveTo(x0, y); oc.lineTo(x1, y); oc.stroke(); oc.restore();
+  }
+  function ca(a) { return pMix(MZ_CREAM, P_INK, a); }
+
+  var rowH = rows.length > 5 ? Math.max(30, Math.round(43 * 5 / rows.length)) : 43;
+  var y = 34;
+  var brand = String(rcp.brand || (D && D.series) || 'BEAUTY PICK');
+  var tag = String(rcp.tag || ('CASE ' + page));
+  tr2(brand, padL, y + 16, 17, 'extrabold', ca(0.55), 3);
+  t2(tag, rw - padL, y + 16, 15, 'medium', ca(0.45), 'rs');
+  y += 38;
+  t2(String(rcp.title || '적발 영수증'), padL, y + 30, 34, 'extrabold', P_INK, 'ls');
+  y += 48;
+  dash2(padL, rw - padL, y, ca(0.30));
+  y += 24;
+  var dateNote = String(rcp.date_note || '');
+  t2(String(rcp.date || (D && D.date) || ''), padL, y + 14, 17, 'medium', ca(0.5), 'ls');
+  if (dateNote) t2(dateNote, rw - padL, y + 14, 16, 'regular', ca(0.42), 'rs');
+  y += 30;
+  dash2(padL, rw - padL, y, ca(0.30));
+  y += 24;
+
+  rows.forEach(function (r) {
+    var lab = String(r.label || ''), val = String(r.value || '');
+    var vw = w2(val, 22, 'bold');
+    var ls = 21;
+    while (ls > 13 && w2(lab, ls, 'medium') + vw + 40 > rw - padL * 2) ls -= 1;
+    t2(lab, padL, y + 19, ls, 'medium', ca(0.72), 'ls');
+    t2(val, rw - padL, y + 19, 22, 'bold', P_INK, 'rs');
+    var dx = padL + w2(lab, ls, 'medium') + 12;
+    while (dx < rw - padL - vw - 12) {
+      oc.fillStyle = ca(0.30);
+      oc.beginPath(); oc.arc(dx + 1.2, y + 17.2, 1.2, 0, Math.PI * 2); oc.fill();
+      dx += 7;
+    }
+    y += rowH;
+  });
+
+  if (checks.length) {
+    y += 4;
+    dash2(padL, rw - padL, y, ca(0.30));
+    y += 22;
+    t2(String(rcp.checks_label || '확인'), padL, y + 12, 15, 'bold', ca(0.5), 'ls');
+    y += 26;
+    checks.forEach(function (c) {
+      var lab = String(c.label || '');
+      oc.strokeStyle = ca(0.55); oc.lineWidth = 2;
+      oc.strokeRect(padL + 1, y + 2, 17, 17);
+      if (c.done !== false) {
+        oc.strokeStyle = pKey(); oc.lineWidth = 3;
+        oc.beginPath(); oc.moveTo(padL + 4, y + 10); oc.lineTo(padL + 8, y + 15); oc.lineTo(padL + 16, y + 4); oc.stroke();
+      }
+      var cs = 19;
+      while (cs > 12 && w2(lab, cs, 'medium') > rw - padL * 2 - 30) cs -= 1;
+      t2(lab, padL + 30, y + 18, cs, 'medium', ca(0.82), 'ls');
+      y += 32;
+    });
+    y += 10;
+  }
+
+  if (totalBox.value) {
+    dash2(padL, rw - padL, y, ca(0.30));
+    y += 18;
+    tr2(String(totalBox.label || 'TOTAL'), padL, y + 38, 21, 'extrabold', ca(0.55), 3);
+    var tv = String(totalBox.value), vs = 44;
+    while (vs > 24 && w2(tv, vs, 'extrabold') > rw - padL * 2 - 120) vs -= 2;
+    t2(tv, rw - padL, y + 42, vs, 'extrabold', pDeep(), 'rs');
+    y += 58;
+    if (totalBox.sub) t2(String(totalBox.sub), rw - padL, y + 18, 15, 'regular', ca(0.45), 'rs');
+    y += 26;
+    dash2(padL, rw - padL, y, ca(0.30));
+    y += 18;
+  }
+
+  if (rcp.barcode !== false) {
+    var bars = [3, 1, 4, 1, 2, 5, 2, 1, 3, 1, 1, 4, 2, 3, 1, 2, 1, 5, 1, 2, 3, 1, 4, 1, 2, 2, 1, 3];
+    var bx = padL;
+    for (var bi = 0; bi < bars.length; bi++) {
+      rect2(bx, y + 4, bars[bi], 38, P_INK);
+      bx += bars[bi] + 4;
+      if (bx > rw - padL - 18) break;
+    }
+    if (rcp.barcode_note) t2(String(rcp.barcode_note), rw - padL, y + 52, 14, 'medium', ca(0.4), 'rs');
+    y += 52;
+  }
+  if (rcp.pen_note) { penT2(String(rcp.pen_note), padL, y + 30, 26, pMix(MZ_CREAM, pKey(), 0.45)); y += 52; }
+
+  var hgt = y;
+  /* 좌우 얇은 테두리 */
+  rect2(0, 0, 1, hgt, pMix(MZ_CREAM, P_INK, 0.08));
+  rect2(rw - 1, 0, 1, hgt, pMix(MZ_CREAM, P_INK, 0.08));
+
+  var cardW = rw, cardH = hgt + 14;
+  var cx = 502 + rw / 2, cy = 300 + hgt / 2;
+  _ctx.save();
+  _ctx.translate(cx, cy);
+  _ctx.rotate(-1 * Math.PI / 180);
+  _ctx.shadowColor = 'rgba(26,30,28,0.23)';
+  _ctx.shadowBlur = 16;
+  _ctx.shadowOffsetY = 8;
+  /* 종이(크림) 바탕 */
+  _ctx.fillStyle = MZ_CREAM;
+  _ctx.fillRect(-cardW / 2, -hgt / 2, cardW, hgt + 4);
+  _ctx.shadowColor = 'transparent'; _ctx.shadowBlur = 0; _ctx.shadowOffsetY = 0;
+  /* 톱니(아래 뜯긴 자리) — 카드 아래로 13px */
+  var step2 = 16, x2 = -cardW / 2;
+  _ctx.fillStyle = MZ_CREAM;
+  while (x2 < cardW / 2) {
+    _ctx.beginPath();
+    _ctx.moveTo(x2, hgt / 2 - 1);
+    _ctx.lineTo(x2 + step2, hgt / 2 - 1);
+    _ctx.lineTo(x2 + step2 / 2, hgt / 2 + 13);
+    _ctx.closePath(); _ctx.fill();
+    x2 += step2;
+  }
+  _ctx.drawImage(off, 0, 0, rw, hgt, -cardW / 2, -hgt / 2, rw, hgt);
+  _ctx.restore();
+
+  /* 왼쪽 칼럼 아래 — 강조 줄과 스탬프 */
+  var tk = mzTakeaway(s.takeaway, 772, 352);
+  if (stamp.text) {
+    var sw = 150, sh = 94;
+    _ctx.save();
+    _ctx.translate(P_MX + 4 + sw / 2, Math.max(tk + 26, 950) + sh / 2);
+    _ctx.rotate(-11 * Math.PI / 180);
+    mzRect(-sw / 2, -sh / 2, sw, sh, null, pMix(pPaper(), pKey(), 0.72), 10, 3);
+    mzRect(-sw / 2 + 7, -sh / 2 + 7, sw - 15, sh - 15, null, pMix(pPaper(), pKey(), 0.45), 6, 1);
+    drawText(String(stamp.text), 0, 2, 37, 'extrabold', pMix(pPaper(), pKey(), 0.88), 'mm');
+    if (stamp.sub) drawText(String(stamp.sub), 0, sh / 2 - 16, 13, 'bold', pMix(pPaper(), pKey(), 0.7), 'mm');
+    _ctx.restore();
+  }
+  mzFoot(s, page, total, 1112);
+}
+
+/* ---------------------------------------------------------------- 3 · polaroid_scrap */
+function mzTape(w, h, angle) {
+  _ctx.save();
+  _ctx.rotate(angle * Math.PI / 180);
+  _ctx.fillStyle = 'rgba(247,240,219,0.88)';
+  _ctx.fillRect(-w / 2, -h / 2, w, h);
+  _ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  _ctx.fillRect(-w / 2, -h / 2, w, 2);
+  _ctx.fillStyle = 'rgba(206,196,168,0.16)';
+  _ctx.fillRect(-w / 2, h / 2 - 3, w, 2);
+  _ctx.restore();
+}
+
+function pickPolaroidScrap(s, page, total) {
+  pHead(page, s.label, false);
+  tracked(String(s.kicker || 'SCRAP'), P_MX, 214, 17, 'medium', pMix(pPaper(), pKey(), 0.9), 3.2);
+
+  var hlSize = 62, head = (s.headline || []).map(function (l) { return Array.isArray(l) ? l.join('') : String(l); });
+  while (hlSize > 44 && head.some(function (r) { return measure(r, hlSize, 'extrabold') > P_CW * 0.62; })) hlSize -= 2;
+  var hy = 252;
+  head.forEach(function (row) {
+    drawText(row, P_MX, hy + hlSize * 0.82, hlSize, 'extrabold', P_INK, 'ls');
+    hy += Math.round(hlSize * 1.1);
+  });
+
+  /* 폴라로이드 — 사진 + 아래 필기 두 줄 */
+  var pw = 470, pPad = 26, pCap = 112, photoH = pw - pPad * 2, ph = pPad + photoH + pCap;
+  var off = document.createElement('canvas');
+  off.width = pw; off.height = ph;
+  var oc = off.getContext('2d');
+  oc.fillStyle = '#FFFEFB'; oc.fillRect(0, 0, pw, ph);
+  if (s.image) {
+    mzCover(oc, s.image, pPad, pPad, photoH, photoH,
+      s.focus_x === undefined ? 0.62 : s.focus_x, s.focus_y === undefined ? 0.5 : s.focus_y);
+  } else {
+    oc.fillStyle = pMix('#FFFEFB', P_INK, 0.06); oc.fillRect(pPad, pPad, photoH, photoH);
+  }
+  oc.strokeStyle = pMix('#FFFEFB', P_INK, 0.06); oc.lineWidth = 1;
+  oc.strokeRect(0.5, 0.5, pw - 1, ph - 1);
+  var cap = String(s.caption || ''), capSub = String(s.caption_sub || '');
+  if (cap) {
+    var cs = 40;
+    while (cs > 22 && (oc.font = cs + 'px ' + MZ_PEN, oc.measureText(cap).width) > photoH + 10) cs -= 2;
+    oc.fillStyle = pMix('#FFFEFB', P_INK, 0.72);
+    oc.font = cs + 'px ' + MZ_PEN; oc.textAlign = 'left'; oc.textBaseline = 'alphabetic';
+    oc.fillText(cap, pPad + 2, pPad + photoH + 58);
+  }
+  if (capSub) {
+    var ss = 31;
+    while (ss > 18 && (oc.font = ss + 'px ' + MZ_PEN, oc.measureText(capSub).width) > photoH + 10) ss -= 2;
+    oc.fillStyle = pMix('#FFFEFB', pKey(), 0.95);
+    oc.font = ss + 'px ' + MZ_PEN;
+    oc.fillText(capSub, pPad + 2, pPad + photoH + 98);
+  }
+  _ctx.save();
+  _ctx.translate(P_MX + 236, 676);
+  _ctx.rotate(-3.2 * Math.PI / 180);
+  _ctx.shadowColor = 'rgba(26,30,28,0.25)';
+  _ctx.shadowBlur = 20;
+  _ctx.shadowOffsetX = 2; _ctx.shadowOffsetY = 12;
+  _ctx.fillStyle = '#FFFEFB';
+  _ctx.fillRect(-pw / 2, -ph / 2, pw, ph);
+  _ctx.shadowColor = 'transparent'; _ctx.shadowBlur = 0; _ctx.shadowOffsetX = 0; _ctx.shadowOffsetY = 0;
+  _ctx.drawImage(off, -pw / 2, -ph / 2);
+  _ctx.restore();
+
+  /* 테이프 두 장 */
+  _ctx.save(); _ctx.translate(P_MX - 6 + 73, 380 + 19); mzTape(146, 38, -32); _ctx.restore();
+  _ctx.save(); _ctx.translate(P_MX + 352 + 66, 908 + 18); mzTape(132, 36, 26); _ctx.restore();
+
+  /* 오른쪽 인덱스 */
+  var items = mzItems(s), rx = 640;
+  drawText(String(s.index_label || ('문구 ' + items.length)), rx, 430, 19, 'bold', pMix(pPaper(), P_INK, 0.5), 'ls');
+  pHLine(rx, 448, P_RIGHT, 448, pMix(pPaper(), P_INK, 0.18), 1);
+  var fy = 496, step = items.length > 5 ? Math.max(32, Math.round(48 * 5 / items.length)) : 48;
+  items.forEach(function (t, i) {
+    drawText(pad2(i + 1), rx, fy, 15, 'extrabold', pKey(), 'ls');
+    var ts = mzFit(t, 24, 'medium', P_RIGHT - rx - 40, 15);
+    drawText(t, rx + 40, fy, ts, 'medium', P_INK, 'ls');
+    pHLine(rx, fy + 18, P_RIGHT, fy + 18, pMix(pPaper(), P_INK, 0.10), 1);
+    fy += step;
+  });
+
+  var quotes = s.pen_quote || [];
+  if (typeof quotes === 'string') quotes = [quotes];
+  var qy = fy + 36;
+  quotes.slice(0, 3).forEach(function (q) {
+    penText(String(q), rx, qy, 33, pMix(pPaper(), P_INK, 0.68), 'ls');
+    qy += 38;
+  });
+
+  var sticker = s.sticker || {};
+  if (sticker.text) {
+    var txt = String(sticker.text);
+    var sw = Math.max(196, measure(txt, 30, 'extrabold') + 56), sh = 74;
+    _ctx.save();
+    _ctx.translate(rx + 8 + sw / 2, Math.min(846, qy + 24) + sh / 2);
+    _ctx.rotate(4 * Math.PI / 180);
+    mzRect(-sw / 2, -sh / 2, sw, sh, pKey(), null, 14);
+    drawText(txt, 0, 2, 30, 'extrabold', WHITE, 'mm');
+    _ctx.restore();
+  }
+  mzFoot(s, page, total, 1006);
+}
+
+/* ---------------------------------------------------------------- 4 · pop_rank */
+function pickPopRank(s, page, total) {
+  pHead(page, s.label, false);
+  var cards = (s.cards && s.cards.length ? s.cards : (s.items || [])).map(function (c, i) {
+    if (c && typeof c === 'object') {
+      return {
+        no: String(c.no || c.num || pad2(i + 1)),
+        value: String(c.value === undefined || c.value === null ? '' : c.value),
+        unit: String(c.unit || ''),
+        eyebrow: String(c.eyebrow || c.kicker || ''),
+        title: String(c.title || c.text || ''),
+        tags: (c.tags || c.pills || []).map(String)
+      };
+    }
+    return { no: pad2(i + 1), value: String(c), unit: '', eyebrow: '', title: '', tags: [] };
+  });
+  tracked(String(s.kicker || ('POINT 01 — ' + pad2(Math.max(1, cards.length)))), P_MX, 214, 17, 'medium',
+    pMix(pPaper(), pKey(), 0.9), 3.2);
+
+  var hlSize = 64, head = (s.headline || []).map(function (l) { return Array.isArray(l) ? l.join('') : String(l); });
+  while (hlSize > 44 && head.some(function (r) { return measure(r, hlSize, 'extrabold') > P_CW; })) hlSize -= 2;
+  var hy = 252;
+  head.forEach(function (row) {
+    drawText(row, P_MX, hy + hlSize * 0.82, hlSize, 'extrabold', P_INK, 'ls');
+    hy += Math.round(hlSize * 1.08);
+  });
+
+  var n = Math.max(1, cards.length), gap = 20, cy = hy + 28;
+  var ch = Math.max(96, Math.min(220, Math.floor((960 - cy - gap * (n - 1)) / n)));
+  cards.forEach(function (c, idx) {
+    var tint = idx % 2 === 1, cd = tint ? MZ_TINT : MZ_CREAM;
+    mzRect(P_MX, cy, P_CW, ch, cd, pMix(cd, P_INK, 0.10), 22, 1);
+    var btxt = 'POINT ' + c.no, bf = 16, btw = trackedW(btxt, bf, 'bold', 1.6);
+    mzRect(P_MX + 26, cy + 22, btw + 28, 32, pKey(), null, 16);
+    tracked(btxt, P_MX + 40, cy + 22 + 16 + 16 * 0.35, bf, 'bold', WHITE, 1.6);
+
+    if (c.value) {
+      var v0 = Math.max(46, Math.min(92, Math.round(ch * 0.55))), vf = v0;
+      while (measure(c.value, vf, 'extrabold') > 226 && vf > 36) vf -= 4;
+      var nb = cy + ch - 26;
+      drawText(c.value, P_MX + 26, nb, vf, 'extrabold', pDeep(), 'ls');
+      if (c.unit) drawText(c.unit, P_MX + 34 + measure(c.value, vf, 'extrabold'), nb - 2, 26, 'bold',
+        pMix(cd, P_INK, 0.5), 'ls');
+    }
+    var tx = P_MX + 330;
+    pHLine(tx - 30, cy + 34, tx - 30, cy + ch - 30, pMix(cd, P_INK, 0.12), 1);
+    if (c.eyebrow) tracked(c.eyebrow, tx, cy + 54, 14, 'bold', pMix(cd, pKey(), 0.95), 2.4);
+    if (c.title) {
+      var tsz = mzFit(c.title, 30, 'bold', P_RIGHT - tx - 26, 17);
+      drawText(c.title, tx, c.eyebrow ? cy + 94 : cy + 64, tsz, 'bold', P_INK, 'ls');
+    }
+    var px = tx, pyy = c.eyebrow ? cy + 112 : cy + 84;
+    c.tags.forEach(function (p) {
+      var pfz = 19;
+      while (measure(p, pfz, 'medium') + 30 > P_RIGHT - 26 - px && pfz > 12) pfz -= 1;
+      var boxW = measure(p, pfz, 'medium') + 30;
+      if (px + boxW > P_RIGHT - 26) { px = tx; pyy += 40; }
+      var fill2 = tint ? MZ_CREAM : MZ_TINT;
+      mzRect(px, pyy, boxW, 34, fill2, pMix(fill2, pKey(), 0.30), 17, 1);
+      drawText(p, px + boxW / 2, pyy + 17 + pfz * 0.35, pfz, 'medium', pMix(fill2, P_INK, 0.55), 'ms');
+      px += boxW + 10;
+    });
+    cy += ch + gap;
+  });
+  mzFoot(s, page, total, cy + 18);
+}
+
+function pickMz(kind, s, page, total) {
+  if (kind === 'chat_bubble') return pickChatBubble(s, page, total);
+  if (kind === 'receipt_memo') return pickReceiptMemo(s, page, total);
+  if (kind === 'polaroid_scrap') return pickPolaroidScrap(s, page, total);
+  if (kind === 'pop_rank') return pickPopRank(s, page, total);
+}
+
+/* 편집기 칸 — 4종 모두 캔버스에서 문구를 고친다. */
+function pickMzSpec(s, kind, push) {
+  if (kind === 'chat_bubble') {
+    push({ t: 'text', path: ['kicker'], label: '작은 머리 (창 위)', rows: 1, hint: '기본 “친구에게 물어봤습니다”' });
+    push({ t: 'obj', path: ['room'], title: '대화 상대', nodes: [
+      { t: 'text', path: ['name'], label: '이름', rows: 1 },
+      { t: 'text', path: ['sub'], label: '아래 설명', rows: 1 },
+      { t: 'text', path: ['avatar'], label: '동그라미 글자 (기본: 이름 첫 글자)', rows: 1 },
+      { t: 'text', path: ['status'], label: '상태 (기본 온라인)', rows: 1 }
+    ] });
+    push({ t: 'arr', path: ['messages'], kicker: '말풍선', titleFn: function (it) { return (it.side === 'me' ? '나 · ' : '상대 · ') + (it.text || ''); }, nodes: [
+      { t: 'text', path: ['side'], label: '보내는 쪽 (me / you)', rows: 1 },
+      { t: 'text', path: ['text'], label: '말', rows: 2 },
+      { t: 'text', path: ['time'], label: '시각 (비우면 안 보임)', rows: 1 }
+    ] });
+    push({ t: 'obj', path: ['fact'], title: '아래 FACT 줄', nodes: [
+      { t: 'text', path: ['label'], label: '라벨 (기본 FACT)', rows: 1 },
+      { t: 'text', path: ['text'], label: '한 줄 문구', rows: 1 },
+      { t: 'text', path: ['tag'], label: '오른쪽 태그', rows: 1 }
+    ] });
+  } else if (kind === 'receipt_memo') {
+    push({ t: 'text', path: ['kicker'], label: '작은 머리', rows: 1, hint: '기본 RECEIPT MEMO' });
+    push({ t: 'text', path: ['items_label'], label: '필기 목록 라벨', rows: 1, hint: '기본 “핵심 문구”' });
+    push({ t: 'strarr', path: ['phrases'], label: '필기 목록 (없으면 callouts 문구)' });
+    push({ t: 'obj', path: ['receipt'], title: '영수증 카드', nodes: [
+      { t: 'text', path: ['brand'], label: '위 브랜드 줄 (기본 시리즈명)', rows: 1 },
+      { t: 'text', path: ['tag'], label: '오른쪽 태그 (기본 CASE 04)', rows: 1 },
+      { t: 'text', path: ['title'], label: '제목 (기본 적발 영수증)', rows: 1 },
+      { t: 'text', path: ['date'], label: '날짜 (기본 호수 날짜)', rows: 1 },
+      { t: 'text', path: ['date_note'], label: '날짜 옆 설명', rows: 1 },
+      { t: 'arr', path: ['rows'], kicker: '항목', titleFn: function (it) { return (it.label || '') + ' · ' + (it.value || ''); }, nodes: [
+        { t: 'text', path: ['label'], label: '항목', rows: 1 },
+        { t: 'text', path: ['value'], label: '값', rows: 1 }
+      ] },
+      { t: 'text', path: ['checks_label'], label: '체크 묶음 제목', rows: 1 },
+      { t: 'arr', path: ['checks'], kicker: '체크박스', titleFn: function (it) { return it.label || ''; }, nodes: [
+        { t: 'text', path: ['label'], label: '문구', rows: 1 },
+        { t: 'text', path: ['done'], label: '체크함 (true/false)', rows: 1 }
+      ] },
+      { t: 'obj', path: ['total'], title: '합계 줄', nodes: [
+        { t: 'text', path: ['label'], label: '라벨 (기본 TOTAL)', rows: 1 },
+        { t: 'text', path: ['value'], label: '값', rows: 1 },
+        { t: 'text', path: ['sub'], label: '아래 설명', rows: 1 }
+      ] },
+      { t: 'text', path: ['barcode_note'], label: '바코드 옆 숫자', rows: 1 },
+      { t: 'text', path: ['pen_note'], label: '바코드 아래 필기', rows: 1 },
+      { t: 'text', path: ['stamp', 'text'], label: '스탬프 글자 (비우면 안 보임)', rows: 1 },
+      { t: 'text', path: ['stamp', 'sub'], label: '스탬프 아래 영문', rows: 1 }
+    ] });
+  } else if (kind === 'polaroid_scrap') {
+    push({ t: 'text', path: ['kicker'], label: '작은 머리', rows: 1, hint: '기본 SCRAP' });
+    push({ t: 'text', path: ['caption'], label: '폴라로이드 필기 (큰 줄)', rows: 1 });
+    push({ t: 'text', path: ['caption_sub'], label: '폴라로이드 필기 (키 컬러 줄)', rows: 1 });
+    push({ t: 'text', path: ['index_label'], label: '인덱스 제목', rows: 1, hint: '기본 “문구 N”' });
+    push({ t: 'strarr', path: ['items'], label: '인덱스 문구 (없으면 callouts)' });
+    push({ t: 'strarr', path: ['pen_quote'], label: '오른쪽 필기 (최대 3줄)' });
+    push({ t: 'text', path: ['sticker', 'text'], label: '스티커 글자 (비우면 안 보임)', rows: 1 });
+  } else if (kind === 'pop_rank') {
+    push({ t: 'text', path: ['kicker'], label: '작은 머리', rows: 1, hint: '기본 “POINT 01 — 03”' });
+    push({ t: 'arr', path: ['cards'], kicker: '숫자 카드', titleFn: function (it) { return (it.no || '') + ' ' + (it.value || '') + (it.unit || '') + ' · ' + (it.title || ''); }, nodes: [
+      { t: 'text', path: ['no'], label: '번호 (01)', rows: 1 },
+      { t: 'text', path: ['value'], label: '큰 숫자', rows: 1 },
+      { t: 'text', path: ['unit'], label: '단위 (건·%·곳)', rows: 1 },
+      { t: 'text', path: ['eyebrow'], label: '작은 영문 머리', rows: 1 },
+      { t: 'text', path: ['title'], label: '설명', rows: 1 },
+      { t: 'strarr', path: ['tags'], label: '작은 태그' }
+    ] });
+  }
+  if (s.note !== undefined) push({ t: 'text', path: ['note'], label: '강조 줄 아래 각주', rows: 2 });
 }
 
 /* ---- 뷰티 픽: 층별 안내(04 FLOOR) ---- */
@@ -6159,7 +6821,8 @@ function slideSpec(s, i) {
   var kind = s.kind || (fam === 'brief' ? 'brief' : 'table');
   var base = [], mid = [], tail = [];
   base.push({ t: 'text', path: ['label'], label: '라벨 (예: 01 · 기준)', rows: 1 });
-  base.push({ t: 'lines', path: ['headline'], label: '헤드라인' });
+  // 말풍선(chat_bubble)은 대화창이 화면을 다 써서 헤드라인을 그리지 않는다 — 칸도 숨긴다.
+  if (!(fam === 'pick' && kind === 'chat_bubble')) base.push({ t: 'lines', path: ['headline'], label: '헤드라인' });
   // 확인(check) 장표의 body 는 장표 맨 아래 안내 줄이라, 제목·본문이 아니라 확인 항목 칸 끝에서 고친다.
   var checkBodyInGroup = fam === 'pick' && kind === 'check';
   if (s.body !== undefined && !checkBodyInGroup) base.push({ t: 'text', path: ['body'], label: '본문', rows: 3 });
@@ -6331,6 +6994,8 @@ function slideSpec(s, i) {
       } });
       // 장표 맨 아래 안내 줄(예: 07 CHECK 의 "보고 싶은 층을 …"). 비우면 캔버스에서 바로 사라진다.
       push({ t: 'text', path: ['body'], label: '하단 안내 문구', rows: 2, hint: '비우면 장표에서 사라짐' });
+    } else if (PICK_MZ_KINDS.indexOf(kind) >= 0) {
+      pickMzSpec(s, kind, push);
     } else if (FMT_KINDS.indexOf(kind) >= 0) {
       fmtSpec(s, kind, push);
     } else if (kind === 'closing') {
@@ -7372,6 +8037,12 @@ function boot() {
     });
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () { _mc.clear(); requestRender(); });
+  }
+  /* 필기체(말풍선·영수증·폴라로이드 양식) — 캔버스에서만 쓰므로 미리 불러 두고, 오면 다시 그린다. */
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('40px "Nanum Pen Script"', '가나다라마바사 0123').then(function () {
+      _mc.clear(); _penMc.clear(); requestRender();
+    }).catch(function () { });
   }
 }
 
