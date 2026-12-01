@@ -3891,8 +3891,9 @@ function pickSpot(s, page, total) {
     pCallout(c.text, c.x, c.y, c.fill || '#FFFFFF', c.size || 32,
       c.tilt === undefined ? -1.6 : c.tilt, 30, 19, 8);
   });
-  pTakeaway(s.takeaway, photoH + 54, false, undefined, 27);
-  if (s.note) drawText(s.note, P_MX, photoH + 132, 18, 'regular', pA(P_INK, 0.5), 'ls');
+  var tkBottom = pTakeaway(s.takeaway, photoH + 54, false, undefined, 27);
+  /* 강조 줄이 2줄이면 각주를 아래로 밀어 겹치지 않게 한다(파이썬 make_spot 과 같은 식). */
+  if (s.note) drawText(s.note, P_MX, Math.max(photoH + 132, tkBottom + 30), 18, 'regular', pA(P_INK, 0.5), 'ls');
   pFooter(page, total, s.source, false);
   pProgress(total, Number(page) || 3, false);
 }
