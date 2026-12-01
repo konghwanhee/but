@@ -4156,6 +4156,17 @@ function pickClosing(s, page, total) {
   var topRef = Math.max(y + 26, 896);
   var discC = (D && D.disclaimer) || '';
   var candP = [[15, 20, 16, 20], [14, 19, 15, 19], [13, 18, 14, 18], [13, 17, 14, 17], [12, 16, 13, 16]];
+  /* 장표가 글자 크기를 직접 정할 수 있다(2026-12-01 끼릿 2차 검수: 출처·면책이 작고 어둡다).
+     정한 크기가 자리보다 크면 아래 자동 후보로 물러난다. */
+  if (s.sources_size) {
+    var _ss = Math.round(Number(s.sources_size));
+    var _ds = Math.round(Number(s.disclaimer_size || _ss + 1));
+    candP = [[_ss, Math.max(_ss + 5, Math.round(_ss * 4 / 3)), _ds, Math.max(_ds + 4, Math.round(_ds * 4 / 3))]].concat(candP);
+  }
+  var alphaSrc = s.sources_alpha === undefined ? 0.56 : Number(s.sources_alpha);
+  var alphaDisc = s.disclaimer_alpha === undefined ? 0.41 : Number(s.disclaimer_alpha);
+  var alphaLabel = s.sources_label_alpha === undefined ? 0.43 : Number(s.sources_label_alpha);
+  function wA(a) { return 'rgba(255,255,255,' + a + ')'; }
   function tryClosing(withFoot, cand) {
     var ss = cand[0], sp = cand[1], ds = cand[2], dp = cand[3];
     var dl = discC ? wrapText(discC, ds, 'regular', P_CW) : [];
@@ -4178,15 +4189,15 @@ function pickClosing(s, page, total) {
     for (var ci = 1; ci < candP.length && !planC.ok; ci++) planC = tryClosing(false, candP[ci]);
   }
   var sy = planC.sy;
-  tracked(s.sources_label || 'SOURCES', P_MX, sy, 14, 'medium', 'rgba(255,255,255,0.43)', 4);
+  tracked(s.sources_label || 'SOURCES', P_MX, sy, 14, 'medium', wA(alphaLabel), 4);
   pHLine(P_MX, sy + 11, P_MX + 38, sy + 11, 'rgba(255,255,255,0.31)', 1);
   var yy = sy + 26;
   for (var q0 = 0; q0 < planC.sl.length; q0++) {
-    drawText(planC.sl[q0], P_MX, yy + 12, planC.ss, 'regular', 'rgba(255,255,255,0.56)', 'ls');
+    drawText(planC.sl[q0], P_MX, yy + 12, planC.ss, 'regular', wA(alphaSrc), 'ls');
     yy += planC.sp;
   }
   for (var k = 0; k < planC.dl.length; k++) {
-    drawText(planC.dl[k], P_MX, planC.discFirst + k * planC.dp, planC.ds, 'regular', 'rgba(255,255,255,0.41)', 'ls');
+    drawText(planC.dl[k], P_MX, planC.discFirst + k * planC.dp, planC.ds, 'regular', wA(alphaDisc), 'ls');
   }
   if (withFoot) {
     var f2 = String((D && D.series) || 'BEAUTY PICK') + ' · ' + String((D && D.date) || '');
