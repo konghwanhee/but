@@ -262,48 +262,6 @@
    "coverThumb": "covers/beauty-pick-04-cover.png",
    "jsonPath": "data/beauty-pick-04.json",
    "updatedAt": "2026-12-01T14:43:42+09:00"
-  },
-  {
-   "updatedAt": "2026-12-01T16:10:00+09:00",
-   "isTest": true,
-   "approved": false,
-   "id": "beauty-pick-fmt-test",
-   "series": "pick",
-   "seriesLabel": "뷰티 픽",
-   "issueNo": "TEST",
-   "date": "2026-12-01",
-   "title": "[양식 점검] 뷰티 픽 7종",
-   "subtitle": "case_index · tag_board · case_brief · timeline · versus · myth_fact · photo_trio",
-   "coverThumb": "covers/beauty-pick-04-cover.png",
-   "jsonPath": "data/beauty-pick-fmt-test.json"
-  },
-  {
-   "updatedAt": "2026-12-01T16:10:00+09:00",
-   "isTest": true,
-   "approved": false,
-   "id": "beauty-point-fmt-test",
-   "series": "point",
-   "seriesLabel": "뷰티 포인트",
-   "issueNo": "TEST",
-   "date": "2026-12-01",
-   "title": "[양식 점검] 뷰티 포인트 7종",
-   "subtitle": "공용 정식 양식 7종",
-   "coverThumb": "covers/beauty-point-01-cover.png",
-   "jsonPath": "data/beauty-point-fmt-test.json"
-  },
-  {
-   "updatedAt": "2026-12-01T16:10:00+09:00",
-   "isTest": true,
-   "approved": false,
-   "id": "beauty-tech-fmt-test",
-   "series": "tech",
-   "seriesLabel": "뷰티 테크",
-   "issueNo": "TEST",
-   "date": "2026-12-01",
-   "title": "[양식 점검] 뷰티 테크 7종",
-   "subtitle": "공용 정식 양식 7종",
-   "coverThumb": "covers/beauty-tech-01-cover.png",
-   "jsonPath": "data/beauty-tech-fmt-test.json"
   }
  ]
 }
