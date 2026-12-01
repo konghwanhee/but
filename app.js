@@ -26,6 +26,13 @@ var META = {};   // 원본 픽셀 크기(마커 좌표 보정용). 저장소 이
 var cv = document.getElementById('cv');
 var _ctx = cv.getContext('2d', { willReadFrequently: true });
 
+/* 데이터 JSON 은 GitHub Pages CDN 이 최대 10분까지 캐시한다.
+   no-store 만으로는 엣지 캐시가 남아 방금 커밋한 내용(표지 사진·제목)이
+   옛것으로 보이므로, 읽을 때마다 주소에 시각을 붙여 새 파일을 받는다. */
+function bust(url) {
+  return (String(url || '').indexOf('?') < 0 ? '?' : '&') + 't=' + Date.now();
+}
+
 /* ---------------------------------------------------------------- 1. 텍스트 유틸 */
 function fnt(size, weight) { return (WG[weight] || 500) + ' ' + size + 'px ' + FS; }
 
@@ -5729,7 +5736,7 @@ function loadDeck(id, opts) {
   var meta = DECK[id];
   if (!meta) return Promise.resolve(false);
   var url = meta.jsonPath || ('data/' + id + '.json');
-  return fetch(url, { cache: 'no-store' })
+  return fetch(url + bust(url), { cache: 'no-store' })
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status + ' · ' + url);
       return r.json();
@@ -8149,7 +8156,7 @@ function viewerBoot() {
   var rb = document.createElement('meta'); rb.name = 'robots'; rb.content = 'noindex'; document.head.appendChild(rb);
   function msg(t) { host.innerHTML = '<p class="shareMsg">' + esc(t) + '</p>'; }
   msg('불러오는 중…');
-  fetch('data/manifest.json', { cache: 'no-store' })
+  fetch('data/manifest.json' + bust(), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); })
     .then(function (mf) {
       MANIFEST = (mf && mf.decks) ? mf : { decks: [] };
@@ -8157,7 +8164,8 @@ function viewerBoot() {
       var meta = DECK[id];
       if (!meta || !meta.publishedAt || deckIsTest(meta)) { msg('공유할 수 없는 카드뉴스예요.'); return null; }
       document.title = meta.title || '카드뉴스';
-      return fetch(meta.jsonPath || ('data/' + id + '.json'), { cache: 'no-store' })
+      var deckUrl = meta.jsonPath || ('data/' + id + '.json');
+      return fetch(deckUrl + bust(deckUrl), { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('deck'); return r.json(); })
         .then(function (data) {
           D = clone(data); migrateCaption(D);
@@ -8205,7 +8213,7 @@ function boot() {
   updateGhChip();
   showGallery();
   loadReview();
-  fetch('data/manifest.json', { cache: 'no-store' })
+  fetch('data/manifest.json' + bust(), { cache: 'no-store' })
     .then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status + ' · data/manifest.json');
       return r.json();
