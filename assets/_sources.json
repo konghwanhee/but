@@ -874,6 +874,41 @@
     "h": 799,
     "bytes": 109200
   },
+  "assets/p04-case-ad2.jpg": {
+    "sha1": "7ac18cd5490f80ba5de4b491a0dd6fd02388628d",
+    "source": "downloads/beauty-pick-04-photos/p04-case-ad2.jpg",
+    "w": 1402,
+    "h": 1122,
+    "bytes": 1885947
+  },
+  "assets/p04-close.jpg": {
+    "sha1": "4f738dc1dc5f4f673b00bf1e6303c9aa84cf63b8",
+    "source": "downloads/beauty-pick-04-photos/p04-close.jpg",
+    "w": 1402,
+    "h": 1122,
+    "bytes": 2408724
+  },
+  "assets/p04-cover.jpg": {
+    "sha1": "3a1c45bcae67b8ddc4713f4e13494e4c9e85a7c7",
+    "source": "downloads/beauty-pick-04-photos/p04-cover.jpg",
+    "w": 1122,
+    "h": 1402,
+    "bytes": 2142940
+  },
+  "assets/p04-type1-side.jpg": {
+    "sha1": "70aad6a667051090e859b7cdc829ae3cd58c2d04",
+    "source": "downloads/beauty-pick-04-photos/p04-type1-side.jpg",
+    "w": 1024,
+    "h": 1536,
+    "bytes": 2034819
+  },
+  "assets/p04-type2-band.jpg": {
+    "sha1": "a7aca7e79baad17756f4e7868edc2a49e16953c2",
+    "source": "downloads/beauty-pick-04-photos/p04-type2-band.jpg",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 2194327
+  },
   "assets/panel-1f.jpg": {
     "sha1": "cd721102dfbeb0aaedba36d207ce31ab5d73c362",
     "source": "downloads/beauty-pick-test-src/panel-1f.jpg",
