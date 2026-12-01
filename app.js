@@ -3951,13 +3951,14 @@ function fBodyTop(c, s, headLast, def, gap) {
   return Math.max((Number(headLast) || 0) + inkSpan(size, 'extrabold').bottom + gap, def);
 }
 function fBegin(c, s, page) {
-  _ctx.fillStyle = c.pick ? c.PAPER : WHITE;
-  _ctx.fillRect(0, 0, W, H);
   if (c.pick) {
+    _ctx.fillStyle = c.PAPER;
+    _ctx.fillRect(0, 0, W, H);
     pHead(page, s.label || '', false);
     pHeadText(s.headline, 258, 72, P_INK);
   }
-  /* 포인트·테크: 머리글·헤드라인은 renderSlidePage 가 이미 그렸다 */
+  /* 포인트·테크: 바탕·머리글·헤드라인을 renderSlidePage 가 이미 그렸다.
+     여기서 다시 채우면 그 위에 얹힌 제목이 지워진다. */
 }
 function fPhoto(c, s, x, y, w, h, fx, fy, product) {
   if (!s.image) return false;
