@@ -547,9 +547,9 @@
   "approved": true,
   "approvedAt": "2026-12-01T09:45:16.129Z",
   "scheduledUploadAt": "2026-12-02T18:00:00+09:00",
-  "publishedAt": null,
-  "uploadClaim": {
-    "by": "pickle",
-    "at": "2026-12-01T18:51:00+09:00"
-  }
+  "publishedAt": "2026-12-01T18:57:00+09:00",
+  "uploadClaim": null,
+  "uploaded": true,
+  "uploadedAt": "2026-12-01T18:57:00+09:00",
+  "instagramUrl": "https://www.instagram.com/p/DgZtZbek2Zu/"
 }
