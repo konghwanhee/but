@@ -3336,7 +3336,7 @@ function pickSlide(s, idx, total) {
   _ctx.fillStyle = pPaper(); _ctx.fillRect(0, 0, W, H);
   var page = s.page || pad2(idx);
   var kind = s.kind || 'story';
-  if (FMT_KINDS.indexOf(kind) >= 0) {          /* 공용 정식 양식 7종(2026-12-01) */
+  if (isFmtKind(kind, 'pick')) {               /* 공용 7종 + 포인트·픽 전용 1종 */
     fKind(kind, 'pick', s, page, total, 0);
     pPickStickers(s);
     return;
@@ -3914,9 +3914,18 @@ function pickSpot(s, page, total) {
    키컬러·헤더·출처 줄·진행 바)만 갈라 쓰고, 레이아웃은 한 벌이다.
    환희 님 지시: 픽에서 정식 양식으로 넣은 7종을 포인트·테크에서도 쓴다. */
 var FMT_KINDS = ['case_index', 'tag_board', 'case_brief', 'timeline', 'versus', 'myth_fact', 'photo_trio'];
+/* 포인트·픽 전용 1종 (2026-12-01 환희 님) — 제품 누끼 다이컷 스티커형. 테크에는 넣지 않는다.
+   scripts/card_formats.py 의 POINT_PICK_KINDS 와 짝을 이룬다. */
+var POINT_PICK_KINDS = ['cutout_sticker'];
+var POINT_PICK_NAMES = { cutout_sticker: '제품 누끼 스티커' };
+function isFmtKind(kind, fam) {
+  if (FMT_KINDS.indexOf(kind) >= 0) return true;
+  return fam !== 'tech' && POINT_PICK_KINDS.indexOf(kind) >= 0;
+}
 var FMT_NAMES = {
   case_index: '케이스 인덱스', tag_board: '태그 보드', case_brief: '케이스 브리프',
-  timeline: '타임라인', versus: '비교 대결', myth_fact: '오해 · 팩트', photo_trio: '사진 + 숫자 + 3열'
+  timeline: '타임라인', versus: '비교 대결', myth_fact: '오해 · 팩트', photo_trio: '사진 + 숫자 + 3열',
+  cutout_sticker: '제품 누끼 스티커'
 };
 function fCtx(fam) {
   if (fam === 'pick') {
@@ -4356,10 +4365,132 @@ function fLead(c, text, top) {
   pHLine(c.MX, top + 26, c.RIGHT, top + 26, fTint(c, c.INK, 0.14), 1);
   return top + 26;
 }
+/* 8 · cutout_sticker — 제품 누끼 스티커 + 오른쪽 인덱스 · 필기 인용 · 알약 스티커
+   2026-12-01 환희 님: "해당 스티커 느낌은 양식에 저장해두고 다음번에 포인트·픽에서만 활용"
+   → **포인트·픽 전용**(테크 제외). 좌표는 scripts/card_formats.py.make_cutout_sticker 와 같다. */
+var _stickerBoxCache = {};
+function fStickerBox(path, im) {
+  /* 스티커에서 실제로 보이는 부분(알파 200 이상)의 상자 — 투명 여백·옅은 그림자를 뺀다.
+     파이썬 card_formats._sticker_body 와 같은 기준. 96px 로 줄여 한 번만 잰다. */
+  if (_stickerBoxCache[path]) return _stickerBoxCache[path];
+  var full = { x: 0, y: 0, w: im.naturalWidth, h: im.naturalHeight };
+  try {
+    var n = 96, r = Math.min(1, n / Math.max(im.naturalWidth, im.naturalHeight));
+    var w = Math.max(1, Math.round(im.naturalWidth * r)), h = Math.max(1, Math.round(im.naturalHeight * r));
+    var oc = document.createElement('canvas');
+    oc.width = w; oc.height = h;
+    var c2 = oc.getContext('2d');
+    c2.drawImage(im, 0, 0, w, h);
+    var px = c2.getImageData(0, 0, w, h).data;
+    var x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        if (px[(y * w + x) * 4 + 3] >= 200) {
+          if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        }
+      }
+    }
+    if (x1 < 0) return (_stickerBoxCache[path] = full);
+    var sx = im.naturalWidth / w, sy = im.naturalHeight / h;
+    _stickerBoxCache[path] = { x: x0 * sx, y: y0 * sy, w: (x1 - x0 + 1) * sx, h: (y1 - y0 + 1) * sy };
+  } catch (e) {
+    _stickerBoxCache[path] = full;    /* 캔버스를 읽을 수 없으면(테인트) 그림 전체 기준 */
+  }
+  return _stickerBoxCache[path];
+}
+function fStickerDraw(path, bx, by, bw, bh, angleDeg, scale) {
+  /* 보이는 부분을 상자에 꼭 맞추고, 회전해도 상자를 넘지 않게 배율을 줄인 뒤
+     보이는 부분의 한가운데가 상자 한가운데에 오도록 앉힌다(파이썬과 같은 식). */
+  var im = getImage(path);
+  if (!imgOk(im)) { placeholder(path, bx, by, bw, bh); return; }
+  var b = fStickerBox(path, im);
+  var rad = -(angleDeg || 0) * Math.PI / 180;     /* 캔버스 rotate 는 PIL 과 방향이 반대 */
+  var ca = Math.abs(Math.cos(rad)), sa = Math.abs(Math.sin(rad));
+  var k = Math.min(bw / (b.w * ca + b.h * sa), bh / (b.w * sa + b.h * ca)) * (scale || 1);
+  var w = im.naturalWidth * k, h = im.naturalHeight * k;
+  var ox = (b.x + b.w / 2 - im.naturalWidth / 2) * k;
+  var oy = (b.y + b.h / 2 - im.naturalHeight / 2) * k;
+  _ctx.save();
+  _ctx.translate(bx + bw / 2 - (ox * Math.cos(rad) - oy * Math.sin(rad)),
+                 by + bh / 2 - (ox * Math.sin(rad) + oy * Math.cos(rad)));
+  _ctx.rotate(rad);
+  _ctx.drawImage(im, -w / 2, -h / 2, w, h);
+  _ctx.restore();
+}
+function fCutoutSticker(c, s, page, total, headLast) {
+  fBegin(c, s, page);
+  if (c.pick && s.kicker) tracked(String(s.kicker), c.MX, 214, 17, 'medium', pMix(c.PAPER, c.KEY, 0.9), 3.2);
+
+  var top = fBodyTop(c, s, headLast, 436, 26), bot = 1002;
+  var colW = 366, rx = c.RIGHT - colW;
+
+  /* 제품 누끼 스티커 */
+  var path = s.sticker_image || s.image;
+  if (path) {
+    fStickerDraw(path, c.MX, top, rx - 44 - c.MX, bot - top,
+      s.sticker_angle === undefined ? -4 : Number(s.sticker_angle),
+      s.sticker_scale === undefined ? 1 : Number(s.sticker_scale));
+  }
+
+  /* 오른쪽 인덱스 01~NN */
+  var items = fItems(s);
+  var label = s.index_label || (items.length ? ('문구 ' + items.length) : '');
+  if (label) {
+    drawText(String(label), rx, top + 34, 19, 'bold', pMix(c.PAPER, c.INK, 0.5), 'ls');
+    pHLine(rx, top + 52, c.RIGHT, top + 52, pMix(c.PAPER, c.INK, 0.18), 1);
+  }
+  var fy = top + 102, step = items.length <= 5 ? 48 : Math.max(30, Math.floor(48 * 5 / Math.max(1, items.length)));
+  items.forEach(function (t, i) {
+    drawText(pad2(i + 1), rx, fy, 15, 'extrabold', c.KEY, 'ls');
+    var size = 24;
+    while (size > 15 && measure(t, size, 'medium') > colW - 40) size -= 1;
+    drawText(t, rx + 40, fy, size, 'medium', c.INK, 'ls');
+    pHLine(rx, fy + 18, c.RIGHT, fy + 18, pMix(c.PAPER, c.INK, 0.10), 1);
+    fy += step;
+  });
+
+  /* 필기 인용 */
+  var quotes = s.pen_quote || [];
+  if (typeof quotes === 'string') quotes = [quotes];
+  quotes = quotes.map(function (q) { return String(q); }).filter(function (q) { return q.trim(); }).slice(0, 3);
+  var badge = s.sticker_badge;
+  if (badge && typeof badge === 'object') badge = badge.text;
+  if (!badge && s.sticker && typeof s.sticker === 'object') badge = s.sticker.text;
+  var qy;
+  if (!items.length) {
+    var blockH = quotes.length * 39 + (badge ? 86 : 0);
+    qy = top + Math.max(40, Math.round((bot - top - blockH) / 2));
+  } else {
+    qy = fy + 34;
+  }
+  quotes.forEach(function (q) {
+    penText(q, rx, qy, 33, pMix(c.PAPER, c.INK, 0.68), 'ls');
+    qy += 39;
+  });
+
+  /* 알약 스티커 */
+  if (badge) {
+    var txt = String(badge), fs = 30;
+    while (fs > 19 && measure(txt, fs, 'extrabold') > colW - 30) fs -= 2;
+    var sw = Math.min(colW, Math.max(196, measure(txt, fs, 'extrabold') + 56)), sh = 74;
+    var cyb = Math.min(qy + 42, bot - 44);
+    _ctx.save();
+    _ctx.translate(rx + sw / 2, cyb);
+    _ctx.rotate(-3.4 * Math.PI / 180);
+    _ctx.fillStyle = c.KEY;
+    _ctx.beginPath();
+    roundRect(_ctx, -sw / 2, -sh / 2, sw, sh, 14);
+    _ctx.fill();
+    drawText(txt, 0, 2, fs, 'extrabold', WHITE, 'mm');
+    _ctx.restore();
+  }
+  fFoot(c, s, page, total, 1030);
+}
+
 function fKind(kind, fam, s, page, total, headLast) {
   var c = fCtx(fam);
   var fn = { case_index: fCaseIndex, tag_board: fTagBoard, case_brief: fCaseBrief, timeline: fTimeline,
-    versus: fVersus, myth_fact: fMythFact, photo_trio: fPhotoTrio }[kind];
+    versus: fVersus, myth_fact: fMythFact, photo_trio: fPhotoTrio, cutout_sticker: fCutoutSticker }[kind];
   if (fn) fn(c, s, page, total, headLast);
 }
 
@@ -5375,7 +5506,7 @@ function renderSlidePage(s, idx, total, family) {
   }
   s.__headSize = head.size || 62;
   var kind = s.kind || 'table';
-  if (FMT_KINDS.indexOf(kind) >= 0) {          /* 공용 정식 양식 7종 — 포인트·테크에서도 */
+  if (isFmtKind(kind, family)) {               /* 공용 7종 + 포인트·픽 전용 1종 */
     fKind(kind, family, s, idx, total, head.last);
     drawSource(s.source || '');
     drawDisclaimer(s.disclaimer || '');
@@ -6817,6 +6948,16 @@ function fmtSpec(s, kind, push) {
       { t: 'text', path: ['text'], label: '설명', rows: 2 }
     ] });
     if (s.note !== undefined) push({ t: 'text', path: ['note'], label: '강조 줄 아래 각주', rows: 2 });
+  } else if (kind === 'cutout_sticker') {
+    push({ t: 'text', path: ['kicker'], label: '작은 머리 (알파벳·짧은 말)', rows: 1, hint: '포인트는 라벨 줄이 대신한다' });
+    push({ t: 'text', path: ['sticker_image'], label: '스티커 이미지 경로', rows: 1, hint: '투명 PNG · 저장소 상대경로 (예: assets/…)' });
+    push({ t: 'text', path: ['index_label'], label: '인덱스 라벨', rows: 1, hint: '기본 “문구 N”' });
+    push({ t: 'strarr', path: ['items'], label: '인덱스 문구 (01부터)' });
+    push({ t: 'strarr', path: ['pen_quote'], label: '필기 인용 (2~3줄)' });
+    push({ t: 'text', path: ['sticker_badge'], label: '알약 스티커 글자', rows: 1, hint: '비우면 안 보임' });
+    push({ t: 'text', path: ['sticker_angle'], label: '스티커 기울기 (기본 -4)', rows: 1 });
+    push({ t: 'text', path: ['sticker_scale'], label: '스티커 크기 배율 (기본 1)', rows: 1 });
+    if (s.note !== undefined) push({ t: 'text', path: ['note'], label: '강조 줄 아래 각주', rows: 2 });
   }
 }
 
@@ -7000,7 +7141,7 @@ function slideSpec(s, i) {
       push({ t: 'text', path: ['body'], label: '하단 안내 문구', rows: 2, hint: '비우면 장표에서 사라짐' });
     } else if (PICK_MZ_KINDS.indexOf(kind) >= 0) {
       pickMzSpec(s, kind, push);
-    } else if (FMT_KINDS.indexOf(kind) >= 0) {
+    } else if (isFmtKind(kind, 'pick')) {
       fmtSpec(s, kind, push);
     } else if (kind === 'closing') {
       push({ t: 'text', path: ['cta'], label: '저장·공유 유도 문구', rows: 2 });
@@ -7010,7 +7151,7 @@ function slideSpec(s, i) {
       push({ t: 'text', path: ['credit'], label: '사진 크레딧 (보관용)', rows: 1, hint: '장표에는 그리지 않음 · 사진 출처는 SOURCES에' });
     }
   } else {
-    if (FMT_KINDS.indexOf(kind) >= 0) fmtSpec(s, kind, push);
+    if (isFmtKind(kind, fam)) fmtSpec(s, kind, push);
     else if (kind === 'table') push({ t: 'table', colsPath: ['table', 'columns'], rowsPath: ['table', 'rows'], label: '칸 고치기' });
     else if (kind === 'cards') push({ t: 'arr', path: ['cards'], kicker: '카드', titleFn: function (it) { return it.title || ''; }, nodes: [{ t: 'text', path: ['eyebrow'], label: '아이브로우', rows: 1 }, { t: 'text', path: ['title'], label: '제목', rows: 1 }, { t: 'strarr', path: ['items'], label: '항목' }, { t: 'text', path: ['note'], label: '하단 메모', rows: 1 }] });
     else if (kind === 'brand_pair') {
@@ -7064,7 +7205,8 @@ function kindName(kind, fam) {
     how: '매대 비교 도해', spot: '현장 사진 · 스티커', floor: '층별 안내', scale: '수치 카드',
     age: '큰 숫자 · 비교표', check: '확인 항목',
     case_index: '케이스 인덱스', tag_board: '태그 보드', case_brief: '케이스 브리프',
-    timeline: '타임라인', versus: '비교 대결', myth_fact: '오해 · 팩트', photo_trio: '사진 + 숫자 + 3열'
+    timeline: '타임라인', versus: '비교 대결', myth_fact: '오해 · 팩트', photo_trio: '사진 + 숫자 + 3열',
+    cutout_sticker: '제품 누끼 스티커'
   };
   return names[kind] || '내용';
 }
