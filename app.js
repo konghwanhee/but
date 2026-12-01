@@ -4767,7 +4767,11 @@ function pickReceiptMemo(s, page, total) {
     if (stamp.sub) drawText(String(stamp.sub), 0, sh / 2 - 16, 13, 'bold', pMix(pPaper(), pKey(), 0.7), 'mm');
     _ctx.restore();
   }
-  mzFoot(s, page, total, 1112);
+  /* 강조 줄은 왼쪽 좁은 칼럼(352px)에 이미 그렸으니, 푸터는 각주·출처만 그린다. */
+  var s2 = {};
+  for (var kk in s) if (Object.prototype.hasOwnProperty.call(s, kk)) s2[kk] = s[kk];
+  s2.takeaway = '';
+  mzFoot(s2, page, total, 1112);
 }
 
 /* ---------------------------------------------------------------- 3 · polaroid_scrap */
