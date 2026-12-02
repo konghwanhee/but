@@ -1,7 +1,7 @@
 {
   "site": "뷰티 카드뉴스 허브",
   "repo": "konghwanhee/but",
-  "generatedAt": "2026-12-02T08:49:52.955Z",
+  "generatedAt": "2026-12-02T23:52:05Z",
   "decks": [
     {
       "id": "beauty-point-01",
@@ -197,11 +197,14 @@
       "subtitle": "ODM 증설 · 수출 52% · 국산 레이저",
       "coverThumb": "covers/beauty-brief-2026-12-02-cover.png",
       "jsonPath": "data/beauty-brief-2026-12-02.json",
-      "updatedAt": "2026-12-02T08:49:52.955Z",
+      "updatedAt": "2026-12-03T08:52:05+09:00",
       "approved": true,
       "approvedAt": "2026-12-02T08:49:50.597Z",
       "scheduledUploadAt": "2026-12-02T18:00:00+09:00",
-      "publishedAt": null
+      "publishedAt": "2026-12-02T19:50:02+09:00",
+      "instagramUrl": "https://www.instagram.com/p/DgcYE8Pk3q8/",
+      "uploaded": true,
+      "uploadedAt": "2026-12-02T19:50:02+09:00"
     },
     {
       "id": "beauty-brief-2026-12-01",
