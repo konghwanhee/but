@@ -125,6 +125,13 @@
     "h": 785,
     "bytes": 875317
   },
+  "assets/bitbybit_lexer.jpg": {
+    "sha1": "78ab51e7dfab0462181a4a3cf6ea39382a8b399b",
+    "source": "downloads/beauty-brief-2026-12-02/src/bitbybit_lexer.jpg",
+    "w": 1200,
+    "h": 1500,
+    "bytes": 242807
+  },
   "assets/boj-rice-still.webp": {
     "sha1": "c35f44ef6e2f7a77024aae7781153d1485e24f9d",
     "source": "downloads/beauty-point-covers-src/boj-rice-still.webp",
