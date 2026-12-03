@@ -3493,7 +3493,27 @@ function pickStats(s, page, total) {
   if (side) {
     var colX = 664;
     textW = colX - P_MX - 56;
-    if (side.image) {
+    if (side.cutout) {
+      /* 2026-12-03 환희 님: "배경없이 누끼로만 스티커처럼". 딥 포레스트 박스를 걷어내고
+         페이퍼 위에 붙인 제품 누끼 스티커 + 상단 `가상의 이미지` 표시만 남긴다.
+         좌표·크기는 scripts/beauty_pick_carousel.py make_stats 와 같다. */
+      var cx0 = colX + 36;
+      if (side.caption) {
+        pHLine(cx0, 214, cx0 + 40, 214, pA(pAlert(), 0.92), 2);
+        drawText(side.caption, cx0, 258, 30, 'extrabold', P_INK, 'ls');
+        if (side.caption_sub) drawText(side.caption_sub, cx0 + 1, 284, 16, 'regular', pA(P_INK, 0.55), 'ls');
+      }
+      if (side.image) {
+        var fit = cutoutFit(side.image, W - colX - 26, 838);
+        if (imgOk(fit.im)) {
+          var stx = colX + (W - colX) / 2 - fit.w / 2;
+          var sty = 306 + Math.max(0, (1210 - 306 - fit.h) / 2);
+          _ctx.drawImage(fit.im, stx, sty, fit.w, fit.h);
+        } else {
+          placeholder(side.image, colX + 8, 330, W - colX - 40, 780);
+        }
+      }
+    } else if (side.image) {
       pImgFilter('contrast(1.04) saturate(0.9)', function () {
         drawCoverCrop(side.image, colX, 176, W - colX, 1034, 0.5, 0.34, 1);
       });
@@ -5056,40 +5076,24 @@ function pickPolaroidScrap(s, page, total) {
 
   var sticker = s.sticker || {};
   if (sticker.text) {
-    /* 화이트 다이컷 스티커(2026-12-03) — 밋밋한 단색 사각형 대신
-       스캘럽 외곽선 + 흰 테두리 + 그림자. 파이썬 `die_cut_sticker` 와 같은 값. */
+    /* 매끈한 화이트 다이컷 알약 배지(2026-12-03) — 우표 톱니(스캘럽)를 걷어내고
+       두꺼운 흰 테두리 + 그림자, 높이 96 → 94·글자 38 로 키웠다.
+       파이썬 `die_badge` 와 같은 값·같은 자리. */
     var txt = String(sticker.text);
-    var sw = Math.max(196, measure(txt, 30, 'extrabold') + 72), sh = 76;
-    var pad = 22;
-    var off = document.createElement('canvas');
-    off.width = sw + pad * 2; off.height = sh + pad * 2;
-    var oc = off.getContext('2d');
-    oc.translate(pad, pad);
-    var R = 6.8, inset = 12;
-    oc.fillStyle = '#FFFFFF';
-    (function () {
-      var x0 = R, y0 = R, x1 = sw - R, y1 = sh - R;
-      oc.beginPath(); roundRect(oc, x0, y0, x1 - x0, y1 - y0, R * 0.7); oc.fill();
-      function chain(ax, ay, bx, by) {
-        var n = Math.max(1, Math.round(Math.max(Math.abs(bx - ax), Math.abs(by - ay)) / (2 * R)));
-        for (var i = 0; i <= n; i++) {
-          var t = i / n, cx2 = ax + (bx - ax) * t, cy2 = ay + (by - ay) * t;
-          oc.beginPath(); oc.arc(cx2, cy2, R, 0, Math.PI * 2); oc.fill();
-        }
-      }
-      chain(x0, y0, x1, y0); chain(x0, y1, x1, y1);
-      chain(x0, y0, x0, y1); chain(x1, y0, x1, y1);
-    })();
-    oc.fillStyle = pAccentFill(sticker);
-    oc.beginPath(); roundRect(oc, inset, inset, sw - inset * 2, sh - inset * 2, 6); oc.fill();
+    var fs = 38, bh = 94, bd = 9;
+    var bw = Math.max(238, measure(txt, fs, 'extrabold') + 104);
+    var bx = rx + 8 + bw / 2, by = Math.min(846, qy + 24) + bh / 2;
     _ctx.save();
-    _ctx.translate(rx + 8 + sw / 2, Math.min(846, qy + 24) + sh / 2);
-    _ctx.rotate(4 * Math.PI / 180);
-    _ctx.shadowColor = 'rgba(20,24,22,0.345)';
-    _ctx.shadowBlur = 6; _ctx.shadowOffsetX = 2; _ctx.shadowOffsetY = 5;
-    _ctx.drawImage(off, -off.width / 2, -off.height / 2);
+    _ctx.translate(bx, by);
+    _ctx.rotate(3.5 * Math.PI / 180);
+    _ctx.shadowColor = 'rgba(20,24,22,0.36)';
+    _ctx.shadowBlur = 7; _ctx.shadowOffsetX = 2; _ctx.shadowOffsetY = 5;
+    _ctx.fillStyle = '#FFFFFF';
+    _ctx.beginPath(); roundRect(_ctx, -bw / 2, -bh / 2, bw, bh, bh / 2); _ctx.fill();
     _ctx.shadowColor = 'transparent'; _ctx.shadowBlur = 0; _ctx.shadowOffsetX = 0; _ctx.shadowOffsetY = 0;
-    drawText(txt, 0, 1, 30, 'extrabold', WHITE, 'mm');
+    _ctx.fillStyle = pAccentFill(sticker);
+    _ctx.beginPath(); roundRect(_ctx, -bw / 2 + bd, -bh / 2 + bd, bw - bd * 2, bh - bd * 2, (bh - bd * 2) / 2); _ctx.fill();
+    drawText(txt, 0, 1, fs, 'extrabold', WHITE, 'mm');
     _ctx.restore();
   }
   mzFoot(s, page, total, 1006);
@@ -7132,7 +7136,10 @@ function slideSpec(s, i) {
       push({ t: 'arr', path: ['facts'], kicker: '사실', titleFn: function (it) { return it[0] || '사실'; }, nodes: [{ t: 'text', path: [0], label: '큰 값', rows: 1 }, { t: 'text', path: [1], label: '설명', rows: 1 }] });
     } else if (kind === 'stats') {
       push({ t: 'arr', path: ['stats'], kicker: '숫자', titleFn: function (it) { return (it.value || '') + ' ' + (it.unit || ''); }, nodes: [{ t: 'text', path: ['value'], label: '값', rows: 1 }, { t: 'text', path: ['unit'], label: '단위·이름', rows: 1 }, { t: 'text', path: ['note'], label: '설명', rows: 1 }] });
-      if (s.side_image) push({ t: 'obj', path: ['side_image'], title: '오른쪽 사진', nodes: [{ t: 'text', path: ['credit'], label: '사진 크레딧', rows: 1 }] });
+      if (s.side_image) push({ t: 'obj', path: ['side_image'], title: s.side_image.cutout ? '오른쪽 누끼 스티커' : '오른쪽 사진', nodes: [
+        { t: 'text', path: ['caption'], label: '위 표시 (예: 가상의 이미지)', rows: 1 },
+        { t: 'text', path: ['caption_sub'], label: '아래 설명', rows: 1 },
+        { t: 'text', path: ['credit'], label: '사진 크레딧', rows: 1 }] });
     } else if (kind === 'diagram') {
       push({ t: 'text', path: ['banner'], label: '오른쪽 배지 문구', rows: 1 });
       push({ t: 'arr', path: ['rows'], kicker: '층', titleFn: function (it) { return it.title || '층'; }, nodes: [{ t: 'text', path: ['title'], label: '제목', rows: 1 }, { t: 'text', path: ['sub'], label: '영문 라벨', rows: 1 }, { t: 'text', path: ['text'], label: '설명', rows: 1 }, { t: 'text', path: ['ratio'], label: '막대 비율 (0~1)', rows: 1 }, { t: 'text', path: ['tone'], label: '색 (ink 또는 key)', rows: 1 }] });
