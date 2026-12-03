@@ -3068,6 +3068,16 @@ function roundRect(ctx2, x, y, w, h, r) {
    하단 `BEAUTY PICK · YYYY.MM.DD` / `n / NN` 푸터. */
 var P_MX = 88, P_RIGHT = 992, P_CW = P_RIGHT - P_MX, P_INK = '#131313';
 function pKey() { return (D && D.key_color) || '#0A64C8'; }
+/* 경고·위반·주의 강조는 키 컬러 대신 레드 (2026-12-03 환희 님 규칙).
+   덱 JSON 의 alert_color 로 바꿀 수 있고, 스티커는 accent:'alert' 로 이 색을 쓴다. */
+function pAlert() { return (D && D.alert_color) || '#B91C1C'; }
+function pAccentFill(box) {
+  box = box || {};
+  if (box.color) return box.color;
+  var a = String(box.accent || '').toLowerCase();
+  if (a === 'alert' || a === 'warn' || a === 'warning' || a === 'red') return pAlert();
+  return pKey();
+}
 function pDeep() { return (D && D.deep_color) || '#002A7E'; }
 function pPaper() { return (D && D.paper) || '#F4F1EB'; }
 function pRGB(hex) {
@@ -5051,7 +5061,7 @@ function pickPolaroidScrap(s, page, total) {
     _ctx.save();
     _ctx.translate(rx + 8 + sw / 2, Math.min(846, qy + 24) + sh / 2);
     _ctx.rotate(4 * Math.PI / 180);
-    mzRect(-sw / 2, -sh / 2, sw, sh, pKey(), null, 14);
+    mzRect(-sw / 2, -sh / 2, sw, sh, pAccentFill(sticker), null, 14);
     drawText(txt, 0, 2, 30, 'extrabold', WHITE, 'mm');
     _ctx.restore();
   }
