@@ -916,6 +916,13 @@
     "h": 1536,
     "bytes": 272086
   },
+  "assets/p04-type1-side-fake.jpg": {
+    "sha1": "e840a3eab8c67b46f1863bf6992c6ee8bf59e695",
+    "source": "downloads/beauty-pick-04-photos/new/p04-type1-side-fake.png",
+    "w": 832,
+    "h": 2068,
+    "bytes": 245892
+  },
   "assets/p04-type2-band-38ff89.jpg": {
     "sha1": "38ff891ce450024e57d176fb517a47cfe0120905",
     "source": "downloads/beauty-pick-04-photos/web/p04-type2-band.jpg",

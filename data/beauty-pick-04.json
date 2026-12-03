@@ -89,7 +89,7 @@
         "약처럼 말했습니다"
       ],
       "side_image": {
-        "image": "assets/p04-type1-side-editorial.jpg"
+        "image": "assets/p04-type1-side-fake.jpg"
       },
       "stats": [
         {
@@ -134,7 +134,8 @@
         "치료한다고?"
       ],
       "sticker": {
-        "text": "127건 적발"
+        "text": "127건 적발",
+        "accent": "alert"
       },
       "takeaway": "일반 판매자 게시물뿐 아니라, 제품을 유통·판매하는 화장품책임판매업체 광고까지 추적했습니다.",
       "note": "문구는 적발 사례에서 그대로 인용했습니다.",
