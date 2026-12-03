@@ -1,7 +1,7 @@
 {
   "site": "뷰티 카드뉴스 허브",
   "repo": "konghwanhee/but",
-  "generatedAt": "2026-12-02T23:52:05Z",
+  "generatedAt": "2026-12-03T17:10:42+09:00",
   "decks": [
     {
       "id": "beauty-point-01",
@@ -13,7 +13,7 @@
       "subtitle": "올리브영 화장품 vs 피부과 2등급 의료기기",
       "coverThumb": "covers/beauty-point-01-cover.png",
       "jsonPath": "data/beauty-point-01.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00",
+      "updatedAt": "2026-12-03T17:10:15+09:00",
       "approved": true,
       "publishedAt": "2026-11-23T08:06:00+09:00",
       "approvedAt": "2026-11-22T11:05:44.732Z",
@@ -29,7 +29,7 @@
       "subtitle": "의료기기 · 의약품 · 화장품, 허가가 가르는 판매처와 표시 문구",
       "coverThumb": "covers/beauty-point-02-cover.png",
       "jsonPath": "data/beauty-point-02.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00",
+      "updatedAt": "2026-12-03T17:10:15+09:00",
       "approved": true,
       "publishedAt": "2026-11-25T08:52:00+09:00",
       "approvedAt": "2026-11-22T11:06:35.756Z",
@@ -45,7 +45,7 @@
       "subtitle": "다이소 전용 세컨드 브랜드 8개",
       "coverThumb": "covers/beauty-point-03-cover.png",
       "jsonPath": "data/beauty-point-03.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00",
+      "updatedAt": "2026-12-03T17:10:15+09:00",
       "approved": true,
       "publishedAt": "2026-11-27T08:08:00+09:00",
       "approvedAt": "2026-11-22T11:07:25.364Z",
@@ -61,7 +61,7 @@
       "subtitle": "OEM · 설계는 브랜드가, 생산은 공장이",
       "coverThumb": "covers/beauty-point-04-cover.png",
       "jsonPath": "data/beauty-point-04.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     },
     {
       "id": "beauty-point-05",
@@ -73,7 +73,7 @@
       "subtitle": "ODM · 개발부터 생산까지 맡기는 방식",
       "coverThumb": "covers/beauty-point-05-cover.png",
       "jsonPath": "data/beauty-point-05.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     },
     {
       "id": "beauty-point-06",
@@ -85,7 +85,7 @@
       "subtitle": "OBM · 기획부터 판매까지 한 회사가",
       "coverThumb": "covers/beauty-point-06-cover.png",
       "jsonPath": "data/beauty-point-06.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     },
     {
       "id": "beauty-point-07",
@@ -97,7 +97,7 @@
       "subtitle": "번외편 · 위탁 용어와 글로벌 브랜드 모델",
       "coverThumb": "covers/beauty-point-07-cover.png",
       "jsonPath": "data/beauty-point-07.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     },
     {
       "id": "beauty-point-08",
@@ -109,7 +109,7 @@
       "subtitle": "앞면 문구가 말하는 것과 말하지 않는 것",
       "coverThumb": "covers/beauty-point-08-cover.png",
       "jsonPath": "data/beauty-point-08.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     },
     {
       "id": "beauty-point-09",
@@ -121,7 +121,7 @@
       "subtitle": "높을수록 좋다는 말, 어디까지 맞을까",
       "coverThumb": "covers/beauty-point-09-cover.png",
       "jsonPath": "data/beauty-point-09.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     },
     {
       "id": "beauty-point-10",
@@ -133,7 +133,7 @@
       "subtitle": "크림도 로션도, 뒷면을 읽는 규칙은 같습니다",
       "coverThumb": "covers/beauty-point-10-cover.png",
       "jsonPath": "data/beauty-point-10.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     },
     {
       "id": "beauty-tech-01",
@@ -145,7 +145,7 @@
       "subtitle": "레티놀을 처음 쓰는 사람에게",
       "coverThumb": "covers/beauty-tech-01-cover.png",
       "jsonPath": "data/beauty-tech-01.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00",
+      "updatedAt": "2026-12-03T17:10:15+09:00",
       "approved": true,
       "publishedAt": "2026-11-28T08:08:00+09:00",
       "approvedAt": "2026-11-26T23:51:50.798Z",
@@ -161,7 +161,7 @@
       "subtitle": "이름은 비슷해도 역할은 다릅니다",
       "coverThumb": "covers/beauty-tech-02-cover.png",
       "jsonPath": "data/beauty-tech-02.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     },
     {
       "id": "beauty-tech-03",
@@ -173,7 +173,7 @@
       "subtitle": "같은 세라마이드라도, 전성분표에 적힌 이름은 다릅니다",
       "coverThumb": "covers/beauty-tech-03-cover.png",
       "jsonPath": "data/beauty-tech-03.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     },
     {
       "id": "beauty-tech-04",
@@ -185,7 +185,19 @@
       "subtitle": "AHA · BHA · PHA, 고르는 기준",
       "coverThumb": "covers/beauty-tech-04-cover.png",
       "jsonPath": "data/beauty-tech-04.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
+    },
+    {
+      "id": "beauty-brief-2026-12-03",
+      "series": "briefing",
+      "seriesLabel": "뷰티 브리핑",
+      "issueNo": 4,
+      "date": "2026-12-03",
+      "title": "리쥬란 회사가 장비를 들고 나왔다",
+      "subtitle": "첫 EBD 허가 · 화해 리브랜딩 · 남미 관세",
+      "coverThumb": "covers/beauty-brief-2026-12-03-cover.png",
+      "jsonPath": "data/beauty-brief-2026-12-03.json",
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     },
     {
       "id": "beauty-brief-2026-12-02",
@@ -197,14 +209,11 @@
       "subtitle": "ODM 증설 · 수출 52% · 국산 레이저",
       "coverThumb": "covers/beauty-brief-2026-12-02-cover.png",
       "jsonPath": "data/beauty-brief-2026-12-02.json",
-      "updatedAt": "2026-12-03T08:52:05+09:00",
+      "updatedAt": "2026-12-03T17:10:15+09:00",
       "approved": true,
-      "approvedAt": "2026-12-02T08:49:50.597Z",
-      "scheduledUploadAt": "2026-12-02T18:00:00+09:00",
       "publishedAt": "2026-12-02T19:50:02+09:00",
-      "instagramUrl": "https://www.instagram.com/p/DgcYE8Pk3q8/",
-      "uploaded": true,
-      "uploadedAt": "2026-12-02T19:50:02+09:00"
+      "approvedAt": "2026-12-02T08:49:50.597Z",
+      "scheduledUploadAt": "2026-12-02T18:00:00+09:00"
     },
     {
       "id": "beauty-brief-2026-12-01",
@@ -216,7 +225,7 @@
       "subtitle": "화장품 14.5억 달러 · AI 광고 금지 · 환자 200만",
       "coverThumb": "covers/beauty-brief-2026-12-01-cover.png",
       "jsonPath": "data/beauty-brief-2026-12-01.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00",
+      "updatedAt": "2026-12-03T17:10:15+09:00",
       "approved": true,
       "publishedAt": "2026-12-01T18:57:00+09:00",
       "approvedAt": "2026-12-01T09:45:16.129Z",
@@ -232,7 +241,7 @@
       "subtitle": "대마도 택배 중단 · 아마존 33개 · 3,900억 인수",
       "coverThumb": "covers/beauty-brief-2026-11-30-cover.png",
       "jsonPath": "data/beauty-brief-2026-11-30.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00",
+      "updatedAt": "2026-12-03T17:10:15+09:00",
       "approved": true,
       "publishedAt": "2026-11-30T17:52:00+09:00",
       "approvedAt": "2026-11-30T08:44:04.420Z",
@@ -248,7 +257,7 @@
       "subtitle": "올리브영 첫 색조 특화 매장 컬러 그라운드 홍대",
       "coverThumb": "covers/beauty-pick-01-cover.png",
       "jsonPath": "data/beauty-pick-01.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00",
+      "updatedAt": "2026-12-03T17:10:15+09:00",
       "approved": true,
       "publishedAt": "2026-11-24T19:48:32+09:00",
       "approvedAt": "2026-11-24T03:19:58.320Z",
@@ -264,7 +273,7 @@
       "subtitle": "〈추적 60분〉이 파헤친 콜라겐 부스터의 두 얼굴",
       "coverThumb": "covers/beauty-pick-02-cover.png",
       "jsonPath": "data/beauty-pick-02.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00",
+      "updatedAt": "2026-12-03T17:10:15+09:00",
       "approved": true,
       "publishedAt": "2026-11-26T09:27:45+09:00",
       "approvedAt": "2026-11-25T23:31:32.827Z",
@@ -280,7 +289,7 @@
       "subtitle": "올겨울, 파우치에서 나온 뷰티",
       "coverThumb": "covers/beauty-pick-03-cover.png",
       "jsonPath": "data/beauty-pick-03.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00",
+      "updatedAt": "2026-12-03T17:10:15+09:00",
       "approved": true,
       "publishedAt": "2026-12-01T07:56:00+09:00",
       "approvedAt": "2026-11-30T22:43:21.914Z",
@@ -296,7 +305,7 @@
       "subtitle": "최근 단속과 수사에 오른 오인 광고·가짜 광고 세 가지",
       "coverThumb": "covers/beauty-pick-04-cover.png",
       "jsonPath": "data/beauty-pick-04.json",
-      "updatedAt": "2026-12-02T17:12:40+09:00"
+      "updatedAt": "2026-12-03T17:10:15+09:00"
     }
   ]
 }

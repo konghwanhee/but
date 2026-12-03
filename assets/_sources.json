@@ -1000,6 +1000,13 @@
     "h": 578,
     "bytes": 100005
   },
+  "assets/reinex_cover.jpg": {
+    "sha1": "99da4c259897004c3332deb0c58891f795a13b26",
+    "source": "downloads/beauty-brief-2026-12-03/src/reinex_cover.jpg",
+    "w": 1080,
+    "h": 1350,
+    "bytes": 127871
+  },
   "assets/rej_vis_rejuvenex.png": {
     "sha1": "361e074de79e10f5a70211e10e795964efdb60ee",
     "source": "downloads/beauty-point-02-src/rej_vis_rejuvenex.png",
