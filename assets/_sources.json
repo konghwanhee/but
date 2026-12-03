@@ -1,1318 +1,1318 @@
 {
- "assets/1f-mini-beauty.jpg": {
-  "sha1": "3fe85fb758fce63d45256f300165172bb61b1ba6",
-  "source": "downloads/pick-01-photos/real/1f-mini-beauty.jpg",
-  "w": 960,
-  "h": 720,
-  "bytes": 310057
- },
- "assets/1f-step-display.jpg": {
-  "sha1": "a23515c52d8f3d52f436c067f28ff51f860131d3",
-  "source": "downloads/pick-01-photos/real/1f-step-display.jpg",
-  "w": 960,
-  "h": 720,
-  "bytes": 189041
- },
- "assets/aekyung_logo.png": {
-  "sha1": "b5b83686815f74092f74c0e29d40b4bc4a70f14e",
-  "source": "downloads/brand-src/aekyung_logo.png",
-  "w": 91,
-  "h": 24,
-  "bytes": 1077
- },
- "assets/aesop_serum_cutout.png": {
-  "sha1": "1b31b2f378a82b93e0817693679e9f6ff70fa50c",
-  "source": "downloads/beauty-point-07-v3-src/aesop_serum_cutout.png",
-  "w": 607,
-  "h": 1067,
-  "bytes": 404926
- },
- "assets/aestura365_tube.png": {
-  "sha1": "1b596a2d14923a34b402d794b75e80347385913d",
-  "source": "downloads/beauty-point-src/aestura365_tube.png",
-  "w": 560,
-  "h": 750,
-  "bytes": 125933
- },
- "assets/aesturamd_1002_7.webp": {
-  "sha1": "1203657fd4948062af1fdca67efc13f13cafe53a",
-  "source": "downloads/beauty-point-src/aesturamd_1002_7.webp",
-  "w": 2000,
-  "h": 1080,
-  "bytes": 28582
- },
- "assets/amore_awards_crop.jpg": {
-  "sha1": "1f259a573b024638ad851b5d8d6f83a23bbac7a4",
-  "source": "downloads/brief-01-src2/amore_awards_crop.jpg",
-  "w": 673,
-  "h": 841,
-  "bytes": 118913
- },
- "assets/amore_beauty_park_osan.jpg": {
-  "sha1": "c38c0ba6f3781e6f934fea6fc0c1fa870fa8a7ff",
-  "source": "downloads/beauty-point-07-v14-src/amore_beauty_park_osan.jpg",
-  "w": 918,
-  "h": 612,
-  "bytes": 210775
- },
- "assets/amorepacific_logo.png": {
-  "sha1": "f8a9037577cee2fef297cb674d438d18aff489bc",
-  "source": "downloads/beauty-point-logos/amorepacific_logo.png",
-  "w": 900,
-  "h": 175,
-  "bytes": 29907
- },
- "assets/apr_logo.png": {
-  "sha1": "da12e108f3300372ef62e4a6b86456ead47074c7",
-  "source": "downloads/beauty-point-logos/apr_logo.png",
-  "w": 328,
-  "h": 470,
-  "bytes": 17216
- },
- "assets/atobarrier_md_cutout.png": {
-  "sha1": "6adceb83df1006ece55ea9656f3e3c96b0a623ab",
-  "source": "downloads/beauty-point-src/atobarrier_md_cutout.png",
-  "w": 316,
-  "h": 684,
-  "bytes": 98870
- },
- "assets/band-cream-1080x470.jpg": {
-  "sha1": "fe0a0b48da13f6b29ec780b6b6b166d52051cc3a",
-  "source": "downloads/beauty-point-10-src/band-cream-1080x470.png",
-  "w": 1080,
-  "h": 470,
-  "bytes": 93776
- },
- "assets/band.jpg": {
-  "sha1": "04b8f4ed6156ac200f08f58567c92140c153d37a",
-  "source": "downloads/beauty-tech-02-assets/band.png",
-  "w": 1400,
-  "h": 933,
-  "bytes": 322435
- },
- "assets/band_pore2.jpg": {
-  "sha1": "3a3c17049cdd379ff5ba648688e8b2089b9be563",
-  "source": "downloads/beauty-tech-04-assets/band_pore2.jpg",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 1767234
- },
- "assets/band_prep2.jpg": {
-  "sha1": "6b4f605ace53e39abb75bd50065741476e6786d9",
-  "source": "downloads/beauty-tech-03-assets/band_prep2.png",
-  "w": 1080,
-  "h": 420,
-  "bytes": 116725
- },
- "assets/band_uv.jpg": {
-  "sha1": "2d37869c24af44c08bfa2ee5087b34ca4649057b",
-  "source": "downloads/beauty-tech-04-assets/band_uv.jpg",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 2410137
- },
- "assets/beauty-point-02-v3-cover-art2.jpg": {
-  "sha1": "d71a1face3e7fb3a6d5e54b48398e37e8f019874",
-  "source": "downloads/beauty-point-02-v3-cover-art2.png",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 158671
- },
- "assets/beauty-tech-cover-visual.png": {
-  "sha1": "e6568d37d0903240567d52794c433c2a30a5e22c",
-  "source": "downloads/beauty-tech-cover-visual.png",
-  "w": 1269,
-  "h": 785,
-  "bytes": 875317
- },
- "assets/bitbybit_lexer.jpg": {
-  "sha1": "78ab51e7dfab0462181a4a3cf6ea39382a8b399b",
-  "source": "downloads/beauty-brief-2026-12-02/src/bitbybit_lexer.jpg",
-  "w": 1200,
-  "h": 1500,
-  "bytes": 242807
- },
- "assets/boj-rice-still.webp": {
-  "sha1": "c35f44ef6e2f7a77024aae7781153d1485e24f9d",
-  "source": "downloads/beauty-point-covers-src/boj-rice-still.webp",
-  "w": 1024,
-  "h": 1536,
-  "bytes": 97706
- },
- "assets/boj_logo.png": {
-  "sha1": "c0cfb8f6a37b3d1adfa3b5e56bc69a4920c74cf5",
-  "source": "downloads/beauty-point-logos/boj_logo.png",
-  "w": 900,
-  "h": 172,
-  "bytes": 28795
- },
- "assets/boj_reliefsun.jpg": {
-  "sha1": "45bd2fdd8ed8a64152c9a1b0ab88e9ac9e3f79d6",
-  "source": "downloads/beauty-point-04-06-src/boj_reliefsun.jpg",
-  "w": 2000,
-  "h": 2000,
-  "bytes": 67323
- },
- "assets/boj_reliefsun_2-1d256a.jpg": {
-  "sha1": "1d256a1cb0ea258f5be375d5df40f1068d4bd345",
-  "source": "downloads/beauty-point-cuts/boj_reliefsun_2.png",
-  "w": 1100,
-  "h": 1539,
-  "bytes": 94600
- },
- "assets/boj_reliefsun_2.jpg": {
-  "sha1": "e0b13aa8e2e9cdf68c7c32ab1cdd2c9f05590f09",
-  "source": "downloads/beauty-point-04-06-src/boj_reliefsun_2.jpg",
-  "w": 2000,
-  "h": 2000,
-  "bytes": 104413
- },
- "assets/bosa-illiyoon.jpg": {
-  "sha1": "1927e93a0cc1a395014f3baf1663c48d96265bca",
-  "source": "downloads/beauty-pick-01-src/bosa-illiyoon.jpg",
-  "w": 600,
-  "h": 900,
-  "bytes": 63695
- },
- "assets/bp08-cover-tube.jpg": {
-  "sha1": "00d2a313aca1c51a38aea767f814b6d7db9fa2d9",
-  "source": "downloads/beauty-point-08-src/bp08-cover-tube.png",
-  "w": 1402,
-  "h": 1122,
-  "bytes": 208618
- },
- "assets/bp08-label-mock.png": {
-  "sha1": "2779304d85431ad8d7caa9937d6c0b59bc63d37b",
-  "source": "downloads/beauty-point-08-src/bp08-label-mock.png",
-  "w": 1792,
-  "h": 680,
-  "bytes": 67986
- },
- "assets/bp08-patch-test.jpg": {
-  "sha1": "a7ea5cbd802676c008a3a55da8a355ad0ae4d4d7",
-  "source": "downloads/beauty-point-08-src/bp08-patch-test.png",
-  "w": 1402,
-  "h": 1122,
-  "bytes": 257585
- },
- "assets/building-portrait.jpg": {
-  "sha1": "58a17e5e3769b27df5fa00c5770fbc885478f44e",
-  "source": "downloads/beauty-pick-test-src/building-portrait.jpg",
-  "w": 735,
-  "h": 918,
-  "bytes": 211100
- },
- "assets/cerave_aesop_side.jpg": {
-  "sha1": "2b8f6e8c6d2f6516b8712115a5098aba15e6da43",
-  "source": "downloads/beauty-point-07-v2-src/cerave_aesop_side.png",
-  "w": 720,
-  "h": 860,
-  "bytes": 65197
- },
- "assets/cerave_cream_cutout.png": {
-  "sha1": "cd959e7e8ed48cbdddcb48bd8d8171c0579da84d",
-  "source": "downloads/beauty-point-07-v3-src/cerave_cream_cutout.png",
-  "w": 451,
-  "h": 477,
-  "bytes": 181543
- },
- "assets/cg-hongdae-1f-bleed.jpg": {
-  "sha1": "c2fbb777e7f9ead9bc22a39df7a3c585874e92dd",
-  "source": "downloads/pick-01-photos/cg-hongdae-1f-bleed.jpg",
-  "w": 1080,
-  "h": 1350,
-  "bytes": 232634
- },
- "assets/classys_mono.png": {
-  "sha1": "bad6e2114caad873c34586e0d60c9746157cc2d4",
-  "source": "downloads/brand-src/classys_mono.png",
-  "w": 900,
-  "h": 233,
-  "bytes": 3867
- },
- "assets/clio_logo.png": {
-  "sha1": "93f0234c58f93cd5ca41d12d775eddd7b87f5584",
-  "source": "downloads/beauty-point-logos/clio_logo.png",
-  "w": 366,
-  "h": 118,
-  "bytes": 3725
- },
- "assets/closing-band-86fcf9.png": {
-  "sha1": "86fcf9cdc9b5b4dcd3b07041f10e715239b65c22",
-  "source": "downloads/pick-02-art/closing-band.png",
-  "w": 1080,
-  "h": 470,
-  "bytes": 30582
- },
- "assets/closing-band-b81390.png": {
-  "sha1": "b81390725be71045ea9bc3ac81b4cff9c1d7d5d0",
-  "source": "downloads/pick-02-art/closing-band.png",
-  "w": 1080,
-  "h": 470,
-  "bytes": 30724
- },
- "assets/closing-band.png": {
-  "sha1": "87bddd094b00064d89ca0935a4f713d2de09ed7f",
-  "source": "downloads/pick-02-art/closing-band.png",
-  "w": 1080,
-  "h": 470,
-  "bytes": 2550
- },
- "assets/cosmax_bk.jpg": {
-  "sha1": "06075fa627a8a75484f405b90b87b55a196c0657",
-  "source": "downloads/beauty-point-07-src/cosmax_bk.jpg",
-  "w": 2448,
-  "h": 1180,
-  "bytes": 711572
- },
- "assets/cosmax_gz.jpg": {
-  "sha1": "f0a4f20d5ffc8bfb4e88ee7d013524f5f3a00b1f",
-  "source": "downloads/beauty-point-07-src/cosmax_gz.jpg",
-  "w": 2448,
-  "h": 1180,
-  "bytes": 1364747
- },
- "assets/cosmax_jk.jpg": {
-  "sha1": "ffbf8377b9cdbaae935ee66f76b9d0f3fd910fe0",
-  "source": "downloads/beauty-point-07-src/cosmax_jk.jpg",
-  "w": 2448,
-  "h": 1180,
-  "bytes": 554458
- },
- "assets/cosmax_korea.jpg": {
-  "sha1": "8db7a216673f94d6e67ecf15da8227b9f85489c8",
-  "source": "downloads/beauty-point-07-src/cosmax_korea.jpg",
-  "w": 2770,
-  "h": 1644,
-  "bytes": 3608647
- },
- "assets/cosmax_logo.png": {
-  "sha1": "4469b20d492012cc1d25b8af2a237697bc5558aa",
-  "source": "downloads/beauty-point-logos/cosmax_logo.png",
-  "w": 900,
-  "h": 236,
-  "bytes": 36566
- },
- "assets/cosmax_mono.png": {
-  "sha1": "6bac7758c0ba2e970bd78dd1487c65073092163d",
-  "source": "downloads/brand-src/cosmax_mono.png",
-  "w": 660,
-  "h": 236,
-  "bytes": 2750
- },
- "assets/cosmax_sh.jpg": {
-  "sha1": "0eefc88f1fd53b2c1d98675be6da38ffbc31a72a",
-  "source": "downloads/beauty-point-07-src/cosmax_sh.jpg",
-  "w": 4896,
-  "h": 2360,
-  "bytes": 1190371
- },
- "assets/cosmecca_logo.png": {
-  "sha1": "f3235fd3d9e09cc7a8c7185b19e3508a8821f21e",
-  "source": "downloads/beauty-point-logos/cosmecca_logo.png",
-  "w": 220,
-  "h": 62,
-  "bytes": 4756
- },
- "assets/cosrx_snail96_cutout.png": {
-  "sha1": "486a69b2041b0d60f4157c7e5576008bc05a6413",
-  "source": "downloads/beauty-point-07-v3-src/cosrx_snail96_cutout.png",
-  "w": 357,
-  "h": 752,
-  "bytes": 103477
- },
- "assets/cosrx_snail96_essence.jpg": {
-  "sha1": "5ea170cffe62b2d741cc9667d47087d1d9fdc4d2",
-  "source": "downloads/beauty-point-07-v2-src/cosrx_snail96_essence.jpg",
-  "w": 272,
-  "h": 706,
-  "bytes": 33951
- },
- "assets/cover-0510a8.jpg": {
-  "sha1": "0510a8c38c5d1d5aae3d9ce9de9c45b667112e7b",
-  "source": "downloads/pick-03-art/cover.png",
-  "w": 1080,
-  "h": 1350,
-  "bytes": 76512
- },
- "assets/cover-8c9689.jpg": {
-  "sha1": "8c968979b9621e18e68e955ad2b006d97bac05d7",
-  "source": "downloads/pick-02-art/cover.png",
-  "w": 1080,
-  "h": 1350,
-  "bytes": 49807
- },
- "assets/cover-label-raw2.jpg": {
-  "sha1": "c19954dd7583d090a721052b65a74ee3c5078f99",
-  "source": "downloads/beauty-point-10-src/cover-label-raw2.png",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 470714
- },
- "assets/cover-tube-amber.jpg": {
-  "sha1": "1a69fe09b0abb07621915e9f4d70a9601eba6206",
-  "source": "downloads/beauty-point-09-src/cover-tube-amber.png",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 158163
- },
- "assets/cover.jpg": {
-  "sha1": "f4cc7e7342c6075d5f9fcca61ee047117eea8918",
-  "source": "downloads/pick-02-art/cover.png",
-  "w": 1080,
-  "h": 1350,
-  "bytes": 43120
- },
- "assets/cover_fit.jpg": {
-  "sha1": "e5aa940985a40084edcbbdee0e43e6ab8fc46ab2",
-  "source": "downloads/beauty-tech-04-assets/cover_fit.jpg",
-  "w": 1080,
-  "h": 742,
-  "bytes": 194783
- },
- "assets/cover_hk.jpg": {
-  "sha1": "1b0706ed07b64ed6d6e2ed5a148e72f1e67f0f50",
-  "source": "downloads/beauty-brief-2026-11-30/src/cover_hk.jpg",
-  "w": 768,
-  "h": 1024,
-  "bytes": 108523
- },
- "assets/cover_iope_retinol.jpg": {
-  "sha1": "9d552382b67c4474dbb6b9f9e990afaefc4631e1",
-  "source": "downloads/beauty-tech-src/cover_iope_retinol.jpg",
-  "w": 1125,
-  "h": 753,
-  "bytes": 117882
- },
- "assets/cover_lineup_2400.jpg": {
-  "sha1": "2a51b51df473f5be4f79b3b0b49681ca77eddddb",
-  "source": "downloads/beauty-point-03-src/cover_lineup_2400.jpg",
-  "w": 2160,
-  "h": 1380,
-  "bytes": 295861
- },
- "assets/cover_sephora.jpg": {
-  "sha1": "3bd4e429f9264b1bd0eed61af1cd997bf91c8fde",
-  "source": "downloads/beauty-brief-2026-12-01/src/cover_sephora.jpg",
-  "w": 960,
-  "h": 640,
-  "bytes": 117984
- },
- "assets/cover_v2.jpg": {
-  "sha1": "b9cc5bf7cecba346166b2055b8cd086ad9bd71af",
-  "source": "downloads/beauty-tech-04-assets/cover_v2.png",
-  "w": 1080,
-  "h": 745,
-  "bytes": 53784
- },
- "assets/cover_visual-de687a.jpg": {
-  "sha1": "de687a2c5bad74fb438eeefe59b4ec7431899b33",
-  "source": "downloads/beauty-tech-03-assets/cover_visual.png",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 156329
- },
- "assets/cover_visual.jpg": {
-  "sha1": "50f5eb1423f1b2a69d1f9f75ccca762a48f75a88",
-  "source": "downloads/beauty-tech-02-assets/cover_visual.png",
-  "w": 1254,
-  "h": 826,
-  "bytes": 165211
- },
- "assets/cover_zoom_lineup.jpg": {
-  "sha1": "ae3c2a9bae51cbb1c4adc03975e9dfe8625156e5",
-  "source": "downloads/beauty-point-03-src/cover_zoom_lineup.jpg",
-  "w": 1350,
-  "h": 1687,
-  "bytes": 423425
- },
- "assets/ctc0.jpg": {
-  "sha1": "f8846e798f269f3629f06fbc9fed761107ddbfb8",
-  "source": "downloads/beauty-point-04-06-src/ctc0.jpg",
-  "w": 1000,
-  "h": 1000,
-  "bytes": 34599
- },
- "assets/de_protini_cream.jpg": {
-  "sha1": "7be9083634beb782eb05edda52b731456b3cd861",
-  "source": "downloads/beauty-point-07-v2-src/de_protini_cream.jpg",
-  "w": 297,
-  "h": 320,
-  "bytes": 23373
- },
- "assets/de_protini_cutout.png": {
-  "sha1": "f12472dfcbf8e6a0c9bcdae02122c170445b23dc",
-  "source": "downloads/beauty-point-07-v3-src/de_protini_cutout.png",
-  "w": 301,
-  "h": 330,
-  "bytes": 132449
- },
- "assets/dvl.jpg": {
-  "sha1": "7c76e20083c5a1052d8cb82480f557a9767b95fa",
-  "source": "downloads/beauty-tech-02-assets/dvl.png",
-  "w": 860,
-  "h": 940,
-  "bytes": 49162
- },
- "assets/ext-full.jpg": {
-  "sha1": "5ddab055a412c27696d7643fef9cc4fd00382478",
-  "source": "downloads/pick-01-photos/real/ext-full.jpg",
-  "w": 1200,
-  "h": 900,
-  "bytes": 552014
- },
- "assets/ext-queue.jpg": {
-  "sha1": "27a2e80b59cd1b8014755ec419fd4d5ed3d8b37e",
-  "source": "downloads/pick-01-photos/real/ext-queue.jpg",
-  "w": 1600,
-  "h": 1200,
-  "bytes": 1613743
- },
- "assets/fc59e6c76ae344dbad0ffaacf15c514f.jpg": {
-  "sha1": "5da04a4683789d0620e9b2980a7b253e6db61047",
-  "source": "downloads/beauty-pick-test-src/fc59e6c76ae344dbad0ffaacf15c514f.jpg",
-  "w": 1811,
-  "h": 1358,
-  "bytes": 624604
- },
- "assets/fig-front-label.jpg": {
-  "sha1": "1a4a9e73c0d5244da2524ad750ee2ed8d00d002a",
-  "source": "downloads/beauty-point-09-src/fig-front-label.jpg",
-  "w": 1800,
-  "h": 1000,
-  "bytes": 311562
- },
- "assets/fig-ingredients.png": {
-  "sha1": "ec997858950d3a196bd0f4aeba384ecb022d8427",
-  "source": "downloads/beauty-point-09-src/fig-ingredients.png",
-  "w": 1600,
-  "h": 720,
-  "bytes": 69432
- },
- "assets/fig-pa.png": {
-  "sha1": "a67053c97896f44ad903fc489a679737d1830271",
-  "source": "downloads/beauty-point-09-src/fig-pa.png",
-  "w": 1800,
-  "h": 900,
-  "bytes": 18571
- },
- "assets/fig-uv.png": {
-  "sha1": "ddf7c636c1d0c409bd23dec1046ff94bbb4636f4",
-  "source": "downloads/beauty-point-09-src/fig-uv.png",
-  "w": 1800,
-  "h": 800,
-  "bytes": 81850
- },
- "assets/fig_label_02x-2464e6.png": {
-  "sha1": "2464e67d4b1a3ebe54ea12d85518069c29f07e00",
-  "source": "downloads/beauty-point-10-src/fig_label_02x.png",
-  "w": 1792,
-  "h": 1040,
-  "bytes": 85052
- },
- "assets/fig_label_02x.png": {
-  "sha1": "47eade3b082dcfe67f261900b05577165177197c",
-  "source": "downloads/beauty-point-10-src/fig_label_02x.png",
-  "w": 1792,
-  "h": 1040,
-  "bytes": 80712
- },
- "assets/fig_order_02x-9d2376.png": {
-  "sha1": "9d2376b2513cff6acf99620a7842630fe6be46db",
-  "source": "downloads/beauty-point-10-src/fig_order_02x.png",
-  "w": 1792,
-  "h": 1200,
-  "bytes": 88072
- },
- "assets/fig_order_02x.png": {
-  "sha1": "243e83bcd87fc48a92f5330567d6199a23416def",
-  "source": "downloads/beauty-point-10-src/fig_order_02x.png",
-  "w": 1792,
-  "h": 1200,
-  "bytes": 84929
- },
- "assets/gudai_logo.png": {
-  "sha1": "5b262acc59fbd5c4fdab3fdb8a67af18e3bec92e",
-  "source": "downloads/beauty-point-logos/gudai_logo.png",
-  "w": 900,
-  "h": 219,
-  "bytes": 20628
- },
- "assets/ill_capsule.jpg": {
-  "sha1": "7718071e7f69cb6bc44c73bb18c7fb92f02db3a0",
-  "source": "downloads/beauty-tech-src/ill_capsule.png",
-  "w": 1329,
-  "h": 1183,
-  "bytes": 164853
- },
- "assets/ill_skin.jpg": {
-  "sha1": "d1eb379de1d125d49ab627be5e391387f3c93f78",
-  "source": "downloads/beauty-tech-src/ill_skin.png",
-  "w": 1122,
-  "h": 1402,
-  "bytes": 184628
- },
- "assets/illiyoon_logo_white.png": {
-  "sha1": "74309fba51602d66e9c7cba13578933535ece7ab",
-  "source": "downloads/beauty-point-src/illiyoon_logo_white.png",
-  "w": 715,
-  "h": 116,
-  "bytes": 8682
- },
- "assets/kbs-01-syringe.jpg": {
-  "sha1": "bd9f4bfca991c1d63cc63982e78bf950d5559bc9",
-  "source": "downloads/pick-02-stills/kbs-01-syringe.jpg",
-  "w": 1280,
-  "h": 720,
-  "bytes": 85793
- },
- "assets/kbs-02-tourists.jpg": {
-  "sha1": "ed1682a6b6ade8bfbd69edf9a97d2058817486b1",
-  "source": "downloads/pick-02-stills/kbs-02-tourists.jpg",
-  "w": 1280,
-  "h": 720,
-  "bytes": 107047
- },
- "assets/kbs-03-clinic.jpg": {
-  "sha1": "fa9cfb99f84222abf33bb56dc97bb84948e42ea5",
-  "source": "downloads/pick-02-stills/kbs-03-clinic.jpg",
-  "w": 1280,
-  "h": 720,
-  "bytes": 106980
- },
- "assets/kbs-04-sedation.jpg": {
-  "sha1": "e55096f389b1694b02f63e42c323f6fcc640a36f",
-  "source": "downloads/pick-02-stills/kbs-04-sedation.jpg",
-  "w": 1280,
-  "h": 720,
-  "bytes": 63593
- },
- "assets/kbs-05-procedure.jpg": {
-  "sha1": "a4471ae66ceb318ae24cc81486a83ac0b39116c1",
-  "source": "downloads/pick-02-stills/kbs-05-procedure.jpg",
-  "w": 1280,
-  "h": 720,
-  "bytes": 62707
- },
- "assets/kbs-06-review.jpg": {
-  "sha1": "f54bda0ae45b48f311d3ab48016a04b0cb5c2dcc",
-  "source": "downloads/pick-02-stills/kbs-06-review.jpg",
-  "w": 1280,
-  "h": 720,
-  "bytes": 81230
- },
- "assets/kda_chains.png": {
-  "sha1": "663ba389d2c4a86781379337139ac2d6e925d8cf",
-  "source": "downloads/beauty-point-02-v5-assets/kda_chains.png",
-  "w": 1792,
-  "h": 972,
-  "bytes": 80439
- },
- "assets/kolmar_logo.png": {
-  "sha1": "6fca9f7bec741d97c9c543521be96ebcc8365654",
-  "source": "downloads/beauty-point-logos/kolmar_logo.png",
-  "w": 196,
-  "h": 55,
-  "bytes": 1736
- },
- "assets/kolmar_sejong_exterior.jpg": {
-  "sha1": "c4dd19367b7aa1e45e570854ee2537ab3030ba4e",
-  "source": "downloads/beauty-point-04-06-src/kolmar_sejong_exterior.jpg",
-  "w": 1600,
-  "h": 882,
-  "bytes": 253247
- },
- "assets/kolmar_sejong_line.jpg": {
-  "sha1": "5ce6153d6eb21f24560623698d54bc1b1625b9dd",
-  "source": "downloads/beauty-point-04-06-src/kolmar_sejong_line.jpg",
-  "w": 1280,
-  "h": 597,
-  "bytes": 181983
- },
- "assets/logo-black.png": {
-  "sha1": "46f670933aac45a4abb3d095c6e5b3ffedafcb92",
-  "source": "scripts/fonts/logo-black.png",
-  "w": 316,
-  "h": 109,
-  "bytes": 4908
- },
- "assets/logo-white.png": {
-  "sha1": "a3433e1422672823f31b0e82317fbbc7d47a483e",
-  "source": "scripts/fonts/logo-white.png",
-  "w": 316,
-  "h": 109,
-  "bytes": 4951
- },
- "assets/loreal_logo.png": {
-  "sha1": "24491d8b8db231baf2d2f1d6ccf882ac43969245",
-  "source": "downloads/beauty-point-logos/loreal_logo.png",
-  "w": 900,
-  "h": 242,
-  "bytes": 15792
- },
- "assets/madecassol.png": {
-  "sha1": "01a8c86f1c3310031c31e680841f1b13a138c9a0",
-  "source": "downloads/beauty-point-02-v5-assets/madecassol.png",
-  "w": 90,
-  "h": 231,
-  "bytes": 32684
- },
- "assets/mc_3h.jpg": {
-  "sha1": "5c893c7805ff6d1f7ff0ead4ef121d88ff8a0156",
-  "source": "downloads/beauty-point-04-06-src/mc_3h.jpg",
-  "w": 2000,
-  "h": 2000,
-  "bytes": 137196
- },
- "assets/md_pair.jpg": {
-  "sha1": "aa7d830f1d84be3677922198ddc04df70d9d547a",
-  "source": "downloads/beauty-point-02-src/md_pair.png",
-  "w": 890,
-  "h": 614,
-  "bytes": 42571
- },
- "assets/md_tube_final.png": {
-  "sha1": "e94cfda2055ab5a589f0435533942560bc3b1ae1",
-  "source": "downloads/beauty-point-src/md_tube_final.png",
-  "w": 380,
-  "h": 805,
-  "bytes": 104290
- },
- "assets/medicube-capsule-cream.jpg": {
-  "sha1": "815d1138a23c9131712f062b2651776a99df93a5",
-  "source": "downloads/beauty-point-covers-src/medicube-capsule-cream.jpg",
-  "w": 2000,
-  "h": 2000,
-  "bytes": 142340
- },
- "assets/medicube-pink-serum.jpg": {
-  "sha1": "e67eb99313bde66c6a59fd020cd3f69645fa53b7",
-  "source": "downloads/beauty-point-covers-src/medicube-pink-serum.jpg",
-  "w": 1500,
-  "h": 400,
-  "bytes": 64513
- },
- "assets/medicube_3h-13ebd5.jpg": {
-  "sha1": "13ebd5802d0c1ec20aa5acecdef6e130f38fb800",
-  "source": "downloads/beauty-point-cuts/medicube_3h.png",
-  "w": 1100,
-  "h": 1371,
-  "bytes": 105125
- },
- "assets/medicube_logo.png": {
-  "sha1": "8de0f85a91518e679ae39f0d82f92c6b47a60d71",
-  "source": "downloads/beauty-point-logos/medicube_logo.png",
-  "w": 564,
-  "h": 158,
-  "bytes": 4557
- },
- "assets/motie-incheon-newport.jpg": {
-  "sha1": "e3b49a314b8efdc8db5b37549d08f88e72fa9d7f",
-  "source": "downloads/brief-01-src/motie-incheon-newport.jpg",
-  "w": 4812,
-  "h": 3447,
-  "bytes": 249538
- },
- "assets/musinsa.png": {
-  "sha1": "627c8c294ef68a8025837c991161aeb2f834f2f0",
-  "source": "downloads/beauty-brief-2026-11-30/logo/musinsa.png",
-  "w": 960,
-  "h": 162,
-  "bytes": 12292
- },
- "assets/oligio_mono.png": {
-  "sha1": "8c826a7256229616df3c9172b08e983a3c42e1ea",
-  "source": "downloads/brand-src/oligio_mono.png",
-  "w": 261,
-  "h": 98,
-  "bytes": 1111
- },
- "assets/oliveyoung.png": {
-  "sha1": "3f1910335dec1fe6abfa6f9c9b1cf0d3fd912f1a",
-  "source": "downloads/beauty-brief-2026-11-30/logo/oliveyoung.png",
-  "w": 960,
-  "h": 158,
-  "bytes": 23033
- },
- "assets/oliveyoung_logo.png": {
-  "sha1": "8bd21375926c25e4613a24355a88325a0a86a96b",
-  "source": "downloads/brand-src/oliveyoung_logo.png",
-  "w": 1428,
-  "h": 160,
-  "bytes": 16656
- },
- "assets/ordinary-lab-tray.jpg": {
-  "sha1": "614040a0a47344ee334ec5c2c2e0be716b40b9ec",
-  "source": "downloads/beauty-point-covers-src/ordinary-lab-tray.jpg",
-  "w": 2284,
-  "h": 2320,
-  "bytes": 305271
- },
- "assets/ordinary_azelaic-f1ef62.jpg": {
-  "sha1": "f1ef6222b8d7be53a7ec7eb3b5d5577ee97b618a",
-  "source": "downloads/beauty-point-cuts/ordinary_azelaic.png",
-  "w": 589,
-  "h": 1054,
-  "bytes": 65060
- },
- "assets/ordinary_azelaic_ink_card.jpg": {
-  "sha1": "f329b20468bd21dafb7cff6603834597724dfa37",
-  "source": "downloads/beauty-point-07-v2-src/ordinary_azelaic_ink_card.png",
-  "w": 680,
-  "h": 840,
-  "bytes": 41462
- },
- "assets/ordinary_azelaic_tube.png": {
-  "sha1": "e410cb6124e9b4b64e812a5b3a05e694d974d422",
-  "source": "downloads/beauty-point-07-v3-src/ordinary_azelaic_tube.png",
-  "w": 513,
-  "h": 979,
-  "bytes": 325519
- },
- "assets/ordinary_azelaic_white.jpg": {
-  "sha1": "3b7f4c9c8ef010c4d8e5f16bfc631e48cf9ed2a9",
-  "source": "downloads/beauty-point-07-src/ordinary_azelaic_white.jpg",
-  "w": 1600,
-  "h": 1600,
-  "bytes": 122651
- },
- "assets/ordinary_logo.png": {
-  "sha1": "ab6db69782dfc36d1b152ac5d2973812077ce0b4",
-  "source": "downloads/beauty-point-logos/ordinary_logo.png",
-  "w": 900,
-  "h": 645,
-  "bytes": 76886
- },
- "assets/ordinary_wordmark.png": {
-  "sha1": "cc5fceee8b9285f79b9ac70fd3b6fd04a744cdde",
-  "source": "downloads/beauty-point-07-v2-src/ordinary_wordmark.png",
-  "w": 900,
-  "h": 324,
-  "bytes": 40703
- },
- "assets/oy_festa_cover.jpg": {
-  "sha1": "75f796addc824846a5e8660a85e7920793165587",
-  "source": "downloads/brief-02-src/oy_festa_cover.jpg",
-  "w": 974,
-  "h": 1218,
-  "bytes": 340260
- },
- "assets/p03-amuse-ring.jpg": {
-  "sha1": "4017fb990a4e77f3ae5269e473f65053c3411ef7",
-  "source": "downloads/beauty-pick-03-photos/p03-amuse-ring.jpg",
-  "w": 600,
-  "h": 600,
-  "bytes": 30730
- },
- "assets/p03-dior-still.jpg": {
-  "sha1": "94c452db7f81160b42c46e4b387e0f6da6cab74c",
-  "source": "downloads/beauty-pick-03-photos/p03-dior-still.jpg",
-  "w": 1400,
-  "h": 788,
-  "bytes": 488291
- },
- "assets/p03-fan-band.jpg": {
-  "sha1": "5b6517db5734ee807817ebef6553534b76ef3bf6",
-  "source": "downloads/beauty-pick-03-photos/p03-fan-band.jpg",
-  "w": 1080,
-  "h": 320,
-  "bytes": 46120
- },
- "assets/p03-fan-stack-sq.jpg": {
-  "sha1": "e6869cc664e455a016bbb23565af11d9567e2cf1",
-  "source": "downloads/beauty-pick-03-photos/p03-fan-stack-sq.jpg",
-  "w": 1000,
-  "h": 1000,
-  "bytes": 128131
- },
- "assets/p03-fan-stack.jpg": {
-  "sha1": "be40e6b626cf857e7ad1c17b83103c76176bf0a6",
-  "source": "downloads/beauty-pick-03-photos/p03-fan-stack.jpg",
-  "w": 1070,
-  "h": 1100,
-  "bytes": 147334
- },
- "assets/p03-fan-tall.jpg": {
-  "sha1": "68d455c1e4d43e7c0de75a979ec1a8404c26edc5",
-  "source": "downloads/beauty-pick-03-photos/p03-fan-tall.jpg",
-  "w": 530,
-  "h": 930,
-  "bytes": 78653
- },
- "assets/p03-laneige-chain-detail.jpg": {
-  "sha1": "1aca3e462fa206c8c159cde9cd28e867c8a4b7c4",
-  "source": "downloads/beauty-pick-03-photos/p03-laneige-chain-detail.jpg",
-  "w": 215,
-  "h": 209,
-  "bytes": 10053
- },
- "assets/p03-laneige-model.jpg": {
-  "sha1": "2e83382341de100c93bb4714f650f1aa6bbf430c",
-  "source": "downloads/beauty-pick-03-photos/p03-laneige-model.jpg",
-  "w": 910,
-  "h": 1330,
-  "bytes": 313845
- },
- "assets/p03-laneige-product.jpg": {
-  "sha1": "2182c119b421f7a46df69f5e147b5fdb2421c06d",
-  "source": "downloads/beauty-pick-03-photos/p03-laneige-product.jpg",
-  "w": 1001,
-  "h": 1200,
-  "bytes": 37675
- },
- "assets/p03-laneige-sq.jpg": {
-  "sha1": "bcb36655a624a24d3fe79b37bcf38fea5e61eafd",
-  "source": "downloads/beauty-pick-03-photos/p03-laneige-sq.jpg",
-  "w": 980,
-  "h": 980,
-  "bytes": 47996
- },
- "assets/p03-laneige-worn-band-7340e7.jpg": {
-  "sha1": "7340e7238636e677d3bf2610d00092ff6a6e8beb",
-  "source": "downloads/beauty-pick-03-photos/p03-laneige-worn-band.jpg",
-  "w": 2160,
-  "h": 940,
-  "bytes": 325770
- },
- "assets/p03-laneige-worn-band.jpg": {
-  "sha1": "6ed0f49b6039ba571f859d4d34012f3686c302bf",
-  "source": "downloads/beauty-pick-03-photos/p03-laneige-worn-band.jpg",
-  "w": 2160,
-  "h": 940,
-  "bytes": 262748
- },
- "assets/p03-laneige-worn.jpg": {
-  "sha1": "09274a182780901cc606bc0374bcfb34298d4b73",
-  "source": "downloads/beauty-pick-03-photos/p03-laneige-worn.jpg",
-  "w": 1200,
-  "h": 799,
-  "bytes": 109200
- },
- "assets/p04-case-ad2-2c7ce8.jpg": {
-  "sha1": "2c7ce8102abd4d8e1502ae18522c3a149b3f4101",
-  "source": "downloads/beauty-pick-04-photos/web/p04-case-ad2.jpg",
-  "w": 1400,
-  "h": 1120,
-  "bytes": 120905
- },
- "assets/p04-close-2e25fc.jpg": {
-  "sha1": "2e25fc52b4f52407e8437eace95219954a5abd14",
-  "source": "downloads/beauty-pick-04-photos/web/p04-close.jpg",
-  "w": 1400,
-  "h": 1120,
-  "bytes": 275204
- },
- "assets/p04-cover-8484ae.jpg": {
-  "sha1": "8484ae1461979f9b60c6a0ae6562d91505bd4673",
-  "source": "downloads/beauty-pick-04-photos/web/p04-cover.jpg",
-  "w": 1120,
-  "h": 1400,
-  "bytes": 201145
- },
- "assets/p04-type1-side-fake-154366.jpg": {
-  "sha1": "154366727546a1a3640755bdf1ba14b383130ce0",
-  "source": "downloads/beauty-pick-04-photos/new/p04-type1-side-fake.png",
-  "w": 832,
-  "h": 2068,
-  "bytes": 122813
- },
- "assets/p04-type2-band-38ff89.jpg": {
-  "sha1": "38ff891ce450024e57d176fb517a47cfe0120905",
-  "source": "downloads/beauty-pick-04-photos/web/p04-type2-band.jpg",
-  "w": 1400,
-  "h": 933,
-  "bytes": 149727
- },
- "assets/panel-1f.jpg": {
-  "sha1": "cd721102dfbeb0aaedba36d207ce31ab5d73c362",
-  "source": "downloads/beauty-pick-test-src/panel-1f.jpg",
-  "w": 878,
-  "h": 562,
-  "bytes": 154259
- },
- "assets/panel-2f-portrait.jpg": {
-  "sha1": "39ce26d850775ef9bf6ee69d0aff66db99ea5895",
-  "source": "downloads/beauty-pick-test-src/panel-2f-portrait.jpg",
-  "w": 832,
-  "h": 2068,
-  "bytes": 242955
- },
- "assets/panel-2f.jpg": {
-  "sha1": "2aafc9c6c4b551cc1a2e2c24556088c8d27a0dcd",
-  "source": "downloads/beauty-pick-test-src/panel-2f.jpg",
-  "w": 1122,
-  "h": 562,
-  "bytes": 188369
- },
- "assets/pharma_rejuderma.jpg": {
-  "sha1": "980d0a370e826858916c6f02ca851f7589f97ad9",
-  "source": "downloads/beauty-point-02-src/pharma_rejuderma.jpg",
-  "w": 1080,
-  "h": 720,
-  "bytes": 54906
- },
- "assets/prod_drf.png": {
-  "sha1": "b8a0f210ecc2af003057870492798c718bdf1d0a",
-  "source": "downloads/beauty-tech-02-assets/prod_drf.png",
-  "w": 269,
-  "h": 818,
-  "bytes": 129669
- },
- "assets/prod_illiyoon.png": {
-  "sha1": "b891ea62e743295ac8e4f9297385e2f8a46b6304",
-  "source": "downloads/beauty-tech-03-assets/prod_illiyoon.png",
-  "w": 511,
-  "h": 550,
-  "bytes": 169871
- },
- "assets/prod_innisfree.png": {
-  "sha1": "cfe604c43dd8f182cdabc84a50d313b5593ae282",
-  "source": "downloads/beauty-tech-src/prod_innisfree.png",
-  "w": 394,
-  "h": 556,
-  "bytes": 130087
- },
- "assets/prod_iope.png": {
-  "sha1": "139b39da9228b528a7469ed5f07849d7b5e4bcfd",
-  "source": "downloads/beauty-tech-src/prod_iope.png",
-  "w": 182,
-  "h": 516,
-  "bytes": 81338
- },
- "assets/prod_kiehls.jpg": {
-  "sha1": "8b488bcc78bcdf9827a335eb5aa0e224795cf329",
-  "source": "downloads/beauty-tech-src/prod_kiehls.png",
-  "w": 239,
-  "h": 914,
-  "bytes": 35854
- },
- "assets/prod_lrp.png": {
-  "sha1": "34740eb3ad970a05d5561ec1bb7e00b97eb7a97a",
-  "source": "downloads/beauty-tech-02-assets/prod_lrp.png",
-  "w": 499,
-  "h": 1018,
-  "bytes": 361362
- },
- "assets/prod_realbarrier.png": {
-  "sha1": "53e12e0a1189568f4bf394cef0b80db16a708212",
-  "source": "downloads/beauty-tech-03-assets/prod_realbarrier.png",
-  "w": 279,
-  "h": 578,
-  "bytes": 100005
- },
- "assets/reinex_cover.jpg": {
-  "sha1": "99da4c259897004c3332deb0c58891f795a13b26",
-  "source": "downloads/beauty-brief-2026-12-03/src/reinex_cover.jpg",
-  "w": 1080,
-  "h": 1350,
-  "bytes": 127871
- },
- "assets/rej_vis_rejuvenex.png": {
-  "sha1": "361e074de79e10f5a70211e10e795964efdb60ee",
-  "source": "downloads/beauty-point-02-src/rej_vis_rejuvenex.png",
-  "w": 784,
-  "h": 358,
-  "bytes": 262954
- },
- "assets/rejuderma-456aab.png": {
-  "sha1": "456aab5e75fad7c992881fe7bce75bd2e440304b",
-  "source": "downloads/beauty-point-02-v5-assets/rejuderma.png",
-  "w": 307,
-  "h": 811,
-  "bytes": 159284
- },
- "assets/rejuderma.png": {
-  "sha1": "fc863f791d74bc40717fb36ada70a080105f6f2f",
-  "source": "downloads/beauty-point-02-v5-assets/rejuderma.png",
-  "w": 171,
-  "h": 465,
-  "bytes": 81631
- },
- "assets/rejuderma_md_tube.png": {
-  "sha1": "5180ab1a4acbeb14d68aeb9a6d07393a018fae36",
-  "source": "downloads/beauty-point-02-v4-src/rejuderma_md_tube.png",
-  "w": 127,
-  "h": 327,
-  "bytes": 52106
- },
- "assets/rejudex-5afffe.png": {
-  "sha1": "5afffe86d6220b788e59dfefd0a2a178a8863b2d",
-  "source": "downloads/beauty-point-02-v5-assets/rejudex.png",
-  "w": 135,
-  "h": 535,
-  "bytes": 63114
- },
- "assets/rejudex-be99eb.png": {
-  "sha1": "be99ebba662c2d72f1c2fcb2fbefeafbdf735214",
-  "source": "downloads/beauty-point-02-v5-assets/rejudex.png",
-  "w": 138,
-  "h": 685,
-  "bytes": 116515
- },
- "assets/rejudex.png": {
-  "sha1": "5c21d9ee0db0c2603b7d9e2c84c83d84a0da56f1",
-  "source": "downloads/beauty-point-02-v5-assets/rejudex.png",
-  "w": 133,
-  "h": 564,
-  "bytes": 80732
- },
- "assets/rejudex_tall.jpg": {
-  "sha1": "3e0ec4164b53a0b69e47250210f94c5e8717a084",
-  "source": "downloads/beauty-point-02-src/rejudex_tall.png",
-  "w": 600,
-  "h": 680,
-  "bytes": 60214
- },
- "assets/rejuran-5fe89e.png": {
-  "sha1": "5fe89e36633856622b3d338927f5e1d80d4b2788",
-  "source": "downloads/beauty-point-02-v5-assets/rejuran.png",
-  "w": 167,
-  "h": 463,
-  "bytes": 29671
- },
- "assets/rejuran.png": {
-  "sha1": "3225737142fce7ba83cbe528ef00ee39b88342d1",
-  "source": "downloads/beauty-point-02-v5-assets/rejuran.png",
-  "w": 131,
-  "h": 461,
-  "bytes": 33977
- },
- "assets/rejvnx_cream-e04b3f.png": {
-  "sha1": "e04b3f0b818f37d0a28d5159fe7d8c44bfde9648",
-  "source": "downloads/beauty-point-02-v5-assets/rejvnx_cream.png",
-  "w": 141,
-  "h": 488,
-  "bytes": 65645
- },
- "assets/rejvnx_cream.png": {
-  "sha1": "7ee4f023c8654f110c145cd41257ff476791344d",
-  "source": "downloads/beauty-point-02-v5-assets/rejvnx_cream.png",
-  "w": 100,
-  "h": 363,
-  "bytes": 50198
- },
- "assets/rejvnx_inj-bb0bb5.png": {
-  "sha1": "bb0bb54dd8b0a03bd62bcad53cb1b8134a640d77",
-  "source": "downloads/beauty-point-02-v5-assets/rejvnx_inj.png",
-  "w": 91,
-  "h": 466,
-  "bytes": 48789
- },
- "assets/rejvnx_inj.png": {
-  "sha1": "0965dda73b27e9540b5aa84bec369532d8007704",
-  "source": "downloads/beauty-point-02-v5-assets/rejvnx_inj.png",
-  "w": 89,
-  "h": 464,
-  "bytes": 56923
- },
- "assets/shiseido_logo.png": {
-  "sha1": "d05b03b1af9ffba10791034ccaf9c8a4d362d9d2",
-  "source": "downloads/beauty-point-logos/shiseido_logo.png",
-  "w": 900,
-  "h": 231,
-  "bytes": 25754
- },
- "assets/split.jpg": {
-  "sha1": "0d07023cfc7d7fdf5f461aaee4ba7f08295475f6",
-  "source": "downloads/beauty-tech-03-assets/split.png",
-  "w": 1402,
-  "h": 1122,
-  "bytes": 223408
- },
- "assets/strip.jpg": {
-  "sha1": "bd5d3a72a79038a3babb150e19cc227275f481b9",
-  "source": "downloads/pick-03-art/strip.png",
-  "w": 1080,
-  "h": 314,
-  "bytes": 30349
- },
- "assets/sun-activity-band.jpg": {
-  "sha1": "0591ebe7cafb68935d95f12265af5d311f5af510",
-  "source": "downloads/beauty-point-09-src/sun-activity-band.png",
-  "w": 1915,
-  "h": 821,
-  "bytes": 280765
- },
- "assets/sun-cover-shade.jpg": {
-  "sha1": "dedb2aaba99e1a03e8cfca28dc9f6061480b2f41",
-  "source": "downloads/beauty-point-09-src/sun-cover-shade.png",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 258924
- },
- "assets/sun-parasol-band-corner.jpg": {
-  "sha1": "0529d03c29c04fba6b6d97a684f101a636f92605",
-  "source": "downloads/beauty-point-09-src/sun-parasol-band-corner.png",
-  "w": 1915,
-  "h": 821,
-  "bytes": 201010
- },
- "assets/tex-01-rejuran.png": {
-  "sha1": "e6199758da222df999ac1707471670f64ebfaf14",
-  "source": "downloads/beauty-point-02-v8-assets/tex-01-rejuran.png",
-  "w": 1070,
-  "h": 988,
-  "bytes": 1130191
- },
- "assets/tex-02-rejuderma-b.png": {
-  "sha1": "eb542e5ce7911cadb976cd5ea7095f5f637d6172",
-  "source": "downloads/beauty-point-02-v8-assets/tex-02-rejuderma-b.png",
-  "w": 949,
-  "h": 904,
-  "bytes": 978413
- },
- "assets/tex-02-rejuderma-fluid-15c121.png": {
-  "sha1": "15c121aac9c40eaa7abb4572000b38b8cdfb7442",
-  "source": "downloads/beauty-point-02-v8-assets/tex-02-rejuderma-fluid.png",
-  "w": 1410,
-  "h": 718,
-  "bytes": 719042
- },
- "assets/tex-02-rejuderma-fluid.png": {
-  "sha1": "2e71949b94a66307ef0694e9a70c051ba22c2d0a",
-  "source": "downloads/beauty-point-02-v8-assets/tex-02-rejuderma-fluid.png",
-  "w": 1410,
-  "h": 718,
-  "bytes": 735502
- },
- "assets/tex-02-rejuderma.png": {
-  "sha1": "9cacf6698174fb6de870f5dba28b99d81a98adb1",
-  "source": "downloads/beauty-point-02-v8-assets/tex-02-rejuderma.png",
-  "w": 1129,
-  "h": 1025,
-  "bytes": 1368971
- },
- "assets/tex-03-rejvnx-inj.png": {
-  "sha1": "242a5b5a332350c0db768f6763376dc0c8e1893d",
-  "source": "downloads/beauty-point-02-v8-assets/tex-03-rejvnx-inj.png",
-  "w": 1081,
-  "h": 845,
-  "bytes": 752669
- },
- "assets/tex-04-rejvnx-cream.png": {
-  "sha1": "4ad2c6761bfbd15daee7b7fd62d33adf33944dd9",
-  "source": "downloads/beauty-point-02-v8-assets/tex-04-rejvnx-cream.png",
-  "w": 1069,
-  "h": 619,
-  "bytes": 574910
- },
- "assets/tex-05-rejudex.png": {
-  "sha1": "23ac15009581048504590b3cf6f3f7237857674e",
-  "source": "downloads/beauty-point-02-v8-assets/tex-05-rejudex.png",
-  "w": 1057,
-  "h": 888,
-  "bytes": 811291
- },
- "assets/tirtir_logo.png": {
-  "sha1": "8ead4dc34ba366d533145ad06bd5d930862d04ef",
-  "source": "downloads/beauty-point-logos/tirtir_logo.png",
-  "w": 900,
-  "h": 247,
-  "bytes": 14834
- },
- "assets/twoedit_sticks.jpg": {
-  "sha1": "10d5f5f944daa4f9b4f6ec7beaa55e692afc935a",
-  "source": "downloads/beauty-point-03-src/twoedit_sticks.jpg",
-  "w": 1200,
-  "h": 1496,
-  "bytes": 240570
- },
- "assets/v2_acid.jpg": {
-  "sha1": "37424ddbac1f9be630e70b45885a448aea936346",
-  "source": "downloads/beauty-tech-04-assets/v2_acid.jpg",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 385397
- },
- "assets/v2_aha.jpg": {
-  "sha1": "f418e504aa6fc843ddd9b259bc098632a7f6bec8",
-  "source": "downloads/beauty-tech-04-assets/v2_aha.jpg",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 328194
- },
- "assets/v2_bha.jpg": {
-  "sha1": "7c817229189ea9995735b3b6d3f25d2fbf8d134f",
-  "source": "downloads/beauty-tech-04-assets/v2_bha.jpg",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 425595
- },
- "assets/v2_pha.jpg": {
-  "sha1": "da141c336066a59dcfce74700755b17882907de9",
-  "source": "downloads/beauty-tech-04-assets/v2_pha.jpg",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 360898
- },
- "assets/v2_scrub.jpg": {
-  "sha1": "29b1a09cb6d34bbce8df51944b8faf05290f24ea",
-  "source": "downloads/beauty-tech-04-assets/v2_scrub.jpg",
-  "w": 1402,
-  "h": 1122,
-  "bytes": 509699
- },
- "assets/v2_uv.jpg": {
-  "sha1": "6ef58228f3530c06b5fa7ef099f77f031c2aee59",
-  "source": "downloads/beauty-tech-04-assets/v2_uv.jpg",
-  "w": 1536,
-  "h": 1024,
-  "bytes": 470527
- },
- "assets/v3_acid.png": {
-  "sha1": "4e9efa25a6fa6593f2de6837f1e7ce0b93e63221",
-  "source": "downloads/beauty-tech-04-assets/v3_acid.png",
-  "w": 880,
-  "h": 792,
-  "bytes": 20092
- },
- "assets/v3_aha.png": {
-  "sha1": "eb14ef270ddbc3c1628d7dd9a571bb4cc6eb2658",
-  "source": "downloads/beauty-tech-04-assets/v3_aha.png",
-  "w": 860,
-  "h": 1040,
-  "bytes": 21874
- },
- "assets/v3_bha.png": {
-  "sha1": "4d8588d6f0850684ce649c8e8cc3caf12f00f4ba",
-  "source": "downloads/beauty-tech-04-assets/v3_bha.png",
-  "w": 784,
-  "h": 1040,
-  "bytes": 47182
- },
- "assets/v3_pha.png": {
-  "sha1": "a60dd3be268dcd5c5d8e87ac2a25f72a7a8ababf",
-  "source": "downloads/beauty-tech-04-assets/v3_pha.png",
-  "w": 904,
-  "h": 940,
-  "bytes": 42007
- },
- "assets/v3_scrub.png": {
-  "sha1": "6fb48ac0542968ce59b58ba981a2eeb4f0604ce9",
-  "source": "downloads/beauty-tech-04-assets/v3_scrub.png",
-  "w": 880,
-  "h": 792,
-  "bytes": 24801
- },
- "assets/v3_uv.png": {
-  "sha1": "495f9617dec49846e28c319d880fd9f0e2ebd030",
-  "source": "downloads/beauty-tech-04-assets/v3_uv.png",
-  "w": 2160,
-  "h": 880,
-  "bytes": 59513
- },
- "assets/wear.jpg": {
-  "sha1": "5e85cf7e2331b55ca5b9304ec831f5167df9fc57",
-  "source": "downloads/pick-03-art/wear.png",
-  "w": 1080,
-  "h": 1000,
-  "bytes": 62618
- },
- "assets/zeroid_wordmark_ink.png": {
-  "sha1": "e88eba94aad4e85db080d93c20314d6d4f55b07e",
-  "source": "downloads/beauty-point-src/zeroid_wordmark_ink.png",
-  "w": 300,
-  "h": 52,
-  "bytes": 3170
- }
+  "assets/1f-mini-beauty.jpg": {
+    "sha1": "3fe85fb758fce63d45256f300165172bb61b1ba6",
+    "source": "downloads/pick-01-photos/real/1f-mini-beauty.jpg",
+    "w": 960,
+    "h": 720,
+    "bytes": 310057
+  },
+  "assets/1f-step-display.jpg": {
+    "sha1": "a23515c52d8f3d52f436c067f28ff51f860131d3",
+    "source": "downloads/pick-01-photos/real/1f-step-display.jpg",
+    "w": 960,
+    "h": 720,
+    "bytes": 189041
+  },
+  "assets/aekyung_logo.png": {
+    "sha1": "b5b83686815f74092f74c0e29d40b4bc4a70f14e",
+    "source": "downloads/brand-src/aekyung_logo.png",
+    "w": 91,
+    "h": 24,
+    "bytes": 1077
+  },
+  "assets/aesop_serum_cutout.png": {
+    "sha1": "1b31b2f378a82b93e0817693679e9f6ff70fa50c",
+    "source": "downloads/beauty-point-07-v3-src/aesop_serum_cutout.png",
+    "w": 607,
+    "h": 1067,
+    "bytes": 404926
+  },
+  "assets/aestura365_tube.png": {
+    "sha1": "1b596a2d14923a34b402d794b75e80347385913d",
+    "source": "downloads/beauty-point-src/aestura365_tube.png",
+    "w": 560,
+    "h": 750,
+    "bytes": 125933
+  },
+  "assets/aesturamd_1002_7.webp": {
+    "sha1": "1203657fd4948062af1fdca67efc13f13cafe53a",
+    "source": "downloads/beauty-point-src/aesturamd_1002_7.webp",
+    "w": 2000,
+    "h": 1080,
+    "bytes": 28582
+  },
+  "assets/amore_awards_crop.jpg": {
+    "sha1": "1f259a573b024638ad851b5d8d6f83a23bbac7a4",
+    "source": "downloads/brief-01-src2/amore_awards_crop.jpg",
+    "w": 673,
+    "h": 841,
+    "bytes": 118913
+  },
+  "assets/amore_beauty_park_osan.jpg": {
+    "sha1": "c38c0ba6f3781e6f934fea6fc0c1fa870fa8a7ff",
+    "source": "downloads/beauty-point-07-v14-src/amore_beauty_park_osan.jpg",
+    "w": 918,
+    "h": 612,
+    "bytes": 210775
+  },
+  "assets/amorepacific_logo.png": {
+    "sha1": "f8a9037577cee2fef297cb674d438d18aff489bc",
+    "source": "downloads/beauty-point-logos/amorepacific_logo.png",
+    "w": 900,
+    "h": 175,
+    "bytes": 29907
+  },
+  "assets/apr_logo.png": {
+    "sha1": "da12e108f3300372ef62e4a6b86456ead47074c7",
+    "source": "downloads/beauty-point-logos/apr_logo.png",
+    "w": 328,
+    "h": 470,
+    "bytes": 17216
+  },
+  "assets/atobarrier_md_cutout.png": {
+    "sha1": "6adceb83df1006ece55ea9656f3e3c96b0a623ab",
+    "source": "downloads/beauty-point-src/atobarrier_md_cutout.png",
+    "w": 316,
+    "h": 684,
+    "bytes": 98870
+  },
+  "assets/band-cream-1080x470.jpg": {
+    "sha1": "fe0a0b48da13f6b29ec780b6b6b166d52051cc3a",
+    "source": "downloads/beauty-point-10-src/band-cream-1080x470.png",
+    "w": 1080,
+    "h": 470,
+    "bytes": 93776
+  },
+  "assets/band.jpg": {
+    "sha1": "04b8f4ed6156ac200f08f58567c92140c153d37a",
+    "source": "downloads/beauty-tech-02-assets/band.png",
+    "w": 1400,
+    "h": 933,
+    "bytes": 322435
+  },
+  "assets/band_pore2.jpg": {
+    "sha1": "3a3c17049cdd379ff5ba648688e8b2089b9be563",
+    "source": "downloads/beauty-tech-04-assets/band_pore2.jpg",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 1767234
+  },
+  "assets/band_prep2.jpg": {
+    "sha1": "6b4f605ace53e39abb75bd50065741476e6786d9",
+    "source": "downloads/beauty-tech-03-assets/band_prep2.png",
+    "w": 1080,
+    "h": 420,
+    "bytes": 116725
+  },
+  "assets/band_uv.jpg": {
+    "sha1": "2d37869c24af44c08bfa2ee5087b34ca4649057b",
+    "source": "downloads/beauty-tech-04-assets/band_uv.jpg",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 2410137
+  },
+  "assets/beauty-point-02-v3-cover-art2.jpg": {
+    "sha1": "d71a1face3e7fb3a6d5e54b48398e37e8f019874",
+    "source": "downloads/beauty-point-02-v3-cover-art2.png",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 158671
+  },
+  "assets/beauty-tech-cover-visual.png": {
+    "sha1": "e6568d37d0903240567d52794c433c2a30a5e22c",
+    "source": "downloads/beauty-tech-cover-visual.png",
+    "w": 1269,
+    "h": 785,
+    "bytes": 875317
+  },
+  "assets/bitbybit_lexer.jpg": {
+    "sha1": "78ab51e7dfab0462181a4a3cf6ea39382a8b399b",
+    "source": "downloads/beauty-brief-2026-12-02/src/bitbybit_lexer.jpg",
+    "w": 1200,
+    "h": 1500,
+    "bytes": 242807
+  },
+  "assets/boj-rice-still.webp": {
+    "sha1": "c35f44ef6e2f7a77024aae7781153d1485e24f9d",
+    "source": "downloads/beauty-point-covers-src/boj-rice-still.webp",
+    "w": 1024,
+    "h": 1536,
+    "bytes": 97706
+  },
+  "assets/boj_logo.png": {
+    "sha1": "c0cfb8f6a37b3d1adfa3b5e56bc69a4920c74cf5",
+    "source": "downloads/beauty-point-logos/boj_logo.png",
+    "w": 900,
+    "h": 172,
+    "bytes": 28795
+  },
+  "assets/boj_reliefsun.jpg": {
+    "sha1": "45bd2fdd8ed8a64152c9a1b0ab88e9ac9e3f79d6",
+    "source": "downloads/beauty-point-04-06-src/boj_reliefsun.jpg",
+    "w": 2000,
+    "h": 2000,
+    "bytes": 67323
+  },
+  "assets/boj_reliefsun_2-1d256a.jpg": {
+    "sha1": "1d256a1cb0ea258f5be375d5df40f1068d4bd345",
+    "source": "downloads/beauty-point-cuts/boj_reliefsun_2.png",
+    "w": 1100,
+    "h": 1539,
+    "bytes": 94600
+  },
+  "assets/boj_reliefsun_2.jpg": {
+    "sha1": "e0b13aa8e2e9cdf68c7c32ab1cdd2c9f05590f09",
+    "source": "downloads/beauty-point-04-06-src/boj_reliefsun_2.jpg",
+    "w": 2000,
+    "h": 2000,
+    "bytes": 104413
+  },
+  "assets/bosa-illiyoon.jpg": {
+    "sha1": "1927e93a0cc1a395014f3baf1663c48d96265bca",
+    "source": "downloads/beauty-pick-01-src/bosa-illiyoon.jpg",
+    "w": 600,
+    "h": 900,
+    "bytes": 63695
+  },
+  "assets/bp08-cover-tube.jpg": {
+    "sha1": "00d2a313aca1c51a38aea767f814b6d7db9fa2d9",
+    "source": "downloads/beauty-point-08-src/bp08-cover-tube.png",
+    "w": 1402,
+    "h": 1122,
+    "bytes": 208618
+  },
+  "assets/bp08-label-mock.png": {
+    "sha1": "2779304d85431ad8d7caa9937d6c0b59bc63d37b",
+    "source": "downloads/beauty-point-08-src/bp08-label-mock.png",
+    "w": 1792,
+    "h": 680,
+    "bytes": 67986
+  },
+  "assets/bp08-patch-test.jpg": {
+    "sha1": "a7ea5cbd802676c008a3a55da8a355ad0ae4d4d7",
+    "source": "downloads/beauty-point-08-src/bp08-patch-test.png",
+    "w": 1402,
+    "h": 1122,
+    "bytes": 257585
+  },
+  "assets/building-portrait.jpg": {
+    "sha1": "58a17e5e3769b27df5fa00c5770fbc885478f44e",
+    "source": "downloads/beauty-pick-test-src/building-portrait.jpg",
+    "w": 735,
+    "h": 918,
+    "bytes": 211100
+  },
+  "assets/cerave_aesop_side.jpg": {
+    "sha1": "2b8f6e8c6d2f6516b8712115a5098aba15e6da43",
+    "source": "downloads/beauty-point-07-v2-src/cerave_aesop_side.png",
+    "w": 720,
+    "h": 860,
+    "bytes": 65197
+  },
+  "assets/cerave_cream_cutout.png": {
+    "sha1": "cd959e7e8ed48cbdddcb48bd8d8171c0579da84d",
+    "source": "downloads/beauty-point-07-v3-src/cerave_cream_cutout.png",
+    "w": 451,
+    "h": 477,
+    "bytes": 181543
+  },
+  "assets/cg-hongdae-1f-bleed.jpg": {
+    "sha1": "c2fbb777e7f9ead9bc22a39df7a3c585874e92dd",
+    "source": "downloads/pick-01-photos/cg-hongdae-1f-bleed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "bytes": 232634
+  },
+  "assets/classys_mono.png": {
+    "sha1": "bad6e2114caad873c34586e0d60c9746157cc2d4",
+    "source": "downloads/brand-src/classys_mono.png",
+    "w": 900,
+    "h": 233,
+    "bytes": 3867
+  },
+  "assets/clio_logo.png": {
+    "sha1": "93f0234c58f93cd5ca41d12d775eddd7b87f5584",
+    "source": "downloads/beauty-point-logos/clio_logo.png",
+    "w": 366,
+    "h": 118,
+    "bytes": 3725
+  },
+  "assets/closing-band-86fcf9.png": {
+    "sha1": "86fcf9cdc9b5b4dcd3b07041f10e715239b65c22",
+    "source": "downloads/pick-02-art/closing-band.png",
+    "w": 1080,
+    "h": 470,
+    "bytes": 30582
+  },
+  "assets/closing-band-b81390.png": {
+    "sha1": "b81390725be71045ea9bc3ac81b4cff9c1d7d5d0",
+    "source": "downloads/pick-02-art/closing-band.png",
+    "w": 1080,
+    "h": 470,
+    "bytes": 30724
+  },
+  "assets/closing-band.png": {
+    "sha1": "87bddd094b00064d89ca0935a4f713d2de09ed7f",
+    "source": "downloads/pick-02-art/closing-band.png",
+    "w": 1080,
+    "h": 470,
+    "bytes": 2550
+  },
+  "assets/cosmax_bk.jpg": {
+    "sha1": "06075fa627a8a75484f405b90b87b55a196c0657",
+    "source": "downloads/beauty-point-07-src/cosmax_bk.jpg",
+    "w": 2448,
+    "h": 1180,
+    "bytes": 711572
+  },
+  "assets/cosmax_gz.jpg": {
+    "sha1": "f0a4f20d5ffc8bfb4e88ee7d013524f5f3a00b1f",
+    "source": "downloads/beauty-point-07-src/cosmax_gz.jpg",
+    "w": 2448,
+    "h": 1180,
+    "bytes": 1364747
+  },
+  "assets/cosmax_jk.jpg": {
+    "sha1": "ffbf8377b9cdbaae935ee66f76b9d0f3fd910fe0",
+    "source": "downloads/beauty-point-07-src/cosmax_jk.jpg",
+    "w": 2448,
+    "h": 1180,
+    "bytes": 554458
+  },
+  "assets/cosmax_korea.jpg": {
+    "sha1": "8db7a216673f94d6e67ecf15da8227b9f85489c8",
+    "source": "downloads/beauty-point-07-src/cosmax_korea.jpg",
+    "w": 2770,
+    "h": 1644,
+    "bytes": 3608647
+  },
+  "assets/cosmax_logo.png": {
+    "sha1": "4469b20d492012cc1d25b8af2a237697bc5558aa",
+    "source": "downloads/beauty-point-logos/cosmax_logo.png",
+    "w": 900,
+    "h": 236,
+    "bytes": 36566
+  },
+  "assets/cosmax_mono.png": {
+    "sha1": "6bac7758c0ba2e970bd78dd1487c65073092163d",
+    "source": "downloads/brand-src/cosmax_mono.png",
+    "w": 660,
+    "h": 236,
+    "bytes": 2750
+  },
+  "assets/cosmax_sh.jpg": {
+    "sha1": "0eefc88f1fd53b2c1d98675be6da38ffbc31a72a",
+    "source": "downloads/beauty-point-07-src/cosmax_sh.jpg",
+    "w": 4896,
+    "h": 2360,
+    "bytes": 1190371
+  },
+  "assets/cosmecca_logo.png": {
+    "sha1": "f3235fd3d9e09cc7a8c7185b19e3508a8821f21e",
+    "source": "downloads/beauty-point-logos/cosmecca_logo.png",
+    "w": 220,
+    "h": 62,
+    "bytes": 4756
+  },
+  "assets/cosrx_snail96_cutout.png": {
+    "sha1": "486a69b2041b0d60f4157c7e5576008bc05a6413",
+    "source": "downloads/beauty-point-07-v3-src/cosrx_snail96_cutout.png",
+    "w": 357,
+    "h": 752,
+    "bytes": 103477
+  },
+  "assets/cosrx_snail96_essence.jpg": {
+    "sha1": "5ea170cffe62b2d741cc9667d47087d1d9fdc4d2",
+    "source": "downloads/beauty-point-07-v2-src/cosrx_snail96_essence.jpg",
+    "w": 272,
+    "h": 706,
+    "bytes": 33951
+  },
+  "assets/cover-0510a8.jpg": {
+    "sha1": "0510a8c38c5d1d5aae3d9ce9de9c45b667112e7b",
+    "source": "downloads/pick-03-art/cover.png",
+    "w": 1080,
+    "h": 1350,
+    "bytes": 76512
+  },
+  "assets/cover-8c9689.jpg": {
+    "sha1": "8c968979b9621e18e68e955ad2b006d97bac05d7",
+    "source": "downloads/pick-02-art/cover.png",
+    "w": 1080,
+    "h": 1350,
+    "bytes": 49807
+  },
+  "assets/cover-label-raw2.jpg": {
+    "sha1": "c19954dd7583d090a721052b65a74ee3c5078f99",
+    "source": "downloads/beauty-point-10-src/cover-label-raw2.png",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 470714
+  },
+  "assets/cover-tube-amber.jpg": {
+    "sha1": "1a69fe09b0abb07621915e9f4d70a9601eba6206",
+    "source": "downloads/beauty-point-09-src/cover-tube-amber.png",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 158163
+  },
+  "assets/cover.jpg": {
+    "sha1": "f4cc7e7342c6075d5f9fcca61ee047117eea8918",
+    "source": "downloads/pick-02-art/cover.png",
+    "w": 1080,
+    "h": 1350,
+    "bytes": 43120
+  },
+  "assets/cover_fit.jpg": {
+    "sha1": "e5aa940985a40084edcbbdee0e43e6ab8fc46ab2",
+    "source": "downloads/beauty-tech-04-assets/cover_fit.jpg",
+    "w": 1080,
+    "h": 742,
+    "bytes": 194783
+  },
+  "assets/cover_hk.jpg": {
+    "sha1": "1b0706ed07b64ed6d6e2ed5a148e72f1e67f0f50",
+    "source": "downloads/beauty-brief-2026-11-30/src/cover_hk.jpg",
+    "w": 768,
+    "h": 1024,
+    "bytes": 108523
+  },
+  "assets/cover_iope_retinol.jpg": {
+    "sha1": "9d552382b67c4474dbb6b9f9e990afaefc4631e1",
+    "source": "downloads/beauty-tech-src/cover_iope_retinol.jpg",
+    "w": 1125,
+    "h": 753,
+    "bytes": 117882
+  },
+  "assets/cover_lineup_2400.jpg": {
+    "sha1": "2a51b51df473f5be4f79b3b0b49681ca77eddddb",
+    "source": "downloads/beauty-point-03-src/cover_lineup_2400.jpg",
+    "w": 2160,
+    "h": 1380,
+    "bytes": 295861
+  },
+  "assets/cover_sephora.jpg": {
+    "sha1": "3bd4e429f9264b1bd0eed61af1cd997bf91c8fde",
+    "source": "downloads/beauty-brief-2026-12-01/src/cover_sephora.jpg",
+    "w": 960,
+    "h": 640,
+    "bytes": 117984
+  },
+  "assets/cover_v2.jpg": {
+    "sha1": "b9cc5bf7cecba346166b2055b8cd086ad9bd71af",
+    "source": "downloads/beauty-tech-04-assets/cover_v2.png",
+    "w": 1080,
+    "h": 745,
+    "bytes": 53784
+  },
+  "assets/cover_visual-de687a.jpg": {
+    "sha1": "de687a2c5bad74fb438eeefe59b4ec7431899b33",
+    "source": "downloads/beauty-tech-03-assets/cover_visual.png",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 156329
+  },
+  "assets/cover_visual.jpg": {
+    "sha1": "50f5eb1423f1b2a69d1f9f75ccca762a48f75a88",
+    "source": "downloads/beauty-tech-02-assets/cover_visual.png",
+    "w": 1254,
+    "h": 826,
+    "bytes": 165211
+  },
+  "assets/cover_zoom_lineup.jpg": {
+    "sha1": "ae3c2a9bae51cbb1c4adc03975e9dfe8625156e5",
+    "source": "downloads/beauty-point-03-src/cover_zoom_lineup.jpg",
+    "w": 1350,
+    "h": 1687,
+    "bytes": 423425
+  },
+  "assets/ctc0.jpg": {
+    "sha1": "f8846e798f269f3629f06fbc9fed761107ddbfb8",
+    "source": "downloads/beauty-point-04-06-src/ctc0.jpg",
+    "w": 1000,
+    "h": 1000,
+    "bytes": 34599
+  },
+  "assets/de_protini_cream.jpg": {
+    "sha1": "7be9083634beb782eb05edda52b731456b3cd861",
+    "source": "downloads/beauty-point-07-v2-src/de_protini_cream.jpg",
+    "w": 297,
+    "h": 320,
+    "bytes": 23373
+  },
+  "assets/de_protini_cutout.png": {
+    "sha1": "f12472dfcbf8e6a0c9bcdae02122c170445b23dc",
+    "source": "downloads/beauty-point-07-v3-src/de_protini_cutout.png",
+    "w": 301,
+    "h": 330,
+    "bytes": 132449
+  },
+  "assets/dvl.jpg": {
+    "sha1": "7c76e20083c5a1052d8cb82480f557a9767b95fa",
+    "source": "downloads/beauty-tech-02-assets/dvl.png",
+    "w": 860,
+    "h": 940,
+    "bytes": 49162
+  },
+  "assets/ext-full.jpg": {
+    "sha1": "5ddab055a412c27696d7643fef9cc4fd00382478",
+    "source": "downloads/pick-01-photos/real/ext-full.jpg",
+    "w": 1200,
+    "h": 900,
+    "bytes": 552014
+  },
+  "assets/ext-queue.jpg": {
+    "sha1": "27a2e80b59cd1b8014755ec419fd4d5ed3d8b37e",
+    "source": "downloads/pick-01-photos/real/ext-queue.jpg",
+    "w": 1600,
+    "h": 1200,
+    "bytes": 1613743
+  },
+  "assets/fc59e6c76ae344dbad0ffaacf15c514f.jpg": {
+    "sha1": "5da04a4683789d0620e9b2980a7b253e6db61047",
+    "source": "downloads/beauty-pick-test-src/fc59e6c76ae344dbad0ffaacf15c514f.jpg",
+    "w": 1811,
+    "h": 1358,
+    "bytes": 624604
+  },
+  "assets/fig-front-label.jpg": {
+    "sha1": "1a4a9e73c0d5244da2524ad750ee2ed8d00d002a",
+    "source": "downloads/beauty-point-09-src/fig-front-label.jpg",
+    "w": 1800,
+    "h": 1000,
+    "bytes": 311562
+  },
+  "assets/fig-ingredients.png": {
+    "sha1": "ec997858950d3a196bd0f4aeba384ecb022d8427",
+    "source": "downloads/beauty-point-09-src/fig-ingredients.png",
+    "w": 1600,
+    "h": 720,
+    "bytes": 69432
+  },
+  "assets/fig-pa.png": {
+    "sha1": "a67053c97896f44ad903fc489a679737d1830271",
+    "source": "downloads/beauty-point-09-src/fig-pa.png",
+    "w": 1800,
+    "h": 900,
+    "bytes": 18571
+  },
+  "assets/fig-uv.png": {
+    "sha1": "ddf7c636c1d0c409bd23dec1046ff94bbb4636f4",
+    "source": "downloads/beauty-point-09-src/fig-uv.png",
+    "w": 1800,
+    "h": 800,
+    "bytes": 81850
+  },
+  "assets/fig_label_02x-2464e6.png": {
+    "sha1": "2464e67d4b1a3ebe54ea12d85518069c29f07e00",
+    "source": "downloads/beauty-point-10-src/fig_label_02x.png",
+    "w": 1792,
+    "h": 1040,
+    "bytes": 85052
+  },
+  "assets/fig_label_02x.png": {
+    "sha1": "47eade3b082dcfe67f261900b05577165177197c",
+    "source": "downloads/beauty-point-10-src/fig_label_02x.png",
+    "w": 1792,
+    "h": 1040,
+    "bytes": 80712
+  },
+  "assets/fig_order_02x-9d2376.png": {
+    "sha1": "9d2376b2513cff6acf99620a7842630fe6be46db",
+    "source": "downloads/beauty-point-10-src/fig_order_02x.png",
+    "w": 1792,
+    "h": 1200,
+    "bytes": 88072
+  },
+  "assets/fig_order_02x.png": {
+    "sha1": "243e83bcd87fc48a92f5330567d6199a23416def",
+    "source": "downloads/beauty-point-10-src/fig_order_02x.png",
+    "w": 1792,
+    "h": 1200,
+    "bytes": 84929
+  },
+  "assets/gudai_logo.png": {
+    "sha1": "5b262acc59fbd5c4fdab3fdb8a67af18e3bec92e",
+    "source": "downloads/beauty-point-logos/gudai_logo.png",
+    "w": 900,
+    "h": 219,
+    "bytes": 20628
+  },
+  "assets/ill_capsule.jpg": {
+    "sha1": "7718071e7f69cb6bc44c73bb18c7fb92f02db3a0",
+    "source": "downloads/beauty-tech-src/ill_capsule.png",
+    "w": 1329,
+    "h": 1183,
+    "bytes": 164853
+  },
+  "assets/ill_skin.jpg": {
+    "sha1": "d1eb379de1d125d49ab627be5e391387f3c93f78",
+    "source": "downloads/beauty-tech-src/ill_skin.png",
+    "w": 1122,
+    "h": 1402,
+    "bytes": 184628
+  },
+  "assets/illiyoon_logo_white.png": {
+    "sha1": "74309fba51602d66e9c7cba13578933535ece7ab",
+    "source": "downloads/beauty-point-src/illiyoon_logo_white.png",
+    "w": 715,
+    "h": 116,
+    "bytes": 8682
+  },
+  "assets/kbs-01-syringe.jpg": {
+    "sha1": "bd9f4bfca991c1d63cc63982e78bf950d5559bc9",
+    "source": "downloads/pick-02-stills/kbs-01-syringe.jpg",
+    "w": 1280,
+    "h": 720,
+    "bytes": 85793
+  },
+  "assets/kbs-02-tourists.jpg": {
+    "sha1": "ed1682a6b6ade8bfbd69edf9a97d2058817486b1",
+    "source": "downloads/pick-02-stills/kbs-02-tourists.jpg",
+    "w": 1280,
+    "h": 720,
+    "bytes": 107047
+  },
+  "assets/kbs-03-clinic.jpg": {
+    "sha1": "fa9cfb99f84222abf33bb56dc97bb84948e42ea5",
+    "source": "downloads/pick-02-stills/kbs-03-clinic.jpg",
+    "w": 1280,
+    "h": 720,
+    "bytes": 106980
+  },
+  "assets/kbs-04-sedation.jpg": {
+    "sha1": "e55096f389b1694b02f63e42c323f6fcc640a36f",
+    "source": "downloads/pick-02-stills/kbs-04-sedation.jpg",
+    "w": 1280,
+    "h": 720,
+    "bytes": 63593
+  },
+  "assets/kbs-05-procedure.jpg": {
+    "sha1": "a4471ae66ceb318ae24cc81486a83ac0b39116c1",
+    "source": "downloads/pick-02-stills/kbs-05-procedure.jpg",
+    "w": 1280,
+    "h": 720,
+    "bytes": 62707
+  },
+  "assets/kbs-06-review.jpg": {
+    "sha1": "f54bda0ae45b48f311d3ab48016a04b0cb5c2dcc",
+    "source": "downloads/pick-02-stills/kbs-06-review.jpg",
+    "w": 1280,
+    "h": 720,
+    "bytes": 81230
+  },
+  "assets/kda_chains.png": {
+    "sha1": "663ba389d2c4a86781379337139ac2d6e925d8cf",
+    "source": "downloads/beauty-point-02-v5-assets/kda_chains.png",
+    "w": 1792,
+    "h": 972,
+    "bytes": 80439
+  },
+  "assets/kolmar_logo.png": {
+    "sha1": "6fca9f7bec741d97c9c543521be96ebcc8365654",
+    "source": "downloads/beauty-point-logos/kolmar_logo.png",
+    "w": 196,
+    "h": 55,
+    "bytes": 1736
+  },
+  "assets/kolmar_sejong_exterior.jpg": {
+    "sha1": "c4dd19367b7aa1e45e570854ee2537ab3030ba4e",
+    "source": "downloads/beauty-point-04-06-src/kolmar_sejong_exterior.jpg",
+    "w": 1600,
+    "h": 882,
+    "bytes": 253247
+  },
+  "assets/kolmar_sejong_line.jpg": {
+    "sha1": "5ce6153d6eb21f24560623698d54bc1b1625b9dd",
+    "source": "downloads/beauty-point-04-06-src/kolmar_sejong_line.jpg",
+    "w": 1280,
+    "h": 597,
+    "bytes": 181983
+  },
+  "assets/logo-black.png": {
+    "sha1": "46f670933aac45a4abb3d095c6e5b3ffedafcb92",
+    "source": "scripts/fonts/logo-black.png",
+    "w": 316,
+    "h": 109,
+    "bytes": 4908
+  },
+  "assets/logo-white.png": {
+    "sha1": "a3433e1422672823f31b0e82317fbbc7d47a483e",
+    "source": "scripts/fonts/logo-white.png",
+    "w": 316,
+    "h": 109,
+    "bytes": 4951
+  },
+  "assets/loreal_logo.png": {
+    "sha1": "24491d8b8db231baf2d2f1d6ccf882ac43969245",
+    "source": "downloads/beauty-point-logos/loreal_logo.png",
+    "w": 900,
+    "h": 242,
+    "bytes": 15792
+  },
+  "assets/madecassol.png": {
+    "sha1": "01a8c86f1c3310031c31e680841f1b13a138c9a0",
+    "source": "downloads/beauty-point-02-v5-assets/madecassol.png",
+    "w": 90,
+    "h": 231,
+    "bytes": 32684
+  },
+  "assets/mc_3h.jpg": {
+    "sha1": "5c893c7805ff6d1f7ff0ead4ef121d88ff8a0156",
+    "source": "downloads/beauty-point-04-06-src/mc_3h.jpg",
+    "w": 2000,
+    "h": 2000,
+    "bytes": 137196
+  },
+  "assets/md_pair.jpg": {
+    "sha1": "aa7d830f1d84be3677922198ddc04df70d9d547a",
+    "source": "downloads/beauty-point-02-src/md_pair.png",
+    "w": 890,
+    "h": 614,
+    "bytes": 42571
+  },
+  "assets/md_tube_final.png": {
+    "sha1": "e94cfda2055ab5a589f0435533942560bc3b1ae1",
+    "source": "downloads/beauty-point-src/md_tube_final.png",
+    "w": 380,
+    "h": 805,
+    "bytes": 104290
+  },
+  "assets/medicube-capsule-cream.jpg": {
+    "sha1": "815d1138a23c9131712f062b2651776a99df93a5",
+    "source": "downloads/beauty-point-covers-src/medicube-capsule-cream.jpg",
+    "w": 2000,
+    "h": 2000,
+    "bytes": 142340
+  },
+  "assets/medicube-pink-serum.jpg": {
+    "sha1": "e67eb99313bde66c6a59fd020cd3f69645fa53b7",
+    "source": "downloads/beauty-point-covers-src/medicube-pink-serum.jpg",
+    "w": 1500,
+    "h": 400,
+    "bytes": 64513
+  },
+  "assets/medicube_3h-13ebd5.jpg": {
+    "sha1": "13ebd5802d0c1ec20aa5acecdef6e130f38fb800",
+    "source": "downloads/beauty-point-cuts/medicube_3h.png",
+    "w": 1100,
+    "h": 1371,
+    "bytes": 105125
+  },
+  "assets/medicube_logo.png": {
+    "sha1": "8de0f85a91518e679ae39f0d82f92c6b47a60d71",
+    "source": "downloads/beauty-point-logos/medicube_logo.png",
+    "w": 564,
+    "h": 158,
+    "bytes": 4557
+  },
+  "assets/motie-incheon-newport.jpg": {
+    "sha1": "e3b49a314b8efdc8db5b37549d08f88e72fa9d7f",
+    "source": "downloads/brief-01-src/motie-incheon-newport.jpg",
+    "w": 4812,
+    "h": 3447,
+    "bytes": 249538
+  },
+  "assets/musinsa.png": {
+    "sha1": "627c8c294ef68a8025837c991161aeb2f834f2f0",
+    "source": "downloads/beauty-brief-2026-11-30/logo/musinsa.png",
+    "w": 960,
+    "h": 162,
+    "bytes": 12292
+  },
+  "assets/oligio_mono.png": {
+    "sha1": "8c826a7256229616df3c9172b08e983a3c42e1ea",
+    "source": "downloads/brand-src/oligio_mono.png",
+    "w": 261,
+    "h": 98,
+    "bytes": 1111
+  },
+  "assets/oliveyoung.png": {
+    "sha1": "3f1910335dec1fe6abfa6f9c9b1cf0d3fd912f1a",
+    "source": "downloads/beauty-brief-2026-11-30/logo/oliveyoung.png",
+    "w": 960,
+    "h": 158,
+    "bytes": 23033
+  },
+  "assets/oliveyoung_logo.png": {
+    "sha1": "8bd21375926c25e4613a24355a88325a0a86a96b",
+    "source": "downloads/brand-src/oliveyoung_logo.png",
+    "w": 1428,
+    "h": 160,
+    "bytes": 16656
+  },
+  "assets/ordinary-lab-tray.jpg": {
+    "sha1": "614040a0a47344ee334ec5c2c2e0be716b40b9ec",
+    "source": "downloads/beauty-point-covers-src/ordinary-lab-tray.jpg",
+    "w": 2284,
+    "h": 2320,
+    "bytes": 305271
+  },
+  "assets/ordinary_azelaic-f1ef62.jpg": {
+    "sha1": "f1ef6222b8d7be53a7ec7eb3b5d5577ee97b618a",
+    "source": "downloads/beauty-point-cuts/ordinary_azelaic.png",
+    "w": 589,
+    "h": 1054,
+    "bytes": 65060
+  },
+  "assets/ordinary_azelaic_ink_card.jpg": {
+    "sha1": "f329b20468bd21dafb7cff6603834597724dfa37",
+    "source": "downloads/beauty-point-07-v2-src/ordinary_azelaic_ink_card.png",
+    "w": 680,
+    "h": 840,
+    "bytes": 41462
+  },
+  "assets/ordinary_azelaic_tube.png": {
+    "sha1": "e410cb6124e9b4b64e812a5b3a05e694d974d422",
+    "source": "downloads/beauty-point-07-v3-src/ordinary_azelaic_tube.png",
+    "w": 513,
+    "h": 979,
+    "bytes": 325519
+  },
+  "assets/ordinary_azelaic_white.jpg": {
+    "sha1": "3b7f4c9c8ef010c4d8e5f16bfc631e48cf9ed2a9",
+    "source": "downloads/beauty-point-07-src/ordinary_azelaic_white.jpg",
+    "w": 1600,
+    "h": 1600,
+    "bytes": 122651
+  },
+  "assets/ordinary_logo.png": {
+    "sha1": "ab6db69782dfc36d1b152ac5d2973812077ce0b4",
+    "source": "downloads/beauty-point-logos/ordinary_logo.png",
+    "w": 900,
+    "h": 645,
+    "bytes": 76886
+  },
+  "assets/ordinary_wordmark.png": {
+    "sha1": "cc5fceee8b9285f79b9ac70fd3b6fd04a744cdde",
+    "source": "downloads/beauty-point-07-v2-src/ordinary_wordmark.png",
+    "w": 900,
+    "h": 324,
+    "bytes": 40703
+  },
+  "assets/oy_festa_cover.jpg": {
+    "sha1": "75f796addc824846a5e8660a85e7920793165587",
+    "source": "downloads/brief-02-src/oy_festa_cover.jpg",
+    "w": 974,
+    "h": 1218,
+    "bytes": 340260
+  },
+  "assets/p03-amuse-ring.jpg": {
+    "sha1": "4017fb990a4e77f3ae5269e473f65053c3411ef7",
+    "source": "downloads/beauty-pick-03-photos/p03-amuse-ring.jpg",
+    "w": 600,
+    "h": 600,
+    "bytes": 30730
+  },
+  "assets/p03-dior-still.jpg": {
+    "sha1": "94c452db7f81160b42c46e4b387e0f6da6cab74c",
+    "source": "downloads/beauty-pick-03-photos/p03-dior-still.jpg",
+    "w": 1400,
+    "h": 788,
+    "bytes": 488291
+  },
+  "assets/p03-fan-band.jpg": {
+    "sha1": "5b6517db5734ee807817ebef6553534b76ef3bf6",
+    "source": "downloads/beauty-pick-03-photos/p03-fan-band.jpg",
+    "w": 1080,
+    "h": 320,
+    "bytes": 46120
+  },
+  "assets/p03-fan-stack-sq.jpg": {
+    "sha1": "e6869cc664e455a016bbb23565af11d9567e2cf1",
+    "source": "downloads/beauty-pick-03-photos/p03-fan-stack-sq.jpg",
+    "w": 1000,
+    "h": 1000,
+    "bytes": 128131
+  },
+  "assets/p03-fan-stack.jpg": {
+    "sha1": "be40e6b626cf857e7ad1c17b83103c76176bf0a6",
+    "source": "downloads/beauty-pick-03-photos/p03-fan-stack.jpg",
+    "w": 1070,
+    "h": 1100,
+    "bytes": 147334
+  },
+  "assets/p03-fan-tall.jpg": {
+    "sha1": "68d455c1e4d43e7c0de75a979ec1a8404c26edc5",
+    "source": "downloads/beauty-pick-03-photos/p03-fan-tall.jpg",
+    "w": 530,
+    "h": 930,
+    "bytes": 78653
+  },
+  "assets/p03-laneige-chain-detail.jpg": {
+    "sha1": "1aca3e462fa206c8c159cde9cd28e867c8a4b7c4",
+    "source": "downloads/beauty-pick-03-photos/p03-laneige-chain-detail.jpg",
+    "w": 215,
+    "h": 209,
+    "bytes": 10053
+  },
+  "assets/p03-laneige-model.jpg": {
+    "sha1": "2e83382341de100c93bb4714f650f1aa6bbf430c",
+    "source": "downloads/beauty-pick-03-photos/p03-laneige-model.jpg",
+    "w": 910,
+    "h": 1330,
+    "bytes": 313845
+  },
+  "assets/p03-laneige-product.jpg": {
+    "sha1": "2182c119b421f7a46df69f5e147b5fdb2421c06d",
+    "source": "downloads/beauty-pick-03-photos/p03-laneige-product.jpg",
+    "w": 1001,
+    "h": 1200,
+    "bytes": 37675
+  },
+  "assets/p03-laneige-sq.jpg": {
+    "sha1": "bcb36655a624a24d3fe79b37bcf38fea5e61eafd",
+    "source": "downloads/beauty-pick-03-photos/p03-laneige-sq.jpg",
+    "w": 980,
+    "h": 980,
+    "bytes": 47996
+  },
+  "assets/p03-laneige-worn-band-7340e7.jpg": {
+    "sha1": "7340e7238636e677d3bf2610d00092ff6a6e8beb",
+    "source": "downloads/beauty-pick-03-photos/p03-laneige-worn-band.jpg",
+    "w": 2160,
+    "h": 940,
+    "bytes": 325770
+  },
+  "assets/p03-laneige-worn-band.jpg": {
+    "sha1": "6ed0f49b6039ba571f859d4d34012f3686c302bf",
+    "source": "downloads/beauty-pick-03-photos/p03-laneige-worn-band.jpg",
+    "w": 2160,
+    "h": 940,
+    "bytes": 262748
+  },
+  "assets/p03-laneige-worn.jpg": {
+    "sha1": "09274a182780901cc606bc0374bcfb34298d4b73",
+    "source": "downloads/beauty-pick-03-photos/p03-laneige-worn.jpg",
+    "w": 1200,
+    "h": 799,
+    "bytes": 109200
+  },
+  "assets/p04-case-ad2-2c7ce8.jpg": {
+    "sha1": "2c7ce8102abd4d8e1502ae18522c3a149b3f4101",
+    "source": "downloads/beauty-pick-04-photos/web/p04-case-ad2.jpg",
+    "w": 1400,
+    "h": 1120,
+    "bytes": 120905
+  },
+  "assets/p04-close-2e25fc.jpg": {
+    "sha1": "2e25fc52b4f52407e8437eace95219954a5abd14",
+    "source": "downloads/beauty-pick-04-photos/web/p04-close.jpg",
+    "w": 1400,
+    "h": 1120,
+    "bytes": 275204
+  },
+  "assets/p04-cover-8484ae.jpg": {
+    "sha1": "8484ae1461979f9b60c6a0ae6562d91505bd4673",
+    "source": "downloads/beauty-pick-04-photos/web/p04-cover.jpg",
+    "w": 1120,
+    "h": 1400,
+    "bytes": 201145
+  },
+  "assets/p04-type1-side-fake-154366.jpg": {
+    "sha1": "154366727546a1a3640755bdf1ba14b383130ce0",
+    "source": "downloads/beauty-pick-04-photos/new/p04-type1-side-fake.png",
+    "w": 832,
+    "h": 2068,
+    "bytes": 122813
+  },
+  "assets/p04-type2-band-38ff89.jpg": {
+    "sha1": "38ff891ce450024e57d176fb517a47cfe0120905",
+    "source": "downloads/beauty-pick-04-photos/web/p04-type2-band.jpg",
+    "w": 1400,
+    "h": 933,
+    "bytes": 149727
+  },
+  "assets/panel-1f.jpg": {
+    "sha1": "cd721102dfbeb0aaedba36d207ce31ab5d73c362",
+    "source": "downloads/beauty-pick-test-src/panel-1f.jpg",
+    "w": 878,
+    "h": 562,
+    "bytes": 154259
+  },
+  "assets/panel-2f-portrait.jpg": {
+    "sha1": "39ce26d850775ef9bf6ee69d0aff66db99ea5895",
+    "source": "downloads/beauty-pick-test-src/panel-2f-portrait.jpg",
+    "w": 832,
+    "h": 2068,
+    "bytes": 242955
+  },
+  "assets/panel-2f.jpg": {
+    "sha1": "2aafc9c6c4b551cc1a2e2c24556088c8d27a0dcd",
+    "source": "downloads/beauty-pick-test-src/panel-2f.jpg",
+    "w": 1122,
+    "h": 562,
+    "bytes": 188369
+  },
+  "assets/pharma_rejuderma.jpg": {
+    "sha1": "980d0a370e826858916c6f02ca851f7589f97ad9",
+    "source": "downloads/beauty-point-02-src/pharma_rejuderma.jpg",
+    "w": 1080,
+    "h": 720,
+    "bytes": 54906
+  },
+  "assets/prod_drf.png": {
+    "sha1": "b8a0f210ecc2af003057870492798c718bdf1d0a",
+    "source": "downloads/beauty-tech-02-assets/prod_drf.png",
+    "w": 269,
+    "h": 818,
+    "bytes": 129669
+  },
+  "assets/prod_illiyoon.png": {
+    "sha1": "b891ea62e743295ac8e4f9297385e2f8a46b6304",
+    "source": "downloads/beauty-tech-03-assets/prod_illiyoon.png",
+    "w": 511,
+    "h": 550,
+    "bytes": 169871
+  },
+  "assets/prod_innisfree.png": {
+    "sha1": "cfe604c43dd8f182cdabc84a50d313b5593ae282",
+    "source": "downloads/beauty-tech-src/prod_innisfree.png",
+    "w": 394,
+    "h": 556,
+    "bytes": 130087
+  },
+  "assets/prod_iope.png": {
+    "sha1": "139b39da9228b528a7469ed5f07849d7b5e4bcfd",
+    "source": "downloads/beauty-tech-src/prod_iope.png",
+    "w": 182,
+    "h": 516,
+    "bytes": 81338
+  },
+  "assets/prod_kiehls.jpg": {
+    "sha1": "8b488bcc78bcdf9827a335eb5aa0e224795cf329",
+    "source": "downloads/beauty-tech-src/prod_kiehls.png",
+    "w": 239,
+    "h": 914,
+    "bytes": 35854
+  },
+  "assets/prod_lrp.png": {
+    "sha1": "34740eb3ad970a05d5561ec1bb7e00b97eb7a97a",
+    "source": "downloads/beauty-tech-02-assets/prod_lrp.png",
+    "w": 499,
+    "h": 1018,
+    "bytes": 361362
+  },
+  "assets/prod_realbarrier.png": {
+    "sha1": "53e12e0a1189568f4bf394cef0b80db16a708212",
+    "source": "downloads/beauty-tech-03-assets/prod_realbarrier.png",
+    "w": 279,
+    "h": 578,
+    "bytes": 100005
+  },
+  "assets/reinex_cover.jpg": {
+    "sha1": "99da4c259897004c3332deb0c58891f795a13b26",
+    "source": "downloads/beauty-brief-2026-12-03/src/reinex_cover.jpg",
+    "w": 1080,
+    "h": 1350,
+    "bytes": 127871
+  },
+  "assets/rej_vis_rejuvenex.png": {
+    "sha1": "361e074de79e10f5a70211e10e795964efdb60ee",
+    "source": "downloads/beauty-point-02-src/rej_vis_rejuvenex.png",
+    "w": 784,
+    "h": 358,
+    "bytes": 262954
+  },
+  "assets/rejuderma-456aab.png": {
+    "sha1": "456aab5e75fad7c992881fe7bce75bd2e440304b",
+    "source": "downloads/beauty-point-02-v5-assets/rejuderma.png",
+    "w": 307,
+    "h": 811,
+    "bytes": 159284
+  },
+  "assets/rejuderma.png": {
+    "sha1": "fc863f791d74bc40717fb36ada70a080105f6f2f",
+    "source": "downloads/beauty-point-02-v5-assets/rejuderma.png",
+    "w": 171,
+    "h": 465,
+    "bytes": 81631
+  },
+  "assets/rejuderma_md_tube.png": {
+    "sha1": "5180ab1a4acbeb14d68aeb9a6d07393a018fae36",
+    "source": "downloads/beauty-point-02-v4-src/rejuderma_md_tube.png",
+    "w": 127,
+    "h": 327,
+    "bytes": 52106
+  },
+  "assets/rejudex-5afffe.png": {
+    "sha1": "5afffe86d6220b788e59dfefd0a2a178a8863b2d",
+    "source": "downloads/beauty-point-02-v5-assets/rejudex.png",
+    "w": 135,
+    "h": 535,
+    "bytes": 63114
+  },
+  "assets/rejudex-be99eb.png": {
+    "sha1": "be99ebba662c2d72f1c2fcb2fbefeafbdf735214",
+    "source": "downloads/beauty-point-02-v5-assets/rejudex.png",
+    "w": 138,
+    "h": 685,
+    "bytes": 116515
+  },
+  "assets/rejudex.png": {
+    "sha1": "5c21d9ee0db0c2603b7d9e2c84c83d84a0da56f1",
+    "source": "downloads/beauty-point-02-v5-assets/rejudex.png",
+    "w": 133,
+    "h": 564,
+    "bytes": 80732
+  },
+  "assets/rejudex_tall.jpg": {
+    "sha1": "3e0ec4164b53a0b69e47250210f94c5e8717a084",
+    "source": "downloads/beauty-point-02-src/rejudex_tall.png",
+    "w": 600,
+    "h": 680,
+    "bytes": 60214
+  },
+  "assets/rejuran-5fe89e.png": {
+    "sha1": "5fe89e36633856622b3d338927f5e1d80d4b2788",
+    "source": "downloads/beauty-point-02-v5-assets/rejuran.png",
+    "w": 167,
+    "h": 463,
+    "bytes": 29671
+  },
+  "assets/rejuran.png": {
+    "sha1": "3225737142fce7ba83cbe528ef00ee39b88342d1",
+    "source": "downloads/beauty-point-02-v5-assets/rejuran.png",
+    "w": 131,
+    "h": 461,
+    "bytes": 33977
+  },
+  "assets/rejvnx_cream-e04b3f.png": {
+    "sha1": "e04b3f0b818f37d0a28d5159fe7d8c44bfde9648",
+    "source": "downloads/beauty-point-02-v5-assets/rejvnx_cream.png",
+    "w": 141,
+    "h": 488,
+    "bytes": 65645
+  },
+  "assets/rejvnx_cream.png": {
+    "sha1": "7ee4f023c8654f110c145cd41257ff476791344d",
+    "source": "downloads/beauty-point-02-v5-assets/rejvnx_cream.png",
+    "w": 100,
+    "h": 363,
+    "bytes": 50198
+  },
+  "assets/rejvnx_inj-bb0bb5.png": {
+    "sha1": "bb0bb54dd8b0a03bd62bcad53cb1b8134a640d77",
+    "source": "downloads/beauty-point-02-v5-assets/rejvnx_inj.png",
+    "w": 91,
+    "h": 466,
+    "bytes": 48789
+  },
+  "assets/rejvnx_inj.png": {
+    "sha1": "0965dda73b27e9540b5aa84bec369532d8007704",
+    "source": "downloads/beauty-point-02-v5-assets/rejvnx_inj.png",
+    "w": 89,
+    "h": 464,
+    "bytes": 56923
+  },
+  "assets/shiseido_logo.png": {
+    "sha1": "d05b03b1af9ffba10791034ccaf9c8a4d362d9d2",
+    "source": "downloads/beauty-point-logos/shiseido_logo.png",
+    "w": 900,
+    "h": 231,
+    "bytes": 25754
+  },
+  "assets/split.jpg": {
+    "sha1": "0d07023cfc7d7fdf5f461aaee4ba7f08295475f6",
+    "source": "downloads/beauty-tech-03-assets/split.png",
+    "w": 1402,
+    "h": 1122,
+    "bytes": 223408
+  },
+  "assets/strip.jpg": {
+    "sha1": "bd5d3a72a79038a3babb150e19cc227275f481b9",
+    "source": "downloads/pick-03-art/strip.png",
+    "w": 1080,
+    "h": 314,
+    "bytes": 30349
+  },
+  "assets/sun-activity-band.jpg": {
+    "sha1": "0591ebe7cafb68935d95f12265af5d311f5af510",
+    "source": "downloads/beauty-point-09-src/sun-activity-band.png",
+    "w": 1915,
+    "h": 821,
+    "bytes": 280765
+  },
+  "assets/sun-cover-shade.jpg": {
+    "sha1": "dedb2aaba99e1a03e8cfca28dc9f6061480b2f41",
+    "source": "downloads/beauty-point-09-src/sun-cover-shade.png",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 258924
+  },
+  "assets/sun-parasol-band-corner.jpg": {
+    "sha1": "0529d03c29c04fba6b6d97a684f101a636f92605",
+    "source": "downloads/beauty-point-09-src/sun-parasol-band-corner.png",
+    "w": 1915,
+    "h": 821,
+    "bytes": 201010
+  },
+  "assets/tex-01-rejuran.png": {
+    "sha1": "e6199758da222df999ac1707471670f64ebfaf14",
+    "source": "downloads/beauty-point-02-v8-assets/tex-01-rejuran.png",
+    "w": 1070,
+    "h": 988,
+    "bytes": 1130191
+  },
+  "assets/tex-02-rejuderma-b.png": {
+    "sha1": "eb542e5ce7911cadb976cd5ea7095f5f637d6172",
+    "source": "downloads/beauty-point-02-v8-assets/tex-02-rejuderma-b.png",
+    "w": 949,
+    "h": 904,
+    "bytes": 978413
+  },
+  "assets/tex-02-rejuderma-fluid-15c121.png": {
+    "sha1": "15c121aac9c40eaa7abb4572000b38b8cdfb7442",
+    "source": "downloads/beauty-point-02-v8-assets/tex-02-rejuderma-fluid.png",
+    "w": 1410,
+    "h": 718,
+    "bytes": 719042
+  },
+  "assets/tex-02-rejuderma-fluid.png": {
+    "sha1": "2e71949b94a66307ef0694e9a70c051ba22c2d0a",
+    "source": "downloads/beauty-point-02-v8-assets/tex-02-rejuderma-fluid.png",
+    "w": 1410,
+    "h": 718,
+    "bytes": 735502
+  },
+  "assets/tex-02-rejuderma.png": {
+    "sha1": "9cacf6698174fb6de870f5dba28b99d81a98adb1",
+    "source": "downloads/beauty-point-02-v8-assets/tex-02-rejuderma.png",
+    "w": 1129,
+    "h": 1025,
+    "bytes": 1368971
+  },
+  "assets/tex-03-rejvnx-inj.png": {
+    "sha1": "242a5b5a332350c0db768f6763376dc0c8e1893d",
+    "source": "downloads/beauty-point-02-v8-assets/tex-03-rejvnx-inj.png",
+    "w": 1081,
+    "h": 845,
+    "bytes": 752669
+  },
+  "assets/tex-04-rejvnx-cream.png": {
+    "sha1": "4ad2c6761bfbd15daee7b7fd62d33adf33944dd9",
+    "source": "downloads/beauty-point-02-v8-assets/tex-04-rejvnx-cream.png",
+    "w": 1069,
+    "h": 619,
+    "bytes": 574910
+  },
+  "assets/tex-05-rejudex.png": {
+    "sha1": "23ac15009581048504590b3cf6f3f7237857674e",
+    "source": "downloads/beauty-point-02-v8-assets/tex-05-rejudex.png",
+    "w": 1057,
+    "h": 888,
+    "bytes": 811291
+  },
+  "assets/tirtir_logo.png": {
+    "sha1": "8ead4dc34ba366d533145ad06bd5d930862d04ef",
+    "source": "downloads/beauty-point-logos/tirtir_logo.png",
+    "w": 900,
+    "h": 247,
+    "bytes": 14834
+  },
+  "assets/twoedit_sticks.jpg": {
+    "sha1": "10d5f5f944daa4f9b4f6ec7beaa55e692afc935a",
+    "source": "downloads/beauty-point-03-src/twoedit_sticks.jpg",
+    "w": 1200,
+    "h": 1496,
+    "bytes": 240570
+  },
+  "assets/v2_acid.jpg": {
+    "sha1": "37424ddbac1f9be630e70b45885a448aea936346",
+    "source": "downloads/beauty-tech-04-assets/v2_acid.jpg",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 385397
+  },
+  "assets/v2_aha.jpg": {
+    "sha1": "f418e504aa6fc843ddd9b259bc098632a7f6bec8",
+    "source": "downloads/beauty-tech-04-assets/v2_aha.jpg",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 328194
+  },
+  "assets/v2_bha.jpg": {
+    "sha1": "7c817229189ea9995735b3b6d3f25d2fbf8d134f",
+    "source": "downloads/beauty-tech-04-assets/v2_bha.jpg",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 425595
+  },
+  "assets/v2_pha.jpg": {
+    "sha1": "da141c336066a59dcfce74700755b17882907de9",
+    "source": "downloads/beauty-tech-04-assets/v2_pha.jpg",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 360898
+  },
+  "assets/v2_scrub.jpg": {
+    "sha1": "29b1a09cb6d34bbce8df51944b8faf05290f24ea",
+    "source": "downloads/beauty-tech-04-assets/v2_scrub.jpg",
+    "w": 1402,
+    "h": 1122,
+    "bytes": 509699
+  },
+  "assets/v2_uv.jpg": {
+    "sha1": "6ef58228f3530c06b5fa7ef099f77f031c2aee59",
+    "source": "downloads/beauty-tech-04-assets/v2_uv.jpg",
+    "w": 1536,
+    "h": 1024,
+    "bytes": 470527
+  },
+  "assets/v3_acid.png": {
+    "sha1": "4e9efa25a6fa6593f2de6837f1e7ce0b93e63221",
+    "source": "downloads/beauty-tech-04-assets/v3_acid.png",
+    "w": 880,
+    "h": 792,
+    "bytes": 20092
+  },
+  "assets/v3_aha.png": {
+    "sha1": "eb14ef270ddbc3c1628d7dd9a571bb4cc6eb2658",
+    "source": "downloads/beauty-tech-04-assets/v3_aha.png",
+    "w": 860,
+    "h": 1040,
+    "bytes": 21874
+  },
+  "assets/v3_bha.png": {
+    "sha1": "4d8588d6f0850684ce649c8e8cc3caf12f00f4ba",
+    "source": "downloads/beauty-tech-04-assets/v3_bha.png",
+    "w": 784,
+    "h": 1040,
+    "bytes": 47182
+  },
+  "assets/v3_pha.png": {
+    "sha1": "a60dd3be268dcd5c5d8e87ac2a25f72a7a8ababf",
+    "source": "downloads/beauty-tech-04-assets/v3_pha.png",
+    "w": 904,
+    "h": 940,
+    "bytes": 42007
+  },
+  "assets/v3_scrub.png": {
+    "sha1": "6fb48ac0542968ce59b58ba981a2eeb4f0604ce9",
+    "source": "downloads/beauty-tech-04-assets/v3_scrub.png",
+    "w": 880,
+    "h": 792,
+    "bytes": 24801
+  },
+  "assets/v3_uv.png": {
+    "sha1": "495f9617dec49846e28c319d880fd9f0e2ebd030",
+    "source": "downloads/beauty-tech-04-assets/v3_uv.png",
+    "w": 2160,
+    "h": 880,
+    "bytes": 59513
+  },
+  "assets/wear.jpg": {
+    "sha1": "5e85cf7e2331b55ca5b9304ec831f5167df9fc57",
+    "source": "downloads/pick-03-art/wear.png",
+    "w": 1080,
+    "h": 1000,
+    "bytes": 62618
+  },
+  "assets/zeroid_wordmark_ink.png": {
+    "sha1": "e88eba94aad4e85db080d93c20314d6d4f55b07e",
+    "source": "downloads/beauty-point-src/zeroid_wordmark_ink.png",
+    "w": 300,
+    "h": 52,
+    "bytes": 3170
+  }
 }
