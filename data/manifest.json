@@ -201,7 +201,10 @@
       "approved": true,
       "approvedAt": "2026-12-03T09:20:43.743Z",
       "scheduledUploadAt": "2026-12-04T18:00:00+09:00",
-      "publishedAt": null
+      "publishedAt": "2026-12-03T18:30:50+09:00",
+      "uploaded": true,
+      "instagramUrl": "https://www.instagram.com/p/Dgez_bTE9oB/",
+      "uploadClaim": null
     },
     {
       "id": "beauty-brief-2026-12-02",
