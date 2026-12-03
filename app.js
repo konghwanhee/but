@@ -5056,13 +5056,40 @@ function pickPolaroidScrap(s, page, total) {
 
   var sticker = s.sticker || {};
   if (sticker.text) {
+    /* 화이트 다이컷 스티커(2026-12-03) — 밋밋한 단색 사각형 대신
+       스캘럽 외곽선 + 흰 테두리 + 그림자. 파이썬 `die_cut_sticker` 와 같은 값. */
     var txt = String(sticker.text);
-    var sw = Math.max(196, measure(txt, 30, 'extrabold') + 56), sh = 74;
+    var sw = Math.max(196, measure(txt, 30, 'extrabold') + 72), sh = 76;
+    var pad = 22;
+    var off = document.createElement('canvas');
+    off.width = sw + pad * 2; off.height = sh + pad * 2;
+    var oc = off.getContext('2d');
+    oc.translate(pad, pad);
+    var R = 6.8, inset = 12;
+    oc.fillStyle = '#FFFFFF';
+    (function () {
+      var x0 = R, y0 = R, x1 = sw - R, y1 = sh - R;
+      oc.beginPath(); roundRect(oc, x0, y0, x1 - x0, y1 - y0, R * 0.7); oc.fill();
+      function chain(ax, ay, bx, by) {
+        var n = Math.max(1, Math.round(Math.max(Math.abs(bx - ax), Math.abs(by - ay)) / (2 * R)));
+        for (var i = 0; i <= n; i++) {
+          var t = i / n, cx2 = ax + (bx - ax) * t, cy2 = ay + (by - ay) * t;
+          oc.beginPath(); oc.arc(cx2, cy2, R, 0, Math.PI * 2); oc.fill();
+        }
+      }
+      chain(x0, y0, x1, y0); chain(x0, y1, x1, y1);
+      chain(x0, y0, x0, y1); chain(x1, y0, x1, y1);
+    })();
+    oc.fillStyle = pAccentFill(sticker);
+    oc.beginPath(); roundRect(oc, inset, inset, sw - inset * 2, sh - inset * 2, 6); oc.fill();
     _ctx.save();
     _ctx.translate(rx + 8 + sw / 2, Math.min(846, qy + 24) + sh / 2);
     _ctx.rotate(4 * Math.PI / 180);
-    mzRect(-sw / 2, -sh / 2, sw, sh, pAccentFill(sticker), null, 14);
-    drawText(txt, 0, 2, 30, 'extrabold', WHITE, 'mm');
+    _ctx.shadowColor = 'rgba(20,24,22,0.345)';
+    _ctx.shadowBlur = 6; _ctx.shadowOffsetX = 2; _ctx.shadowOffsetY = 5;
+    _ctx.drawImage(off, -off.width / 2, -off.height / 2);
+    _ctx.shadowColor = 'transparent'; _ctx.shadowBlur = 0; _ctx.shadowOffsetX = 0; _ctx.shadowOffsetY = 0;
+    drawText(txt, 0, 1, 30, 'extrabold', WHITE, 'mm');
     _ctx.restore();
   }
   mzFoot(s, page, total, 1006);
