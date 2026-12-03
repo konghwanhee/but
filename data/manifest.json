@@ -1,7 +1,7 @@
 {
   "site": "뷰티 카드뉴스 허브",
   "repo": "konghwanhee/but",
-  "generatedAt": "2026-12-03T09:20:39.789Z",
+  "generatedAt": "2026-12-03T09:20:46.191Z",
   "decks": [
     {
       "id": "beauty-point-01",
@@ -197,7 +197,11 @@
       "subtitle": "첫 EBD 허가 · 화해 리브랜딩 · 남미 관세",
       "coverThumb": "covers/beauty-brief-2026-12-03-cover.png",
       "jsonPath": "data/beauty-brief-2026-12-03.json",
-      "updatedAt": "2026-12-03T09:20:39.789Z"
+      "updatedAt": "2026-12-03T09:20:46.191Z",
+      "approved": true,
+      "approvedAt": "2026-12-03T09:20:43.743Z",
+      "scheduledUploadAt": "2026-12-04T18:00:00+09:00",
+      "publishedAt": null
     },
     {
       "id": "beauty-brief-2026-12-02",
