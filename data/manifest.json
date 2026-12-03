@@ -1,7 +1,7 @@
 {
   "site": "뷰티 카드뉴스 허브",
   "repo": "konghwanhee/but",
-  "generatedAt": "2026-12-03T17:10:42+09:00",
+  "generatedAt": "2026-12-03T09:20:39.789Z",
   "decks": [
     {
       "id": "beauty-point-01",
@@ -193,11 +193,11 @@
       "seriesLabel": "뷰티 브리핑",
       "issueNo": 4,
       "date": "2026-12-03",
-      "title": "리쥬란 회사가 장비를 들고 나왔다",
+      "title": "리쥬란, 이젠 장비다",
       "subtitle": "첫 EBD 허가 · 화해 리브랜딩 · 남미 관세",
       "coverThumb": "covers/beauty-brief-2026-12-03-cover.png",
       "jsonPath": "data/beauty-brief-2026-12-03.json",
-      "updatedAt": "2026-12-03T17:10:15+09:00"
+      "updatedAt": "2026-12-03T09:20:39.789Z"
     },
     {
       "id": "beauty-brief-2026-12-02",
