@@ -5076,25 +5076,33 @@ function pickPolaroidScrap(s, page, total) {
 
   var sticker = s.sticker || {};
   if (sticker.text) {
-    /* 매끈한 화이트 다이컷 알약 배지(2026-12-03) — 우표 톱니(스캘럽)를 걷어내고
-       두꺼운 흰 테두리 + 그림자, 높이 96 → 94·글자 38 로 키웠다.
-       파이썬 `die_badge` 와 같은 값·같은 자리. */
-    var txt = String(sticker.text);
-    var fs = 38, bh = 94, bd = 9;
-    var bw = Math.max(238, measure(txt, fs, 'extrabold') + 104);
-    var bx = rx + 8 + bw / 2, by = Math.min(846, qy + 24) + bh / 2;
-    _ctx.save();
-    _ctx.translate(bx, by);
-    _ctx.rotate(3.5 * Math.PI / 180);
-    _ctx.shadowColor = 'rgba(20,24,22,0.36)';
-    _ctx.shadowBlur = 7; _ctx.shadowOffsetX = 2; _ctx.shadowOffsetY = 5;
-    _ctx.fillStyle = '#FFFFFF';
-    _ctx.beginPath(); roundRect(_ctx, -bw / 2, -bh / 2, bw, bh, bh / 2); _ctx.fill();
-    _ctx.shadowColor = 'transparent'; _ctx.shadowBlur = 0; _ctx.shadowOffsetX = 0; _ctx.shadowOffsetY = 0;
-    _ctx.fillStyle = pAccentFill(sticker);
-    _ctx.beginPath(); roundRect(_ctx, -bw / 2 + bd, -bh / 2 + bd, bw - bd * 2, bh - bd * 2, (bh - bd * 2) / 2); _ctx.fill();
-    drawText(txt, 0, 1, fs, 'extrabold', WHITE, 'mm');
-    _ctx.restore();
+    /* 2026-12-04 환희 님 레퍼런스(123RF 입체 종이 스티커) — 태그 모양을 PNG 로 구워
+       파이썬(`scripts/make_pick04_case_sticker.py`)과 같은 그림을 쓴다.
+       에셋이 없으면 예전 매끈한 화이트 다이컷 알약 배지로 그린다. */
+    var stIm = sticker.image ? getImage(sticker.image) : null;
+    if (imgOk(stIm)) {
+      var sbw = stIm.naturalWidth / 3, sbh = stIm.naturalHeight / 3;   /* 에셋은 페이지 3배 */
+      var scx = (rx + P_RIGHT) / 2;
+      var scy = Math.min(1004 - sbh / 2, qy + 34 + sbh / 2);
+      _ctx.drawImage(stIm, scx - sbw / 2, scy - sbh / 2, sbw, sbh);
+    } else {
+      var txt = String(sticker.text);
+      var fs = 38, bh = 94, bd = 9;
+      var bw = Math.max(238, measure(txt, fs, 'extrabold') + 104);
+      var bx = rx + 8 + bw / 2, by = Math.min(846, qy + 24) + bh / 2;
+      _ctx.save();
+      _ctx.translate(bx, by);
+      _ctx.rotate(3.5 * Math.PI / 180);
+      _ctx.shadowColor = 'rgba(20,24,22,0.36)';
+      _ctx.shadowBlur = 7; _ctx.shadowOffsetX = 2; _ctx.shadowOffsetY = 5;
+      _ctx.fillStyle = '#FFFFFF';
+      _ctx.beginPath(); roundRect(_ctx, -bw / 2, -bh / 2, bw, bh, bh / 2); _ctx.fill();
+      _ctx.shadowColor = 'transparent'; _ctx.shadowBlur = 0; _ctx.shadowOffsetX = 0; _ctx.shadowOffsetY = 0;
+      _ctx.fillStyle = pAccentFill(sticker);
+      _ctx.beginPath(); roundRect(_ctx, -bw / 2 + bd, -bh / 2 + bd, bw - bd * 2, bh - bd * 2, (bh - bd * 2) / 2); _ctx.fill();
+      drawText(txt, 0, 1, fs, 'extrabold', WHITE, 'mm');
+      _ctx.restore();
+    }
   }
   mzFoot(s, page, total, 1006);
 }
