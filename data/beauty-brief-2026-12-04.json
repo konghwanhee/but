@@ -81,7 +81,33 @@
       "counter_type": "유의",
       "counter_source": "산업통상부 · 한국무역협회",
       "index_title": "K뷰티 수출의 탑",
-      "index_figure": "7억8,335만 달러"
+      "index_figure": "7억8,335만 달러",
+      "sources_detail": [
+        {
+          "media": "전자신문",
+          "title": "에이피알, '7억불 수출의 탑' 수상…3년 새 수출액 7배",
+          "date": "2026-12-04 11:17",
+          "url": "https://www.etnews.com/20261204000148"
+        },
+        {
+          "media": "대한경제",
+          "title": "[뷰티톡톡] LG생활건강·아모레퍼시픽·더파운더즈·올리브영…",
+          "date": "2026-12-04 09:55",
+          "url": "https://www.dnews.co.kr/uhtml/view.jsp?idxno=202612040953290590974"
+        },
+        {
+          "media": "에너지경제",
+          "title": "[똑똑한소비] CJ올리브영, 이미인, 미샤, 닥터노비드…",
+          "date": "2026-12-04 12:00",
+          "url": "https://m.ekn.kr/view.php?key=20261204021078777"
+        },
+        {
+          "media": "뷰티경제",
+          "title": "무역의 날 빛낸 K-뷰티…이경수 회장, 금탑산업훈장 수상",
+          "date": "2026-12-04",
+          "url": "https://www.thebk.co.kr/"
+        }
+      ]
     },
     {
       "label": "02 · 코스메틱",
@@ -141,7 +167,21 @@
       "counter_type": "후속",
       "counter_source": "한국투자증권 · 2026.12.04",
       "index_title": "11월 수출 14.5억 달러",
-      "index_figure": "138억 9,500만"
+      "index_figure": "138억 9,500만",
+      "sources_detail": [
+        {
+          "media": "쉐어드코스메틱",
+          "title": "[데이터] 11월 화장품 수출 14.5억 달러, 1년 전보다 52.8% 늘어 11월 최고",
+          "date": "2026-12-04",
+          "url": "https://sharedcosmetic.com/news/insights/230"
+        },
+        {
+          "media": "뉴스핌",
+          "title": "화장품, 美 쇼핑 특수에 4분기 실적 기대…'비중 확대'",
+          "date": "2026-12-04 15:48",
+          "url": "https://www.newspim.com/news/view/20261204000372"
+        }
+      ]
     },
     {
       "label": "03 · 코스메틱·유통",
@@ -194,7 +234,21 @@
       "counter_type": "유의",
       "counter_source": "무신사",
       "index_title": "무신사 블프 4,132억",
-      "index_figure": "뷰티 +42%"
+      "index_figure": "뷰티 +42%",
+      "sources_detail": [
+        {
+          "media": "연합뉴스(파이낸셜뉴스 게재)",
+          "title": "무신사 \"무진장 블프 판매액 4천억원 넘어…사상 최대 성과\"",
+          "date": "2026-12-04 10:47",
+          "url": "https://www.fnnews.com/news/202612041047454743"
+        },
+        {
+          "media": "매일경제",
+          "title": "\"1분에 2.5만 개 팔렸다\"… 무신사 겨울 블프, 첫 4000억 돌파",
+          "date": "2026-12-04 10:33",
+          "url": "https://www.mk.co.kr/news/business/12226012"
+        }
+      ]
     },
     {
       "label": "04 · 코스메틱·규제",
@@ -243,7 +297,21 @@
       "counter_type": "유의",
       "counter_source": "화장품법 시행규칙",
       "index_title": "약국 뷰티 광고 제동",
-      "index_figure": "약국 12.77%"
+      "index_figure": "약국 12.77%",
+      "sources_detail": [
+        {
+          "media": "뉴시스(동아일보 게재)",
+          "title": "'약국 뷰티' 뜨는데…약처럼 광고한 화장품, 잇단 광고정지 처분",
+          "date": "2026-12-04 14:24",
+          "url": "https://www.donga.com/news/Economy/article/all/20261204/135143829/1"
+        },
+        {
+          "media": "파이낸셜뉴스",
+          "title": "'약국 뷰티' 뜨는데…약처럼 광고한 화장품, 잇단 광고정지 처분",
+          "date": "2026-12-04 14:24",
+          "url": "https://www.fnnews.com/news/202612041424197677"
+        }
+      ]
     },
     {
       "label": "05 · 의료기기",
@@ -296,7 +364,15 @@
             "리쥬란 주입 쪽 개선"
           ]
         ]
-      }
+      },
+      "sources_detail": [
+        {
+          "media": "뉴스웨이",
+          "title": "파마리서치, 첫 고주파 장비 허가···리쥬란 병행 시술 겨냥",
+          "date": "2026-12-04 11:20",
+          "url": "https://www.newsway.co.kr/news/view?ud=2026120410451646763"
+        }
+      ]
     },
     {
       "label": "06 · 에스테틱",
@@ -349,7 +425,27 @@
             "체외충격파·Dual-HA"
           ]
         ]
-      }
+      },
+      "sources_detail": [
+        {
+          "media": "데일리메디팜",
+          "title": "대한피부과의사회, 11일~13일 'KOREADERMA 2026-제29회 추계학술대회' 개최",
+          "date": "2026-12-02",
+          "url": "https://www.dailymedipharm.com/news/articleView.html?idxno=78609"
+        },
+        {
+          "media": "글로벌에픽",
+          "title": "리코메드, 코리아더마 2026서 체외충격파 '올레웨이브' 선봬",
+          "date": "2026-12-02",
+          "url": "https://www.globalepic.co.kr/view.php?ud=20261202104140111837600e7ec7_29"
+        },
+        {
+          "media": "메디컬투데이",
+          "title": "하이어코퍼레이션 힐로웨이브, 'KOREA DERMA 2026' 메인 스폰서로 참가",
+          "date": "2026-08-03",
+          "url": "https://www.mdtoday.co.kr/news/articleView.html?idxno=606919"
+        }
+      ]
     },
     {
       "label": "07 · GLP-1",
@@ -402,7 +498,27 @@
       "counter_type": "후속",
       "counter_source": "식약처 · 2026.10.06",
       "index_title": "비만약 불법유통 92건",
-      "index_figure": "92건 적발"
+      "index_figure": "92건 적발",
+      "sources_detail": [
+        {
+          "media": "식약처",
+          "title": "비만치료제 불법유통에 대해 온라인부터 현장까지 끝까지 추적한다",
+          "date": "2026-12-04",
+          "url": "https://www.mfds.go.kr/brd/m_99/list.do"
+        },
+        {
+          "media": "파이낸셜뉴스",
+          "title": "'마운자로 양도', '직거래 가능'...비만치료제 불법 판매 다 잡는다",
+          "date": "2026-12-04 08:28",
+          "url": "https://www.fnnews.com/news/202612040816002601"
+        },
+        {
+          "media": "코리아타임스",
+          "title": "Korea cracks down on illegal online sales of popular weight-loss drugs",
+          "date": "2026-12-04 11:30",
+          "url": "https://www.koreatimes.co.kr/southkorea/law-crime/20261204/korea-cracks-down-on-illegal-online-sales-of-popular-weight-loss-drugs"
+        }
+      ]
     },
     {
       "label": "08 · GLP-1",
@@ -445,7 +561,15 @@
       "counter_type": "보완",
       "counter_source": "유로모니터 · 한국경제",
       "index_title": "다이어트 보조제 위축",
-      "index_figure": "검색 -37.6%"
+      "index_figure": "검색 -37.6%",
+      "sources_detail": [
+        {
+          "media": "한국경제",
+          "title": "그냥 마운자로 맞을래요 돌변하자…직격탄 맞은 업계",
+          "date": "2026-12-04 14:16",
+          "url": "https://www.hankyung.com/article/202612049180g"
+        }
+      ]
     }
   ],
   "caption": "12월 4일 뷰티 소식 8건을 모았습니다.\n\n무역의 날에서 에이피알과 더파운더즈가 수출의 탑을 받았고, 11월 화장품 수출은 14억 5,000만 달러로 1~11월 누계가 지난해 연간 실적을 넘었습니다.\n무신사 겨울 블랙프라이데이는 4,132억 원으로 역대 최대를 기록했고, 약국이 외국인 쇼핑 코스가 되면서 의약품 오인 광고에는 제동이 걸렸습니다.\n\n원문 기사 출처는 각 페이지 하단에서 확인할 수 있습니다.\n🤔 매일 업데이트되는 뷰티 정보가 궁금하다면? @butfriends\n\n#아누아 #에이피알 #리쥬란",

@@ -1,7 +1,7 @@
 {
   "site": "뷰티 카드뉴스 허브",
   "repo": "konghwanhee/but",
-  "generatedAt": "2026-12-04T17:14:12+09:00",
+  "generatedAt": "2026-12-04T17:15:21+09:00",
   "decks": [
     {
       "id": "beauty-point-01",
@@ -197,7 +197,7 @@
       "subtitle": "에이피알 7억 달러 · 아누아 3억 달러 · 약국 뷰티 경고",
       "coverThumb": "covers/beauty-brief-2026-12-04-cover.png",
       "jsonPath": "data/beauty-brief-2026-12-04.json",
-      "updatedAt": "2026-12-04T17:14:11+09:00"
+      "updatedAt": "2026-12-04T17:15:19+09:00"
     },
     {
       "id": "beauty-brief-2026-12-03",
