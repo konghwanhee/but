@@ -89,7 +89,7 @@
         "약처럼 말했습니다"
       ],
       "side_image": {
-        "image": "assets/p04-type1-tube-sticker-2fd308.png",
+        "image": "assets/p04-type1-pair-sticker.png",
         "cutout": true,
         "caption": "가상의 이미지",
         "caption_sub": "실제로 판매되는 제품이 아닙니다"
@@ -138,7 +138,8 @@
       ],
       "sticker": {
         "text": "127건 적발",
-        "accent": "alert"
+        "accent": "alert",
+        "image": "assets/p04-case-127-tag.png"
       },
       "takeaway": "일반 판매자 게시물뿐 아니라, 제품을 유통·판매하는 화장품책임판매업체 광고까지 추적했습니다.",
       "note": "문구는 적발 사례에서 그대로 인용했습니다.",

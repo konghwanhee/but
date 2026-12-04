@@ -888,6 +888,13 @@
     "h": 799,
     "bytes": 109200
   },
+  "assets/p04-case-127-tag.png": {
+    "sha1": "3e18a427690ce5e0bf45b4841c5d5d56051fbc3c",
+    "source": "downloads/beauty-pick-04-photos/new/p04-case-127-tag.png",
+    "w": 1250,
+    "h": 530,
+    "bytes": 91185
+  },
   "assets/p04-case-ad2-2c7ce8.jpg": {
     "sha1": "2c7ce8102abd4d8e1502ae18522c3a149b3f4101",
     "source": "downloads/beauty-pick-04-photos/web/p04-case-ad2.jpg",
@@ -908,6 +915,13 @@
     "w": 1120,
     "h": 1400,
     "bytes": 201145
+  },
+  "assets/p04-type1-pair-sticker.png": {
+    "sha1": "8b6ab0fdfd8d16ba7f9987223bc6a679ea21b386",
+    "source": "downloads/beauty-pick-04-photos/new/p04-type1-pair-sticker.png",
+    "w": 911,
+    "h": 1385,
+    "bytes": 994747
   },
   "assets/p04-type1-tube-sticker-2fd308.png": {
     "sha1": "2fd3088d0fc9e211a5b8751cfdb8664accdf0167",
