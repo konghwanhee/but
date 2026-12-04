@@ -5081,7 +5081,10 @@ function pickPolaroidScrap(s, page, total) {
        에셋이 없으면 예전 매끈한 화이트 다이컷 알약 배지로 그린다. */
     var stIm = sticker.image ? getImage(sticker.image) : null;
     if (imgOk(stIm)) {
-      var sbw = stIm.naturalWidth / 3, sbh = stIm.naturalHeight / 3;   /* 에셋은 페이지 3배 */
+      /* 페이지 크기는 JSON 의 w·h 로 못 박는다(에셋 해상도와 무관하게 같은 자리·같은 크기).
+         없으면 에셋을 페이지 3배로 그린 것으로 보고 1/3 로 그린다. */
+      var sbw = Number(sticker.w || (stIm.naturalWidth / 3));
+      var sbh = Number(sticker.h || (stIm.naturalHeight / 3));
       var scx = (rx + P_RIGHT) / 2;
       var scy = Math.min(1004 - sbh / 2, qy + 34 + sbh / 2);
       _ctx.drawImage(stIm, scx - sbw / 2, scy - sbh / 2, sbw, sbh);

@@ -1,7 +1,7 @@
 {
   "site": "뷰티 카드뉴스 허브",
   "repo": "konghwanhee/but",
-  "generatedAt": "2026-12-04T09:55:12+09:00",
+  "generatedAt": "2026-12-04T10:00:54+09:00",
   "decks": [
     {
       "id": "beauty-point-01",
@@ -312,7 +312,7 @@
       "subtitle": "최근 단속과 수사에 오른 오인 광고·가짜 광고 세 가지",
       "coverThumb": "covers/beauty-pick-04-cover.png",
       "jsonPath": "data/beauty-pick-04.json",
-      "updatedAt": "2026-12-04T09:55:10+09:00"
+      "updatedAt": "2026-12-04T10:00:52+09:00"
     }
   ]
 }

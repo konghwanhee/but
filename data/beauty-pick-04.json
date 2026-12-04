@@ -139,7 +139,9 @@
       "sticker": {
         "text": "127건 적발",
         "accent": "alert",
-        "image": "assets/p04-case-127-tag.png"
+        "image": "assets/p04-case-127-tag.png",
+        "w": 416,
+        "h": 177
       },
       "takeaway": "일반 판매자 게시물뿐 아니라, 제품을 유통·판매하는 화장품책임판매업체 광고까지 추적했습니다.",
       "note": "문구는 적발 사례에서 그대로 인용했습니다.",
