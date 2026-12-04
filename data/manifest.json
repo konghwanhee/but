@@ -197,11 +197,15 @@
       "subtitle": "에이피알 7억 달러 · 아누아 3억 달러 · 약국 뷰티 경고",
       "coverThumb": "covers/beauty-brief-2026-12-04-cover.png",
       "jsonPath": "data/beauty-brief-2026-12-04.json",
-      "updatedAt": "2026-12-04T09:34:42.495Z",
+      "updatedAt": "2026-12-04T18:45:00+09:00",
       "approved": true,
       "approvedAt": "2026-12-04T09:34:37.326Z",
       "scheduledUploadAt": "2026-12-05T18:00:00+09:00",
-      "publishedAt": null
+      "publishedAt": "2026-12-04T18:40:36+09:00",
+      "uploaded": true,
+      "uploadedAt": "2026-12-04T18:40:36+09:00",
+      "instagramUrl": "https://www.instagram.com/p/DghZ5cwEwsg/",
+      "uploadClaim": null
     },
     {
       "id": "beauty-brief-2026-12-03",
