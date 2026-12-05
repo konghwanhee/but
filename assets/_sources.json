@@ -370,6 +370,13 @@
     "h": 1350,
     "bytes": 43120
   },
+  "assets/cover_billboard.jpg": {
+    "sha1": "efdb749c7339b0cd581e63760b7fabd5fb6208da",
+    "source": "downloads/beauty-brief-2026-12-05/src/cover_billboard.jpg",
+    "w": 860,
+    "h": 579,
+    "bytes": 114654
+  },
   "assets/cover_fit.jpg": {
     "sha1": "e5aa940985a40084edcbbdee0e43e6ab8fc46ab2",
     "source": "downloads/beauty-tech-04-assets/cover_fit.jpg",
