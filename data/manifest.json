@@ -1,7 +1,7 @@
 {
   "site": "뷰티 카드뉴스 허브",
   "repo": "konghwanhee/but",
-  "generatedAt": "2026-12-06T17:20:59+09:00",
+  "generatedAt": "2026-12-06T17:22:48+09:00",
   "decks": [
     {
       "id": "beauty-point-01",
@@ -205,11 +205,11 @@
       "seriesLabel": "뷰티 브리핑",
       "issueNo": 8,
       "date": "2026-12-06",
-      "title": "주간 토탈 · 이번 주 뷰티 작은 소식들",
+      "title": "이번 주 뷰티 작은 소식들",
       "subtitle": "단신 16묶음 56건 · 12.01~12.06",
       "coverThumb": "covers/beauty-brief-2026-12-06-weekly-cover.png",
       "jsonPath": "data/beauty-brief-2026-12-06-weekly.json",
-      "updatedAt": "2026-12-06T17:20:30+09:00"
+      "updatedAt": "2026-12-06T17:22:47+09:00"
     },
     {
       "id": "beauty-brief-2026-12-05",
