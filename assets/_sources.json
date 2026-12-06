@@ -468,6 +468,13 @@
     "h": 940,
     "bytes": 49162
   },
+  "assets/etoday-store.jpg": {
+    "sha1": "ee029db97dcd534c9be809d917cb7339e8ebc9ba",
+    "source": "downloads/beauty-brief-2026-12-06/src/etoday-store.jpg",
+    "w": 1200,
+    "h": 900,
+    "bytes": 352367
+  },
   "assets/ext-full.jpg": {
     "sha1": "5ddab055a412c27696d7643fef9cc4fd00382478",
     "source": "downloads/pick-01-photos/real/ext-full.jpg",
@@ -544,6 +551,13 @@
     "w": 1792,
     "h": 1200,
     "bytes": 84929
+  },
+  "assets/gb-inspection.jpg": {
+    "sha1": "92d4381897372d6032ea4aa4a81bdf660de32503",
+    "source": "downloads/beauty-brief-2026-12-06-weekly/src/gb-inspection.jpg",
+    "w": 720,
+    "h": 540,
+    "bytes": 63194
   },
   "assets/gudai_logo.png": {
     "sha1": "5b262acc59fbd5c4fdab3fdb8a67af18e3bec92e",
