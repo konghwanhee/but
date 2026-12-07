@@ -356,6 +356,13 @@
     "h": 1024,
     "bytes": 470714
   },
+  "assets/cover-pharma-app.jpg": {
+    "sha1": "251dfa130282024b58c769ebaf68e74fdb6f0a0e",
+    "source": "downloads/beauty-brief-2026-12-07/src/cover-pharma-app.jpg",
+    "w": 856,
+    "h": 1070,
+    "bytes": 166210
+  },
   "assets/cover-tube-amber.jpg": {
     "sha1": "1a69fe09b0abb07621915e9f4d70a9601eba6206",
     "source": "downloads/beauty-point-09-src/cover-tube-amber.png",
